@@ -1,3 +1,3 @@
 [[DHIS2]]
 
-[[Development server]]
+[[Development servers]]
