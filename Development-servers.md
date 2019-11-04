@@ -16,5 +16,13 @@ $ d2-docker create data tokland/dhis2-data:2.30-msf --sql=msf-db.sql.gz
 ### Typical usage
 
 ```
+$ d2-docker list
+```
+
+```
 $ d2-docker start eyeseetea/dhis2-data:2.30-msf --port 8082 --detach --keep-containers
+```
+
+```
+$ d2-docker stop eyeseetea/dhis2-data:2.30-msf
 ```
