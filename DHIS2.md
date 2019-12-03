@@ -2,11 +2,12 @@
 
 A typical scenario is to include the Dhis2 dashboard or data-entry page in your app using a `<iframe />`. This just works when using an installed app, but in development you'll face issues with the cross-domain access. Proposed solution:
 
-- Compile your own dhis2.war.
+- Compile your own `dhis.war` with the `X-Frame-Options` disabled. Example for 2.32.3:
 
 ```
 $ git clone https://github.com/dhis2/dhis2-core
 $ cd dhis2-core/dhis-2
+$ git checkout 2.32.3
 $ vi dhis-web/dhis-web-commons/src/main/resources/META-INF/dhis/security.xml
 $ # change <sec:frame-options ... /> for <sec:frame-options disabled="true" />
 $ bash build.sh
