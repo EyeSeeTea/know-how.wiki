@@ -1,6 +1,6 @@
 ## Using iframes with Dhis2 contents (development)
 
-A typical scenario is to include the Dhis2 dashboard or data-entry page in your app. This just works when using an installed app, but in development you'll face issues with the cross-domain iframe. Proposed solution:
+A typical scenario is to include the Dhis2 dashboard or data-entry page in your app using a `<iframe />`. This just works when using an installed app, but in development you'll face issues with the cross-domain access. Proposed solution:
 
 - Compile your own dhis2.war.
 
