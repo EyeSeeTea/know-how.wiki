@@ -1,0 +1,17 @@
+## Using iframes with Dhis2 contents (development)
+
+A typical scenario is to include the Dhis2 dashboard or data-entry page in your app. This just works when using an installed app, but in development you'll face issues with the cross-domain iframe. Proposed solution:
+
+- Compile your own dhis2.war.
+
+```
+$ git clone https://github.com/dhis2/dhis2-core
+$ cd dhis2-core/dhis-2
+$ vi dhis-web/dhis-web-commons/src/main/resources/META-INF/dhis/security.xml
+$ # change <sec:frame-options ... /> for <sec:frame-options disabled="true" />
+$ bash build.sh
+$ cp ./dhis-web/dhis-web-portal/target/dhis.war /path/to/your/tomcat/webapps/ROOT.war
+$ # Restart tomcat
+```
+
+- Re-start chrome with the option `--disable-web-security`. A typical use case is to use also `--user-dir=~/.dhis2-dev` to keep a separate Chrome instance for Dhis2 development.
