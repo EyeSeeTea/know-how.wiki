@@ -14,3 +14,4 @@ A user can post a data value in Data Entry when all these conditions are met:
 - Data Input periods: Either there is no data input period (`dip`) defined for the selected period or, for that `dip`, `now.isBetween(dip.openingDate, dip.closingDate)`.
 - Expiry days: `dataSet.expiryDays == 0` or `periodSelected.endOf("month").add(dataSet.expiryDays, "days").isAfter(now)`
 - Open Future Periods: `Math.ceil(periodSelected.diff(now, "months", true)) < dataSet.openFuturePeriods` (change `"months"` to the PeriodType unit).
+- Data is not approved, use the endpoint `/api/dataApprovals/categoryOptionCombos`.
