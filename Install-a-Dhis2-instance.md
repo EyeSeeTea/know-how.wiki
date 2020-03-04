@@ -18,7 +18,7 @@ $ sudo dpkg-reconfigure tzdata
 Create a non-privileged user (ex: `dhis`):
 
 ```
-$ sudo useradd -d /home/dhis -m dhis -s /bin/false
+$ sudo useradd -d /home/dhis -m dhis
 $ sudo -u dhis mkdir /home/dhis/config
 ```
 
@@ -34,6 +34,8 @@ Configure Postgres:
 $ sudo -u postgres createuser -SDRP dhis
 $ sudo -u postgres createdb -O dhis dhis2
 $ sudo -u postgres psql -c "create extension postgis;" dhis2
+$ sudo vi /etc/postgresql/10/main/postgresql.conf # Set max_locks_per_transaction = 1024
+$ sudo systemctl restart postgresql
 ```
 
 Configure Dhis2 main configuration file:
@@ -50,4 +52,71 @@ connection.username = dhis
 connection.password = PASSWORD
 # Database schema behavior, can be validate, update, create, create-drop
 connection.schema = update
+```
+
+Create and setup Tomcat instance:
+
+```
+$ sudo su dhis
+$ tomcat8-instance-create tomcat-dhis
+$ vi ~/tomcat-dhis/bin/setenv.sh
+```
+
+At the bottom of the file, add:
+
+```
+export JAVA_HOME='/usr/lib/jvm/java-8-openjdk-amd64/'
+export JAVA_OPTS='-Xmx7500m -Xms4000m'
+export DHIS2_HOME='/home/dhis/config'
+```
+
+```
+$ wget https://releases.dhis2.org/2.32/2.32.4/dhis.war
+$ mv dhis.war ~/tomcat-dhis/webapps/ROOT.war
+```
+
+Create a boot-up script:
+
+```
+$ sudo vi /etc/init.d/tomcat
+```
+
+```
+#!/bin/sh
+#Tomcat init script
+
+HOME=/home/dhis/tomcat-dhis/bin
+
+case $1 in
+start)
+   sudo -u dhis ${HOME}/startup.sh
+   ;;
+stop)
+   sudo -u dhis ${HOME}/shutdown.sh
+   ;;
+restart)
+   sudo -u dhis ${HOME}/shutdown.sh
+   sleep 5
+   sudo -u dhis ${HOME}/startup.sh
+   ;;
+esac
+exit 0
+```
+
+```
+$ sudo chmod +x /etc/init.d/tomcat
+$ sudo update-rc.d -f tomcat defaults 81
+```
+
+## Start/stop the instance manually
+
+```
+$ sudo -u dhis /home/dhis/tomcat-dhis/bin/startup.sh
+$ sudo -u dhis /home/dhis/tomcat-dhis/bin/shutdown.sh
+```
+
+### Logs
+
+```
+$ sudo tail -f /home/dhis/tomcat-dhis/logs/catalina.out
 ```
