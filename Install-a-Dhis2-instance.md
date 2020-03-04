@@ -28,7 +28,7 @@ Install dependencies:
 $ sudo apt-get install postgresql-10 postgresql-contrib-10 postgresql-10-postgis-2.4 tomcat8-user
 ```
 
-Configure Postgres:
+Set up the database:
 
 ```
 $ sudo -u postgres createuser -SDRP dhis
