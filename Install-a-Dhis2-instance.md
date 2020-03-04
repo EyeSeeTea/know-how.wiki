@@ -111,8 +111,11 @@ $ sudo update-rc.d -f tomcat defaults 81
 ## Start/stop the instance manually
 
 ```
-$ sudo -u dhis /home/dhis/tomcat-dhis/bin/startup.sh
-$ sudo -u dhis /home/dhis/tomcat-dhis/bin/shutdown.sh
+$ sudo /etc/init.d/tomcat start
+```
+
+```
+$ sudo /etc/init.d/tomcat stop
 ```
 
 ### Logs
