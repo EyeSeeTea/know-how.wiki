@@ -1,6 +1,6 @@
 ## Installation
 
-[Install a Dhis2 instance]
+[[Install a Dhis2 instance]]
 
 ## Using iframes with Dhis2 contents (development)
 
