@@ -23,13 +23,14 @@ function createMenu(options: { title: string, body: string, buttonText?: string 
 Very important:
 
 https://github.com/ryanmcdermott/clean-code-javascript#avoid-side-effects-part-1
+https://github.com/ryanmcdermott/clean-code-javascript#favor-functional-programming-over-imperative-programming
 
-Note that it's not always followed in the guide, for example:
+Note that it's not always followed in the guide, for example here:
 
     https://github.com/ryanmcdermott/clean-code-javascript#remove-duplicate-code
     https://github.com/ryanmcdermott/clean-code-javascript#use-method-chaining
 
-The last method chaining code is OK to use in an imperative API (example: cypress), but on standard models, use immutable classes (methods return a new object).
+The last method chaining code is OK to use in an imperative API (example: cypress), but on standard models, use immutable classes (methods return new objects, do not update in-place).
 
 ### To avoid huge classes
 
