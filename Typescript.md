@@ -1,6 +1,6 @@
 ## Style guide
 
-It's for Javascript, but mostly applies to Typescript:
+It's a Javascript guide, but it mostly applies to Typescript also:
 
 https://github.com/ryanmcdermott/clean-code-javascript
 
