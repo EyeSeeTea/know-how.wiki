@@ -70,6 +70,20 @@ export JAVA_OPTS='-Xmx7500m -Xms4000m'
 export DHIS2_HOME='/home/dhis/config'
 ```
 
+Open `~/tomcat-dhis/conf/server.xml` to add the `relaxedQueryChars` attribute:
+
+```
+<Connector port="8080" protocol="HTTP/1.1"
+  connectionTimeout="20000"
+  redirectPort="8443"
+  URIEncoding="UTF-8"
+  ....
+  relaxedQueryChars='\ { } | [ ]'
+/>
+```
+
+Download the WAR to deploy:
+
 ```
 $ wget https://releases.dhis2.org/2.32/2.32.4/dhis.war
 $ mv dhis.war ~/tomcat-dhis/webapps/ROOT.war
@@ -111,11 +125,9 @@ $ sudo update-rc.d -f tomcat defaults 81
 ## Start/stop the instance manually
 
 ```
-$ sudo /etc/init.d/tomcat start
-```
-
-```
+$ sudo /etc/init.d/tomcat start 
 $ sudo /etc/init.d/tomcat stop
+$ sudo /etc/init.d/tomcat restart
 ```
 
 ### Logs
