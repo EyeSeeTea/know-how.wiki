@@ -127,8 +127,15 @@ $ sudo /etc/init.d/tomcat stop
 $ sudo /etc/init.d/tomcat restart
 ```
 
+### Settings
+
+`System settings -> Server -> Number of database server CPUs`: [half of total cpus]
+
+To check the number of CPUS: `$ cat /proc/cpuinfo  | grep processor`
+
 ### Logs
 
 ```
 $ sudo tail -f /home/dhis/tomcat-dhis/logs/catalina.out
 ```
+
