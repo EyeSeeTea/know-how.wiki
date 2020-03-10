@@ -129,9 +129,9 @@ $ sudo /etc/init.d/tomcat restart
 
 ### Settings
 
-`System settings -> Server -> Number of database server CPUs`: [half of total cpus]
+`System settings -> Server -> Number of database server CPUs`: [half of # of cpus]
 
-To check the number of CPUS: `$ cat /proc/cpuinfo  | grep processor`
+To check the number of CPUs: `$ cat /proc/cpuinfo  | grep processor`
 
 ### Logs
 
