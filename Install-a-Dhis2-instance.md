@@ -70,13 +70,10 @@ export JAVA_OPTS='-Xmx7500m -Xms4000m'
 export DHIS2_HOME='/home/dhis/config'
 ```
 
-Open `~/tomcat-dhis/conf/server.xml` to add the `relaxedQueryChars` attribute:
+Open `~/tomcat-dhis/conf/server.xml` and make sure the `Connector` tag has the `relaxedQueryChars` attribute:
 
 ```
-<Connector port="8080" protocol="HTTP/1.1"
-  connectionTimeout="20000"
-  redirectPort="8443"
-  URIEncoding="UTF-8"
+<Connector port="8080"
   ....
   relaxedQueryChars='\ { } | [ ]'
 />
