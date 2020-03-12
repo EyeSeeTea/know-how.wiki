@@ -1,6 +1,6 @@
 ## Introduction
 
-This guide assumes Ubuntu 18.04 (Bionic) with at least 4Gb of free RAM (make sure you have enough RAM/[swap space](https://aws.amazon.com/es/premiumsupport/knowledge-center/ec2-memory-swap-file/)). If you need to update from a previous Ubuntu version, run:
+This guide assumes Ubuntu 18.04 (Bionic) with at least 4Gb of free RAM (make sure you have enough RAM and swap [space](https://aws.amazon.com/es/premiumsupport/knowledge-center/ec2-memory-swap-file/)). If you need to update from a previous Ubuntu version, run:
 
 ```
 $ sudo apt install update-manager-core
