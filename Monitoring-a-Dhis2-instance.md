@@ -41,11 +41,11 @@ Finally, check the configuration file syntax and restart:
 ```
 $ sudo monit -t
 $ sudo systemctl restart monit
-$ sudo monit status
 ```
 
 ## Monitor state
 
 ```
+$ sudo monit status
 $ sudo monit summary
 ```
