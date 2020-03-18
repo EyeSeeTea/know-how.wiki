@@ -1,6 +1,8 @@
-## Setup
+## Install
 
 [[Install a Dhis2 instance]]
+
+## Monitoring
 
 [[Monitoring a Dhis2 instance]]
 
