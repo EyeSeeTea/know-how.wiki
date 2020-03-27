@@ -36,11 +36,11 @@ https://github.com/ryanmcdermott/clean-code-javascript#prefer-composition-over-i
 
 ## Some Misc libraries
 
-### Type helpers para Typescript: 
+### Generic helpers
 
 https://github.com/ivivona/type-ts
 
-### Fix for array[n] or obj.key 
+### Fix T | undefined for array[n] or obj.key 
 
 In TS we get T, we'd like `T | undefined` (see https://github.com/Microsoft/TypeScript/issues/13778)
 
