@@ -3,3 +3,5 @@
 [[Development servers]]
 
 [[Typescript]]
+
+[[Application-architecture]]
