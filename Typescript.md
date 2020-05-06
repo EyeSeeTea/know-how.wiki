@@ -71,5 +71,5 @@ function interpolate(template: string, namespace: object): string {
     }
 }
 
-interpolate("x=${x}, y=${y}", { x: 1, y: 2 }) # > x=1, y=2
+const str = interpolate("x=${x}, y=${y}", { x: 1, y: 2 }) # "x=1, y=2"
 ```
