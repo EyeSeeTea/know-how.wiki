@@ -11,7 +11,7 @@ https://github.com/ryanmcdermott/clean-code-javascript#set-default-objects-with-
 
 Proposal for TS:
 
-```
+```typescript
 function createMenu(options: { title: string, body: string, buttonText?: string }) {
   const { title, body, buttonText = "default button text"} = options
   ...
