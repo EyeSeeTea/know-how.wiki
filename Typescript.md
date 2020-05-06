@@ -59,14 +59,14 @@ https://github.com/ostrowr/ts-json-validator
 
 Example:
 
-```
+```typescript
 function interpolate(template: string, namespace: object): string {
     const names = Object.keys(namespace);
     const values = Object.values(namespace);
     try {
         return new Function(...names, `return \`${template}\`;`)(...values);
     } catch (err) {
-        console.error(`Interpolate error.\nTemplate: ${template}`); // eslint-disable-line no-console
+        console.error(`Interpolate error.\nTemplate: ${template}`);
         throw err;
     }
 }
