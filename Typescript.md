@@ -55,7 +55,7 @@ https://github.com/ostrowr/ts-json-validator
 * Complex, get and set: https://github.com/gcanti/monocle-ts
 * Simple, only set: https://github.com/GhystonSoftware/object-immutable-set
 
-## Simple string templating
+## Simple string template interpolation
 
 Example:
 
