@@ -54,3 +54,22 @@ https://github.com/ostrowr/ts-json-validator
 
 * Complex, get and set: https://github.com/gcanti/monocle-ts
 * Simple, only set: https://github.com/GhystonSoftware/object-immutable-set
+
+## Simple string templating
+
+Example:
+
+```
+function interpolate(template: string, namespace: object): string {
+    const names = Object.keys(namespace);
+    const values = Object.values(namespace);
+    try {
+        return new Function(...names, `return \`${template}\`;`)(...values);
+    } catch (err) {
+        console.error(`Interpolate error.\nTemplate: ${template}`); // eslint-disable-line no-console
+        throw err;
+    }
+}
+
+interpolate("x=${x}, y=${y}", { x: 1, y: 2 }) # > x=1, y=2
+```
