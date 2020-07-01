@@ -1,6 +1,7 @@
 We need a utility repository of reusable code. Probably as a mono-repo.
 
 * Caching/memoization (functions / decorators)
+* String interpolation: https://github.com/EyeSeeTea/know-how/wiki/Typescript#simple-string-template-interpolation
 * promiseMap (run promises sequentially)
 * match (tagged unions matcher): https://gist.github.com/tokland/c0db1473cc9bfa924470e52bdac8450c
 * Either
