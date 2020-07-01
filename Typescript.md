@@ -50,6 +50,8 @@ https://github.com/danielnixon/total-functions/
 
 https://github.com/ostrowr/ts-json-validator
 
+https://github.com/jquense/yup
+
 ### Nested immutable
 
 * Complex, get and set: https://github.com/gcanti/monocle-ts
