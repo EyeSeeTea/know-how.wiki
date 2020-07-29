@@ -8,3 +8,5 @@ We need a utility repository of reusable code. Probably as a mono-repo.
 * Maybe
 * Future (wrapper over Fluture?): https://github.com/EyeSeeTea/d2-api/issues/50
 * Future/ApiResponse wrapping (for new/old apps)
+* HashMap/StringMap
+* Immutable set
