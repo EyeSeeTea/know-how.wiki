@@ -10,6 +10,10 @@
 
 [[DHIS2 Version analysis]]
 
+## Run and debug an stand-alone DHIS2 server
+
+https://github.com/EyeSeeTea/ESTools/tree/feature/run-dhis2-war-with-debug/DHIS2/jetty_runner
+
 ## Using iframes with Dhis2 contents (development)
 
 Including an iframe (Dashboard, Data Entry, ...) in an app just works when running it as an installed Dhis2 app, but in development, you'll face issues with the cross-domain access. Steps to solve it:
