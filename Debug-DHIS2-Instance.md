@@ -24,7 +24,7 @@ See https://github.com/EyeSeeTea/ESTools/tree/feature/run-dhis2-war-with-debug/D
 
 - Ensure you have both openjdk 11 and openjdk 8 installed in your machine and configure the runtimes with the configuration below (VSCode settings)
 - Clone a dhis2-core with the exact build of the WAR you want to debug.
-- Even though maybe not necessary, run ``mvn install`` on ``dhis-2`` folder
+- Even though maybe not necessary, run ``mvn install`` on ``dhis-2`` folder (to speed it up you can add ``-DskipTests`` flag)
 - Create a file under ``.vscode/launch.json`` with the configuration below and the port that you have exposed.
 - Start the debugging session in the relevant menu or by pressing F5
 
