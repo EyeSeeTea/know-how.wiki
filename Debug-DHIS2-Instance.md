@@ -26,7 +26,7 @@ See https://github.com/EyeSeeTea/ESTools/tree/feature/run-dhis2-war-with-debug/D
 - Clone a dhis2-core with the exact build of the WAR you want to debug.
 - Even though maybe not necessary, run ``mvn install`` on ``dhis-2`` folder (to speed it up you can add ``-DskipTests`` flag)
 - Create a file under ``.vscode/launch.json`` with the configuration below and the port that you have exposed.
-- Edit the project name to the maven project you are currently debugging to be able to watch expressions (ie. dhis-service-dxf2)
+- Edit the project name to the maven project you are currently debugging to be able to watch expressions (ie. ``dhis-service-dxf2``)
 - Start the debugging session in the relevant menu or by pressing F5
 
 .vscode/launch.json:
