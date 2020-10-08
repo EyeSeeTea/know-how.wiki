@@ -68,16 +68,7 @@ settings.json:
 
 ### Debugging core with IntelliJ Idea
 
-The bash script automatically opens a debugging port at `$port - 1000`. So, in the previous example, the port 7034 (`8034 - 1000`) will be accesible to debug the WAR. Proposed setup:
-
-- Install Intellij IDEA (the free Community Edition works fine).
-- Clone a dhis2-core with the exact build of the WAR you want to debug: `/api/system/info.json`-> revision -> `git checkout $revision`.
-- Create an Idea project from the dhis2-core sources.
-- Create a new debug configuration: `Run -> Debug -> Edit Configurations -> Remote -> +` 
-- Attributes: `Name=dhis2:8034, Debugger model=Attach to remote JVM, Host=localhost, port=7034` -> Apply
-- When the WAR is already running: `Run -> Debug -> dhis2:8034`.
-
-Now you should see in the *Debug* panel: `Connected to the target VM, address: 'localhost:7034', transport: 'socket'`. You are now ready to add breakpoints and stop the server wherever you want to debug.
+See https://github.com/EyeSeeTea/ESTools/blob/feature/run-dhis2-war-with-debug/DHIS2/jetty_runner/README.md
 
 ## Inspecting a running instance database with d2-docker
 
