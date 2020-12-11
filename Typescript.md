@@ -21,6 +21,7 @@ function createMenu(options: { title: string, body: string, buttonText?: string 
 ### Functional programming:
 
 https://github.com/ryanmcdermott/clean-code-javascript#avoid-side-effects-part-1
+
 https://github.com/ryanmcdermott/clean-code-javascript#favor-functional-programming-over-imperative-programming
 
 Note that it's not always followed in the guide, for example:
