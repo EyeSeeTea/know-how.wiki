@@ -10,3 +10,7 @@ First, enable HTTPS with Let's Encypt -> https://certbot.eff.org/lets-encrypt/ub
    again. To non-interactively renew *all* of your certificates, run
    "certbot renew"
 ```
+
+Configure nginx to support HTTPS (https://gist.github.com/nrollr/9a39bb636a820fb97eec2ed85e473d38).
+
+Config nginx to proxy http://dev.eyeseetea.com/INSTANCE to its port.
