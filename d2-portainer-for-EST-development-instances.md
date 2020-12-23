@@ -11,7 +11,9 @@ First, enable HTTPS with Let's Encypt -> https://certbot.eff.org/lets-encrypt/ub
    "certbot renew"
 ```
 
-Configure nginx to support HTTPS (https://gist.github.com/nrollr/9a39bb636a820fb97eec2ed85e473d38).
+Configure nginx to support HTTPS using the certificates created by certbot:
+
+https://gist.github.com/nrollr/9a39bb636a820fb97eec2ed85e473d38
 
 Config nginx to proxy http://dev.eyeseetea.com/INSTANCE to its port:
 
@@ -24,8 +26,10 @@ server {
 }
 ```
 
-Example to start a d2-docker with a context path that works for `https://dev.eyeseetea.com/samaritans` -> `http://localhost:8087/samaritans`.
+Example to start an instance with d2-docker at `https://dev.eyeseetea.com/samaritans` -> `http://localhost:8087/samaritans`.
 
 ```
 $ d2-docker start eyeseetea/dhis2-data:2.32-samaritans --port=8087 --deploy-path=samaritans --tomcat-server-xml server-https.xml
 ```
+
+Where `server-https.xml` it's an standard Tomcat `server.xml` with attribute `scheme="https"` for Catalina connector 8080.
