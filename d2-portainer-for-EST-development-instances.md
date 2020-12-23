@@ -13,4 +13,19 @@ First, enable HTTPS with Let's Encypt -> https://certbot.eff.org/lets-encrypt/ub
 
 Configure nginx to support HTTPS (https://gist.github.com/nrollr/9a39bb636a820fb97eec2ed85e473d38).
 
-Config nginx to proxy http://dev.eyeseetea.com/INSTANCE to its port.
+Config nginx to proxy http://dev.eyeseetea.com/INSTANCE to its port:
+
+```
+server {
+    ....
+    proxy_set_header Host $host;
+
+    location /samaritans/ { proxy_pass http://localhost:8087/samaritans/; }
+}
+```
+
+Example to start a d2-docker with a context path that works for `https://dev.eyeseetea.com/samaritans` -> `http://localhost:8087/samaritans`.
+
+```
+$ d2-docker start eyeseetea/dhis2-data:2.32-samaritans --port=8087 --deploy-path=samaritans --tomcat-server-xml server-https.xml
+```
