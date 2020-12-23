@@ -23,4 +23,4 @@ $ d2-docker start eyeseetea/dhis2-data:2.32-samaritans --port=8087 --deploy-path
 
 Where `server-https.xml` it's an standard Tomcat `server.xml` with attribute `scheme="https"` for Catalina connector 8080.
 
-Now install d2-portainer: https://github.com/EyeSeeTea/d2-portainer
+Now install d2-portainer with a custom `config.ts` that match the configuration of instances in nginx: https://github.com/EyeSeeTea/d2-portainer
