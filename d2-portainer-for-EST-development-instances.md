@@ -6,6 +6,10 @@ Login into `dev.eyeseetea.com`, edit `/etc/nginx/sites-available/secure` and add
 location /msf/ { proxy_pass http://localhost:8088/msf/; }
 ```
 
+Update the d2-portainer configuration file:
+
+https://raw.githubusercontent.com/tokland/d2-portainer-config/master/config.json
+
 ## Setup
 
 Enable HTTPS with Let's Encrypt: https://certbot.eff.org/lets-encrypt/ubuntubionic-other
