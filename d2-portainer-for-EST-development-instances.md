@@ -1,6 +1,6 @@
 ## Add a new instance
 
-Login into `dev.eyeseetea.com`, edit `/etc/nginx/sites-available/secure` and add an entry: 
+Login into `dev.eyeseetea.com`, edit `/etc/nginx/sites-available/secure`, add an entry and restart (`systemctl reload nginx`): 
 
 ```
 location /msf/ { proxy_pass http://localhost:8088/msf/; }
