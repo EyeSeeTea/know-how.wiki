@@ -1,3 +1,11 @@
+## Add a new instance
+
+Login into `dev.eyeseetea.com`, edit `/etc/nginx/sites-available/secure` and add an entry: 
+
+```
+location /msf/ { proxy_pass http://localhost:8088/msf/; }
+```
+
 ## Setup
 
 Enable HTTPS with Let's Encrypt: https://certbot.eff.org/lets-encrypt/ubuntubionic-other
