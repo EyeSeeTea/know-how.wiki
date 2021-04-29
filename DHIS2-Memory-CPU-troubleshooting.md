@@ -1,4 +1,4 @@
-Some notes when facing `java.lang.OutOfMemoryError` errors, we need to analyze and isolate which requests are causing the problem.
+Some notes whenever we are facing `java.lang.OutOfMemoryError` errors
 
 ## Working with d2-docker
 
@@ -46,10 +46,38 @@ object space 1767424K, 15%
 Other tools: `jstat -gcutil PID`, `jstat -gccapacity PID`
 ```
 
+A complete example would use docker or a while-loop to see the history. An example within a docker: 
+
+```
+# while true; do su-exec tomcat jcmd "$(su-exec tomcat jcmd -l | grep catalina | awk '{print $1}')" GC.heap_info | grep "object space" | xargs | cut -d" " -f1-4; sleep 1; done
+```
+
 # Garbage collector
 
-To force the execution of the garbage collector:
+The Garbage collector has its own policy, but you can force the execution of the garbage collector at any time with this command:
 
 ```
 $ jcmd PID GC.run
+```
+
+## JVM memory options
+
+Typically, the only option you should set is `-Xmx`, which sets the maximum memory that a process can take. If you need to tweak further, check these links:
+
+https://www.oracle.com/java/technologies/javase/vmoptions-jsp.html
+
+https://docs.oracle.com/javase/10/gctuning/factors-affecting-garbage-collection-performance.htm
+
+## Some extra notes
+
+Usually, we need to isolate which requests are causing the problem. Execute the scenario that causes a memory increase and save it:
+
+https://developer.chrome.com/blog/new-in-devtools-76/#HAR
+
+A HAR is a JSON-format file containing all the network info (body request and responses included). Check this gist, as a simple template for your tests: https://gist.github.com/tokland/bef28cd748841334aa49a79987196ca3
+
+Note that simply using `jq` and `curl` you may perform some basic operations from a HAR. Just as an example:
+
+```
+cat all.har | jq '.log.entries[].request | select(.method = "GET") | .url' -r | grep "/api/dataSets" | while read url; do echo -n "$(echo "$url" | head -c 80) - "; curl -I -X GET -sS -g -u 'USER:PASS' "$url" | grep ^HTTP; done | cat -n
 ```
