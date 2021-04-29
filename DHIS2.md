@@ -24,4 +24,4 @@ Including an iframe (Dashboard, Data Entry, ...) in an app just works when runni
 
 ## Data Entry openness
 
-[Data Entry openness]
+[[Data Entry openness]]
