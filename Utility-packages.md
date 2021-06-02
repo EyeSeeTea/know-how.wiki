@@ -10,3 +10,4 @@ We need a utility repository of reusable code. Probably as a mono-repo.
 * Future/ApiResponse wrapping (for new/old apps)
 * HashMap/StringMap (from https://github.com/ashaffer/mini-hamt)
 * Immutable set
+* Lenses (immutable updates).
