@@ -1,6 +1,7 @@
 We need a utility repository of reusable code. Probably as a mono-repo.
 
 * DHIS2 migrations (d2-migrations)
+* Global app login/logout detection
 * Caching/memoization (functions / decorators)
 * String interpolation: https://github.com/EyeSeeTea/know-how/wiki/Typescript#simple-string-template-interpolation
 * match (tagged unions matcher): https://gist.github.com/tokland/c0db1473cc9bfa924470e52bdac8450c
