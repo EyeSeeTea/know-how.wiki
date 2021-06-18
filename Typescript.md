@@ -45,18 +45,21 @@ https://github.com/ivivona/type-ts
 
 In TS we get T, we'd like `T | undefined` (see https://github.com/Microsoft/TypeScript/issues/13778)
 
-https://github.com/danielnixon/total-functions/
+Fixed in 4.1: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html#checked-indexed-accesses---nouncheckedindexedaccess
 
 ### Validations for JSON objects
+
+[preferred] https://gigobyte.github.io/purify/utils/Codec/
 
 https://github.com/ostrowr/ts-json-validator
 
 https://github.com/jquense/yup
 
+https://github.com/colinhacks/zod
+
 ### Nested immutable
 
-* Complex, get and set: https://github.com/gcanti/monocle-ts
-* Simple, only set: https://github.com/GhystonSoftware/object-immutable-set
+https://github.com/gcanti/monocle-ts
 
 ## Simple string template interpolation
 
