@@ -7,6 +7,8 @@ $ sudo apt install update-manager-core
 $ sudo do-release-upgrade
 ```
 
+Check also the [official guide](https://docs.dhis2.org/en/manage/performing-system-administration/dhis-core-version-236/installation.htm).
+
 ## Setup
 
 Set the timezone:
