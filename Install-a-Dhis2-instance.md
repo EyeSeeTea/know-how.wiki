@@ -1,6 +1,12 @@
 ## Introduction
 
-This guide assumes Ubuntu 18.04 (Bionic) with at least 4Gb of free RAM (make sure you have enough RAM and swap [space](https://aws.amazon.com/es/premiumsupport/knowledge-center/ec2-memory-swap-file/)). If you need to update from a previous Ubuntu version, run:
+Target: DHIS2 2.32. 
+
+Target OS:  Ubuntu 18.04 or 20.04 
+
+## Update Ubuntu
+
+If you need to update from a previous Ubuntu version, run:
 
 ```
 $ sudo apt install update-manager-core
@@ -17,7 +23,7 @@ Set the timezone:
 $ sudo dpkg-reconfigure tzdata
 ```
 
-Create a non-privileged user (ex: `dhis`):
+Create a non-privileged user `dhis`:
 
 ```
 $ sudo useradd -d /home/dhis -m dhis
@@ -27,7 +33,12 @@ $ sudo -u dhis mkdir /home/dhis/config
 Install dependencies:
 
 ```
+$ sudo apt install openjdk-8-jdk
+
+# Ubuntu 18.04
 $ sudo apt-get install postgresql-10 postgresql-contrib-10 postgresql-10-postgis-2.4 tomcat8-user
+# Ubuntu 20.04
+$ sudo apt-get install postgresql postgresql-contrib postgresql-12-postgis-3 tomcat9-user
 ```
 
 Set up the database:
@@ -36,7 +47,7 @@ Set up the database:
 $ sudo -u postgres createuser -SDRP dhis
 $ sudo -u postgres createdb -O dhis dhis2
 $ sudo -u postgres psql -c "create extension postgis;" dhis2
-$ sudo vi /etc/postgresql/10/main/postgresql.conf # Set max_locks_per_transaction = 1024
+$ sudo vi /etc/postgresql/VERSION/main/postgresql.conf # Set max_locks_per_transaction = 1024
 $ sudo systemctl restart postgresql
 ```
 
@@ -52,15 +63,17 @@ connection.driver_class = org.postgresql.Driver
 connection.url = jdbc:postgresql:dhis2
 connection.username = dhis
 connection.password = PASSWORD
-# Database schema behavior, can be validate, update, create, create-drop
 connection.schema = update
 ```
 
-Create and setup Tomcat instance:
+Create and setup a Tomcat instance folder:
 
 ```
 $ sudo su dhis
+# Ubuntu 18.04
 $ tomcat8-instance-create tomcat-dhis
+# Ubuntu 20.04
+$ tomcat9-instance-create tomcat-dhis
 $ vi ~/tomcat-dhis/bin/setenv.sh
 ```
 
@@ -84,7 +97,7 @@ Open `~/tomcat-dhis/conf/server.xml` and make sure the `Connector` tag has the `
 Download the WAR to deploy:
 
 ```
-$ wget https://releases.dhis2.org/2.32/2.32.4/dhis.war
+$ wget https://releases.dhis2.org/2.32/2.32.6/dhis.war
 $ mv dhis.war ~/tomcat-dhis/webapps/ROOT.war
 ```
 
@@ -124,20 +137,17 @@ $ sudo update-rc.d -f tomcat defaults 81
 ## Start/stop the instance manually
 
 ```
-$ sudo /etc/init.d/tomcat start 
-$ sudo /etc/init.d/tomcat stop
-$ sudo /etc/init.d/tomcat restart
+$ sudo /etc/init.d/tomcat (start | stop | restart)
 ```
 
 ### Settings
 
 `System settings -> Server -> Number of database server CPUs`: [half of # of cpus]
 
-To check the number of CPUs: `$ cat /proc/cpuinfo  | grep processor`
+To check the number of CPUs: `$ cat /proc/cpuinfo | grep processor`
 
 ### Logs
 
 ```
 $ sudo tail -f /home/dhis/tomcat-dhis/logs/catalina.out
 ```
-
