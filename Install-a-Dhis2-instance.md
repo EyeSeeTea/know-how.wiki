@@ -51,6 +51,8 @@ $ sudo vi /etc/postgresql/VERSION/main/postgresql.conf # Set max_locks_per_trans
 $ sudo systemctl restart postgresql
 ```
 
+To open the Postgres server to external network connections, follow [this](https://stackoverflow.com/a/47845784/188031).
+
 Configure Dhis2 main configuration file:
 
 ```
@@ -66,7 +68,7 @@ connection.password = PASSWORD
 connection.schema = update
 ```
 
-Create and setup a Tomcat instance folder:
+Create and set up a Tomcat instance folder:
 
 ```
 $ sudo su dhis
