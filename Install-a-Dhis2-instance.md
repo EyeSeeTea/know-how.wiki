@@ -136,6 +136,14 @@ $ sudo chmod +x /etc/init.d/tomcat
 $ sudo update-rc.d -f tomcat defaults 81
 ```
 
+## Using port below 1024
+
+A non-root user like `dhis2` cannot open a port below 1024. To avoid running the process as root, we can add a capability to the executable. For example:
+
+```
+$ sudo setcap cap_net_bind_service=ep /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+```
+
 ## Start/stop the instance manually
 
 ```
