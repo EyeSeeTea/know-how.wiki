@@ -1,8 +1,8 @@
 ## Tutorials
 
-Interactive middle-advanced tutorial:
+* Interactive middle-advanced tutorial: https://type-level-typescript.com/
 
-https://type-level-typescript.com/
+* Timeline of a React Component With Hooks: https://julesblom.com/writing/react-hook-component-timeline
 
 ## Style guide
 
