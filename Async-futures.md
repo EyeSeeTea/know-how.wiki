@@ -26,9 +26,11 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 
 - Create an error value: `Promise.reject("Some error")` -> `Future.error("Some error")`
 
-- Map async value: `Promise.resolve(1).then(x => 2+x)` -> `Future.resolve(1).map(x => 2+x)`
+- Execute a future: `Future.success(1).run(value => console.log(value), error => console.error(error))`.
 
-- Map async values to another async value: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.resolve(1).flatMap(x => Future.resolve(2+x))`
+- Map async value: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
+
+- Map async values to another async value: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.resolve(2+x))`
 
 - Parallel execution (of the same type): `Promise.all(promises)` -> `Future.parallel(futures)`
 
@@ -45,6 +47,6 @@ const value3$ = Future.joinObj({
 }).map(({ n, s } => n + parseInt(s))
 ```
 
-### Cancel futures with React
+### Cancellable effects with React
 
 https://github.com/EyeSeeTea/predictor-extended-app/blob/main/src/webapp/hooks/useCallbackEffect.ts
