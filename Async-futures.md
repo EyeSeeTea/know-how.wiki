@@ -30,7 +30,7 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 
 - Map async value: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
 
-- Map async values to another async value: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.resolve(2+x))`
+- Map async values to another async value: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.success(2+x))`
 
 - Parallel execution (of the same type): `Promise.all(promises)` -> `Future.parallel(futures)`
 
