@@ -39,7 +39,7 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 - Run N futures (of any type) in parallel: 
 
 ```
-Future.joinObj({
+const value3$ = Future.joinObj({
   n: Future.success(1),
   s: Future.success("2"),
 }).map(({ n, s } => n + parseInt(s))
