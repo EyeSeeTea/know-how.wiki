@@ -44,3 +44,7 @@ const value3$ = Future.joinObj({
   s: Future.success("2"),
 }).map(({ n, s } => n + parseInt(s))
 ```
+
+### Cancel futures with React
+
+https://github.com/EyeSeeTea/predictor-extended-app/blob/main/src/webapp/hooks/useCallbackEffect.ts
