@@ -1,6 +1,6 @@
 ## Description
 
-Futures are a control structure similar to [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Like Promises, Futures represent the value arising from the success or failure of an asynchronous operation (I/O). The `Future` class we use in our projects is a thin wrapper over futures from [Fluture](https://github.com/fluture-js/Fluture). 
+Futures are a control structure similar to [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Like Promises, Futures represent the value arising from the success or failure of an asynchronous operation (I/O). The `Future` class we use in our projects is a thin OOP wrapper over futures from [Fluture](https://github.com/fluture-js/Fluture). 
 
 ### Why futures instead of Promises?
 
@@ -12,39 +12,39 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 
 #### Cons
 
-- We cannot use `async`/`await` anymore, so we have at least one extra indentation level.
+- We cannot use `async`/`await` anymore, so we have at least one extra indentation level (typically, a chain of `map`/`flatMap` calls).
 
 ### Differences with Promises
 
 - A JS Promise is executed when defined, not when the value is read. Futures are only executed when the command `run`.
 
-- Unlike Promises, a `future.run(onSuccess, onError)` forces the programmer to specify what to do if the computation ends in an error. 
+- Unlike Promises, when consuming a future (`future.run(onSuccess, onError)`), the programmer is forced to always write the error branch. 
 
 ### Typical usages
 
 - Create a success value: `Promise.resolve(1)` -> `Future.success(1)`
 
-- Create an error value: `Promise.reject("Some error")` -> `Future.error("Some error")`
+- Create an error value: `Promise.reject("Some error")` OR `throw "Some error"` -> `Future.error("Some error")`
 
-- Execute a future: `Future.success(1).run(value => console.log(value), error => console.error(error))`.
+- Execute a future: `Promise.resolve(1).then(value => console.log(value)).catch(error => console.error(error)` -> `Future.success(1).run(value => console.log(value), error => console.error(error))`.
 
-- Map async value: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
+- Process the value within the async: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
 
-- Map async values to another async value: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.success(2+x))`
+- Chain the value within the async to another async: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.success(2+x))`
 
-- Parallel execution (of the same type): `Promise.all(promises)` -> `Future.parallel(futures)`
+- Parallel execution (same async type): `Promise.all(promises)` -> `Future.parallel(futures)`
 
-- Sequential execution  (of the same type): `Future.sequential(futures)`
+- Sequential execution (same async type): `Future.sequential(futures)`
 
 - Run two futures (of any type) in parallel: `Future.join2(Future.success(1), Future.success("2")).map(([n, s] => n + parseInt(s))`. 
 
-- Run N futures (of any type) in parallel: 
+- Run N tagged futures (of any type) in parallel: 
 
 ```
 const value3$ = Future.joinObj({
-  n: Future.success(1),
-  s: Future.success("2"),
-}).map(({ n, s } => n + parseInt(s))
+  number: Future.success(1),
+  string: Future.success("2"),
+}).map(({ number, string } => number + parseInt(string))
 ```
 
 ### Cancellable effects with React
