@@ -4,13 +4,11 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 
 ### Why futures instead of Promises?
 
-#### Pros
-
-- Type-safe errors: Promise have type `Promise<T>`, there is no explicit error type. When you capture errors (`try/catch` or `promise.catch`), the error value has type `any` (typically, it will be an instance of `Error`, but it could be anything).
+- Type-safe errors: Promise have type `Promise<T>`, there is no explicit error type. When you capture errors (`try/catch` or `promise.catch`), the error value has type `any` (typically, it will be an instance of `Error`, but it could be anything). Futures have type `Future<Error, Data>` (typically, aliased as `type FutureData<Data> = Future<string, Data>`)
 
 - Futures can be cancelled. Promises cannot be cancelled once defined.
 
-#### Cons
+### Cons
 
 - We cannot use `async`/`await` anymore, so we have at least one extra indentation level (typically, a chain of `map`/`flatMap` calls).
 
@@ -28,9 +26,9 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 
 - Execute a future: `Promise.resolve(1).then(value => console.log(value)).catch(error => console.error(error)` -> `Future.success(1).run(value => console.log(value), error => console.error(error))`.
 
-- Process the value within the async: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
+- Convert the value within the async: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
 
-- Chain the value within the async to another async: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.success(2+x))`
+- Convert the value within the async to another async: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.success(2+x))`
 
 - Parallel execution (same async type): `Promise.all(promises)` -> `Future.parallel(futures)`
 
