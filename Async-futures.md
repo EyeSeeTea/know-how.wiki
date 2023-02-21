@@ -20,30 +20,17 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 
 ### Typical usages
 
-- Create a success value: `Promise.resolve(1)` -> `Future.success(1)`
-
-- Create an error value: `Promise.reject("Some error")` OR `throw "Some error"` -> `Future.error("Some error")`
-
-- Execute a future: `Promise.resolve(1).then(value => console.log(value)).catch(error => console.error(error)` -> `Future.success(1).run(value => console.log(value), error => console.error(error))`.
-
-- Convert the value within the async: `Promise.resolve(1).then(x => 2+x)` -> `Future.success(1).map(x => 2+x)`
-
-- Convert the value within the async to another async: `Promise.resolve(1).then(x => Promise.resolve(2+x))` -> `Future.success(1).flatMap(x => Future.success(2+x))`
-
-- Parallel execution (same async type): `Promise.all(promises)` -> `Future.parallel(futures)`
-
-- Sequential execution (same async type): `Future.sequential(futures)`
-
-- Run two futures (of any type) in parallel: `Future.join2(Future.success(1), Future.success("2")).map(([n, s] => n + parseInt(s))`. 
-
-- Run N tagged futures (of any type) in parallel: 
-
-```
-const value3$ = Future.joinObj({
-  number: Future.success(1),
-  string: Future.success("2"),
-}).map(({ number, string } => number + parseInt(string))
-```
+|                                                           | Promise                                                                                       | Future                                                                                                                                                         |
+|-----------------------------------------------------------|-----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Success value                                             | Promise.resolve(1)                                                                            | Future.success(1)                                                                                                                                              |
+| Error value                                               | Promise.reject("Some error")<br>throw "Some error"                                            | Future.reject("Some error")                                                                                                                                    |
+| Execute                                                   | promise<br>    .then(value => console.log(value))<br>    .catch(error => console.error(error) | future.run(<br>  value => console.log(value), <br>  error => console.error(error)<br>)                                                                         |
+| Convert the value<br>within the async                     | Promise.resolve(1).then(x => 2+x)                                                             | Future.success(1).map(x => 2+x)                                                                                                                                |
+| Convert the value<br>within the async to<br>another async | Promise.resolve(1)<br>    .then(x => Promise.resolve(2+x))                                    | Future.success(1)<br>     .flatMap(x => Future.success(2+x))                                                                                                   |
+| Parallel execution<br>(same async type)                   | Promise.all(promises)                                                                         | Future.parallel(futures)                                                                                                                                       |
+| Sequential execution<br>(same async type)                 | -                                                                                             | Future.sequential(futures)                                                                                                                                     |
+| Run two futures (of<br>any type) in parallel              | -                                                                                             | Future.join2(<br>    Future.success(1),<br>    Future.success("2")<br>).map(([n, s] => n + parseInt(s))                                                        |
+| Run N tagged futures<br>(of any type) in<br>parallel      | -                                                                                             | const value3$ = Future.joinObj({<br>  number: Future.success(1),<br>  string: Future.success("2"),<br>}).map(({ number, string } => number + parseInt(string)) |
 
 ### Cancellable effects with React
 
