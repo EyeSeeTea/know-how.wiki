@@ -2,27 +2,20 @@
 
 Requeriments for the session:
 
-CLI Tools: curl jq
-
-- Setup coding-dojo: https://github.com/EyeSeeTea/coding-dojo
-
-```
-git checkout -b dev/YOUR-NAME
-yarn install
-yarn start
-```
-
+- Requirements: `apt install curl jq`
+- Nodejs 16: https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04
+- Source: https://github.com/EyeSeeTea/coding-dojo. `git checkout -b dev/YOUR-NAME`, `yarn install`, `yarn start`.
 - How to create scripts in CRA projects: Use `src/scripts/example.ts` as template for new scripts. See also `src/scripts/tsconfig.json` and compare with the one in the root.
 - Use of @eyeseetea/d2-api.
 - Use of curl to access the DHIS2 API.
-- Use of jq to indent and get info from API responses.
+- Use of `jq` to indent and get info from API responses.
 - How to run TS scripts: `$ npx ts-node src/scripts/example.ts -u "https://admin:district@dev.eyeseetea.com/play"`
 - Scripts can be added to package.json.
 - Scripts use typed argparser library cmd-ts (https://cmd-ts.vercel.app/)
-- DHIS2 api: https://docs.dhis2.org/en/full/develop/dhis-core-version-master/developer-manual.html
+- DHIS2 API: https://docs.dhis2.org/en/full/develop/dhis-core-version-master/developer-manual.html
 - d2-api: https://github.com/EyeSeeTea/d2-api, https://www.npmjs.com/package/@eyeseetea/d2-api
 - d2-api implemented modules: https://github.com/EyeSeeTea/d2-api/blob/master/src/api/d2Api.ts
-- API metadata get: See how to get fields (specific filters, :all, :owner, nested fields), how to filter. Use curl for the same request. Do with TS script and curl+js.
+- API metadata get: See how to get fields (specific filters, :all, :owner, nested fields), how to filter. Use curl for the same request. Do with TS script and curl+jq.
 - API metadata post. Check always the status of the response. Same with `curl -H "Content-Type: application/json" -u admin:district -d@metadata.json URL/api/metadata`
 - What if an endpoint is not implemented in d2-api? `const data = await api.get<ExpectedResponse>("/api/system/info.json").getData()`
 - Usage of type helper `MetadaPick`. An example: `type D2UserQuery = MetadataPick<{ users: { fields: typeof usersFields } }>["users"][number] )`
