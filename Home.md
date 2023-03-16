@@ -7,3 +7,5 @@
 [[Application-architecture]]
 
 [[Utility packages]]
+
+[[Trainings]]
