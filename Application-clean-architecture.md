@@ -2,8 +2,6 @@
 
 ```
 - src
-  - data
-    - {Interface}{Implementation}Repository.ts
   - domain
     - entities
       - {Entity}.ts
@@ -11,6 +9,8 @@
       - {Interface}Repository.ts
     - usecases
       - {Action}UseCase.ts
+  - data
+    - {Interface}{Implementation}Repository.ts
   - webapp
     - components
     - pages
@@ -25,22 +25,10 @@ Conventions:
 - Use case class signature is normally the following: ``constructor(...repositories).execute(...parameters)``
 - Repository implementation follow a ``{Interface}{Implementation}`` naming:
   - Domain interface: StorageRepository
-  - Data implementation: StorageJSONRepository, StorageDHISRepository, etc...
+  - Data implementation: StorageJSONRepository, StorageDHISRepository, and so on.
 - Composition root is in the top level and acts as a service provider for each presentation layer.
 
 ### Clean architecture
-
-In this task, you should just get familiar with the architecture of the application. It uses:
-
--  React (bootstrapped from [create-react-app](https://reactjs.org/docs/create-a-new-react-app.html)).
--  100% [Typescript](https://www.typescriptlang.org/docs/handbook/intro.html) (use of `any` is banned).
-- Functional programming (immutable objects). [article](https://medium.com/@lizfaria/intro-to-es6-and-functional-programming-in-javascript-4bf25b7b8e63)
-- [Lodash](https://lodash.com/) as a utility library to work with immutable arrays/objects.
-- [Material UI](https://mui.com/).
-- [DHIS2](https://dhis2.org/): health management information system (HMIS), open source, web-based platform. Provides a very powerful API.
-- Architecture: [Clean architecture](https://www.techtarget.com/whatis/definition/clean-architecture) to organize the code. 
-
-#### Clean architecture
 
 - **Domain** layer (``/src/domain``): 
    - **Entities** (``/src/domain/entities``): The objects that define the business model of the app. Entities can only use other entities, no external libraries or modules should be imported.
@@ -52,16 +40,3 @@ In this task, you should just get familiar with the architecture of the applicat
 - **Presentation** layer (``/src/webapp``): React components. It can only use domain entities and the composition root.
 
 - The **composition root** (``/src/CompositionRoot.ts``) glues together use cases and data repositories. It will be called only from the presentation layer.
-
-### Server
-
-Test server: https://dev.eyeseetea.com/play/
-
-User: admin
-Password: district
-
-### Hints
- 
-- [_Typescript]_ The usage of type `any` should be avoided.
-- [_React]_ We use hooks useMemo/useCallback to keep props immutable.
-- [_React_] We abstract code to custom hooks whenever possible to keep components lean.
