@@ -17,8 +17,8 @@ Requeriments for the session:
 - d2-api implemented modules: https://github.com/EyeSeeTea/d2-api/blob/master/src/api/d2Api.ts
 - API metadata get: See how to get fields (specific filters, :all, :owner, nested fields), how to filter. Use curl for the same request. Do with TS script and curl+jq.
 - API metadata post. Check always the status of the response. Same with `curl -H "Content-Type: application/json" -u admin:district -d@metadata.json URL/api/metadata`
-- What if an endpoint is not implemented in d2-api? `const data = await api.get<ExpectedResponse>("/api/system/info.json").getData()`
-- Usage of type helper `MetadaPick`. An example: `type D2UserQuery = MetadataPick<{ users: { fields: typeof usersFields } }>["users"][number] )`
+- What if an endpoint is not implemented in d2-api? `const data = await api.request<ExpectedResponse>({ method: "get", url: "/api/system/info.json" }).getData()`.
+- Usage of type helper `MetadaPick` in the data layer. An example: `type D2User = MetadataPick<{ users: { fields: typeof usersFields } }>["users"][number] )`
 - How to debug JS scripts con node: `$ node --inspect-brk scripts.js`
 - How to debug TS scripts con ts-node: `$ TS_NODE_COMPILER_OPTIONS='{"module":"commonjs"}' node --inspect-brk -r ts-node/register script.ts`  
 - How to add new features to d2-api: in d2-api -> `yarn link` + `yarn build --watch`. in project using it: `yarn link @eyeseetea/d2-api`.
