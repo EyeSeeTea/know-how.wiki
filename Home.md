@@ -4,7 +4,7 @@
 
 [[Typescript]]
 
-[[Application-architecture]]
+[[Application clean architecture]]
 
 [[Utility packages]]
 
