@@ -9,7 +9,7 @@
 
 ## Requirements
 
-- apt install curl jq`
+- Debian/Ubuntu: `apt install curl jq`
 - Nodejs 16: https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04
 - Source: https://github.com/EyeSeeTea/coding-dojo. `git checkout -b dev/YOUR-NAME`, `yarn install`, `yarn start`.
 
@@ -22,7 +22,6 @@
 - How to debug JS scripts con node: `$ node --inspect-brk scripts.js`
 - How to debug TS scripts con ts-node: `$ TS_NODE_COMPILER_OPTIONS='{"module":"commonjs"}' node --inspect-brk -r ts-node/register script.ts`  
 
-
 ## API
 
 - DHIS2 API: https://docs.dhis2.org/en/full/develop/dhis-core-version-master/developer-manual.html
@@ -33,3 +32,4 @@
 - What if an endpoint is not implemented in d2-api? `const data = await api.request<ExpectedResponse>({ method: "get", url: "/api/system/info.json" }).getData()`.
 - Usage of type helper `MetadataPick` in the data layer. An example: `type D2User = MetadataPick<{ users: { fields: typeof usersFields } }>["users"][number] )`
 - How to add new features to d2-api: in d2-api -> `yarn link` + `yarn build --watch`. in project using it: `yarn link @eyeseetea/d2-api`.
+- To share requests with another developer: Chrome/Firefox -> devtools -> Network -> right-click on request -> `Copy as cURL`.
