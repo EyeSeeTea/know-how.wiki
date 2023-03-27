@@ -1,3 +1,3 @@
-* Law of Demeter - [presetation](https://docs.google.com/presentation/d/1hPqrFxUEPwvRHyH9oo7j96VPfifuB_TudYBigTMw0_c/edit?usp=sharing)
-* Unit Testing Introduction - [presetation](https://docs.google.com/presentation/d/1NDDCETcs1Qrzr4p_XvyxEgghms8feRPSgsuYyHEkcJA/edit?usp=sharing)
-* Continuous Integration - [presetation](https://docs.google.com/presentation/d/1wZjpSpGsLC2fMD1gXzSH5Xu_z3LZjXvAYGMocFfLbB4/edit?usp=sharing)
+* Law of Demeter - [presentation](https://docs.google.com/presentation/d/1hPqrFxUEPwvRHyH9oo7j96VPfifuB_TudYBigTMw0_c/edit?usp=sharing)
+* Unit Testing Introduction - [presentation](https://docs.google.com/presentation/d/1NDDCETcs1Qrzr4p_XvyxEgghms8feRPSgsuYyHEkcJA/edit?usp=sharing)
+* Continuous Integration - [presentation](https://docs.google.com/presentation/d/1wZjpSpGsLC2fMD1gXzSH5Xu_z3LZjXvAYGMocFfLbB4/edit?usp=sharing)
