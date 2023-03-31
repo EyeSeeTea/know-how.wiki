@@ -1,5 +1,7 @@
 # d2-api 
 
+- [Presentation](https://docs.google.com/presentation/d/1Vw15f0nfhltUZedlpsbWHu8aX59MufkFM2Mcca_6NV8/edit?usp=sharing)
+
 ## Goals
 
 - Use of @eyeseetea/d2-api.
