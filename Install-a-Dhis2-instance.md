@@ -41,13 +41,31 @@ $ sudo apt-get install postgresql-10 postgresql-contrib-10 postgresql-10-postgis
 $ sudo apt-get install postgresql postgresql-contrib postgresql-12-postgis-3 tomcat9-user
 ```
 
+Configure custom postgres parameters:
+
+```
+# /etc/postgresql/VERSION/main/postgresql.conf 
+
+checkpoint_completion_target = 0.8
+effective_cache_size = 8000MB
+maintenance_work_mem = 1024MB
+max_connections = 1000
+max_locks_per_transaction = 200
+random_page_cost = 1.1
+shared_buffers = 3200MB
+synchronous_commit = off
+temp_buffers = 16MB
+track_activity_query_size = 8192
+wal_writer_delay = 10000ms
+work_mem = 24MB
+```
+
 Set up the database:
 
 ```
 $ sudo -u postgres createuser -SDRP dhis
 $ sudo -u postgres createdb -O dhis dhis2
 $ sudo -u postgres psql -c "create extension postgis;" dhis2
-$ sudo vi /etc/postgresql/VERSION/main/postgresql.conf # Set max_locks_per_transaction = 1024
 $ sudo systemctl restart postgresql
 ```
 
