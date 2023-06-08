@@ -1,8 +1,10 @@
-## Meeting
+## Description
 
 - Every one brings to the meeting common technical decisions (DHIS2, React, TS, ...) that impact all the teams.
 - Technical proposals, showing some code.
-- Use EyeSeeTea/dhis2-app-skeleton as demo repository?
+
+## Meeting
+
 - Some features may be incremental.
 - Coding dojo -> in addition to the training sessions, add more docs, discussion.
 - Vite: creat-react-app alternative, migrate skeleton-app -> new projects.
