@@ -20,7 +20,7 @@
 
 ## Meeting (08/06/2023)
 
-- Bundle size:
+- [Arnau] Bundle size:
 
     - Analyze current bundle size:
         - yarn add -D source-map-explorer
@@ -29,3 +29,7 @@
         - yarn analyze
 
     - Github action for diff size: https://github.com/marketplace/actions/bundle-size-diff
+
+- [Sneha]:
+    - Glass: Top-down/bottom-up approach for Glass
+    - Glass: program rules engine. How to test? Separate to NPM package?
