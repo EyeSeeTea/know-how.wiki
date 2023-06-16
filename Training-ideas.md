@@ -1,9 +1,13 @@
-*- d2-api:
+## Done
+
+- d2-api:
     - overview
     - debug scripts
     - React app: compositionRoot -> repositories -> d2-api -> future.
-*- Demeter's Law
-*- Testing
+- Demeter's Law
+- Testing
+
+## Future
 
 - Clean Arch
 - Programming (general):
