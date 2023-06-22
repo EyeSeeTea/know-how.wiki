@@ -2,6 +2,7 @@ Update the Postgres configuration file:
 
 ```
 # /var/lib/postgresql/data/postgresql.conf
+
 logging_collector = on
 log_directory = 'pg_log'
 log_statement = 'all'
