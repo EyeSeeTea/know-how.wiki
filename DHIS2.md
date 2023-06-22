@@ -6,6 +6,10 @@
 
 [[Monitoring a Dhis2 instance]]
 
+## Log SQL
+
+[[Log DHIS2 SQL]]
+
 ## Version analysis
 
 [[DHIS2 Version analysis]]
