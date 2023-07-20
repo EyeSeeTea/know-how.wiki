@@ -1,9 +1,12 @@
 ## Description
 
-- Every one brings to the meeting common technical decisions (DHIS2, React, TS, ...) that impact all the teams.
-- Technical proposals, showing some code.
+- Objective: Everyone brings to the meeting technical decisions/questions (DHIS2, React, TS, GNU/Linux,...) that impact all the teams in EST.
 
-## Meeting
+## Meeting (20/08/2023)
+
+- [Eduardo] user-extended-app -> 500 on metadata users post -> Problem was that payload was missing `users[].userCredentials.id` (that was not required for DHIS < 2.37.9).
+
+## Meeting (06/08/2023)
 
 - Some features may be incremental.
 - Coding dojo -> in addition to the training sessions, add more docs, discussion.
