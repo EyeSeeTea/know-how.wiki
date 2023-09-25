@@ -1,20 +1,20 @@
 ## Description
 
-Futures are a control structure similar to [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Like Promises, Futures represent the value arising from the success or failure of an asynchronous operation (I/O). The `Future` class we use in our projects is a thin OOP wrapper over futures from [Fluture](https://github.com/fluture-js/Fluture). 
+Futures are a control structure similar to [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). Like Promises, Futures represent a value arising from the success or failure of an asynchronous operation (I/O). The `Future` class we use in our projects is a thin wrapper over futures from [Fluture](https://github.com/fluture-js/Fluture) or [real-cancellable-promises](https://github.com/srmagura/real-cancellable-promise). 
 
 ### Why futures instead of Promises?
 
-- Type-safe errors: Promise have type `Promise<T>`, there is no explicit error type. When you capture errors (`try/catch` or `promise.catch`), the error value has type `any` (typically, it will be an instance of `Error`, but it could be anything). Futures have type `Future<Error, Data>` (typically, aliased as `type FutureData<Data> = Future<string, Data>`)
+- Type-safe errors: Promise have type `Promise<T>`, so there is no explicit error type. When you capture errors (`try/catch` or `promise.catch`), the error value is unknown. Typically, it will be an instance of `Error`, but it could be anything. Futures have type `Future<Error, Data>` instead.
 
 - Futures can be cancelled. Promises cannot be cancelled once defined.
 
 ### Cons
 
-- We cannot use `async`/`await` anymore, so we have at least one extra indentation level (typically, a chain of `map`/`flatMap` calls).
+- We cannot use `async`/`await` anymore, so we have at least one extra indentation level (typically, a chain of `map`/`flatMap` calls). Check `Async.block` for the real-cancellable-promise backedn.
 
 ### Differences with Promises
 
-- A JS Promise is executed when defined, not when the value is read. Futures are only executed when the command `run`.
+- A JS Promise is executed when defined, not when the value is read. Futures are only executed when the command `run` is executed.
 
 - Unlike Promises, when consuming a future (`future.run(onSuccess, onError)`), the programmer is forced to always write the error branch. 
 
@@ -32,6 +32,6 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 | Run two futures (of<br>any type) in parallel              | -                                                                                             | Future.join2(<br>    Future.success(1),<br>    Future.success("2")<br>).map(([n, s] => n + parseInt(s))                                                        |
 | Run N tagged futures<br>(of any type) in<br>parallel      | -                                                                                             | const value3$ = Future.joinObj({<br>  number: Future.success(1),<br>  string: Future.success("2"),<br>}).map(({ number, string } => number + parseInt(string)) |
 
-### Cancellable effects with React
+### Callable effects with React
 
 https://github.com/EyeSeeTea/predictor-extended-app/blob/main/src/webapp/hooks/useCallbackEffect.ts
