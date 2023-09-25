@@ -32,6 +32,6 @@ Futures are a control structure similar to [Promises](https://developer.mozilla.
 | Run two futures (of<br>any type) in parallel              | -                                                                                             | Future.join2(<br>    Future.success(1),<br>    Future.success("2")<br>).map(([n, s] => n + parseInt(s))                                                        |
 | Run N tagged futures<br>(of any type) in<br>parallel      | -                                                                                             | const value3$ = Future.joinObj({<br>  number: Future.success(1),<br>  string: Future.success("2"),<br>}).map(({ number, string } => number + parseInt(string)) |
 
-### Callable effects with React
+### Cancellable effects with React
 
 https://github.com/EyeSeeTea/predictor-extended-app/blob/main/src/webapp/hooks/useCallbackEffect.ts
