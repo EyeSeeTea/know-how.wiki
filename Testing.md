@@ -2,7 +2,7 @@
 
 ## Domain testing
 
-### unit test of entities
+### Unit test of entities
 
 https://github.com/EyeSeeTea/malaria-threats-map-server/blob/development/src/downloads/domain/__test__/downloads.spec.ts
 
