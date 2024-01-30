@@ -2,11 +2,11 @@
 
 ## Domain testing
 
-### Unit test of entities
+### Unit tests of entities
 
 https://github.com/EyeSeeTea/malaria-threats-map-server/blob/development/src/downloads/domain/__test__/downloads.spec.ts
 
-### Unit test of value objects
+### Unit tests of value objects
 
 https://github.com/EyeSeeTea/malaria-threats-map-server/blob/development/src/downloads/domain/__test__/Email.spec.ts
 
@@ -14,13 +14,13 @@ https://github.com/EyeSeeTea/malaria-threats-map-server/blob/development/src/dow
 
 https://github.com/EyeSeeTea/dhis2-gee-app/blob/master/src/domain/usecases/__tests__/ImportUseCase.spec.ts
 
-## Integration testing with Dhis2
+## Integration tests with Dhis2
 
 https://github.com/EyeSeeTea/uhcpw/blob/development/src/data/repositories/__tests__/CountryD2Repository.spec.ts
 
 https://github.com/EyeSeeTea/uhcpw/blob/development/src/data/repositories/__tests__/PersonD2Repository.spec.ts
 
-## Acceptance testing using React Testing Library
+## Acceptance tests using React Testing Library
 
 https://github.com/EyeSeeTea/uhcpw/blob/development/src/webapp/pages/resources/by-type/__tests__/ResourcesByTypePage.spec.tsx
 
