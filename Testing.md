@@ -14,13 +14,17 @@ https://github.com/EyeSeeTea/malaria-threats-map-server/blob/development/src/dow
 
 https://github.com/EyeSeeTea/dhis2-gee-app/blob/master/src/domain/usecases/__tests__/ImportUseCase.spec.ts
 
-## Integration tests with Dhis2
+## Data testing
+
+### Integration tests against Dhis2
 
 https://github.com/EyeSeeTea/uhcpw/blob/development/src/data/repositories/__tests__/CountryD2Repository.spec.ts
 
 https://github.com/EyeSeeTea/uhcpw/blob/development/src/data/repositories/__tests__/PersonD2Repository.spec.ts
 
-## Acceptance tests using React Testing Library
+## Presentation testing
+
+### Acceptance tests using React Testing Library
 
 https://github.com/EyeSeeTea/uhcpw/blob/development/src/webapp/pages/resources/by-type/__tests__/ResourcesByTypePage.spec.tsx
 
