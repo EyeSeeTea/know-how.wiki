@@ -29,3 +29,18 @@ Including an iframe (Dashboard, Data Entry, ...) in an app just works when runni
 ## Data Entry openness
 
 [[Data Entry openness]]
+
+## Postgres memory usage
+
+Rough formula:
+
+```
+Max memory usage =
+    shared_buffers +
+    (temp_buffers + work_mem) * max_connections + 
+    maintenance_work_mem * autovacuum_num_workers
+```
+
+```
+$ psql -h localhost -U dhis -d dhis2 -c 'SHOW ALL;'
+```
