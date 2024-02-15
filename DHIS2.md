@@ -44,3 +44,5 @@ Max memory usage =
 ```
 $ psql -h localhost -U dhis -d dhis2 -c 'SHOW ALL;'
 ```
+
+https://github.com/jfcoz/postgresqltuner
