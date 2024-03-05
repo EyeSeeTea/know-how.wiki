@@ -1,0 +1,48 @@
+## Using CSS Logical Properties
+
+While physical properties (left, right, top, bottom) refer to fixed positioning and are not sensitive to different writing systems and directions, logical properties are. This distinction is incredibly useful when creating a website in multiple languages. By using logical properties, we ensure that our layout displays correctly, whether the page is set to languages written from left to right (like English), those written from right to left (like Arabic), or even those written vertically (like Japanese).
+
+### Logical properties
+
+- `inline-start` (analog to `left`)
+- `inline-end` (analog to `right`)
+- `block-start` (analog to `top`)
+- `block-end` (analog to `bottom`)
+
+### What properties we can use as logical with full browser support?
+
+- Margins, borders, paddings 
+- Floating, positioning
+- Text alignment
+
+```ts
+margin-block-end: 40px;
+border-inline-start: 1px;
+padding-block: 20px;
+
+float: inline-end; 
+clear: inline-start;
+inset-block-end: 100%;
+
+text-align: start;
+```
+
+You can check the full list of logical properties [here](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Logical_Properties).
+
+
+**Note:** shortcuts such as `padding: 10px 20px` apply physical properties, which can create issues when working with vertical writing modes. To avoid complications, only use the `padding` shortcut when all four sides have the same value. Otherwise, it's recommended to use separate `padding-inline` and `padding-block` properties to ensure proper formatting and consistency.
+
+```ts
+// Avoid this
+padding: 10px 20px;
+
+// Do this instead
+padding-block: 10px;
+padding-inline: 20px;
+  
+// This one is fine as the four values are the same
+padding: 13px;
+
+// Logical shortcuts
+margin-block: 10px 20px; 
+margin-inline: 5px;
