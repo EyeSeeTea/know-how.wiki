@@ -45,4 +45,6 @@ padding: 13px;
 
 // Logical shortcuts
 margin-block: 10px 20px; 
-margin-inline: 5px;
+// analog to
+margin-block-start: 10px;
+margin-block-end: 20px;
