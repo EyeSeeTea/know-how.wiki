@@ -1,5 +1,15 @@
 # Debug a running DHIS2 instance
 
+## d2-docker
+
+d2-docker automatically exposes PORT-1000 as debugging port (DHIS2:8080 -> debug_port=7080):
+
+https://github.com/EyeSeeTea/d2-docker/pull/120
+
+To setup IDEA, see: https://github.com/EyeSeeTea/ESTools/blob/feature/run-dhis2-war-with-debug/DHIS2/jetty_runner/README.md
+
+## Manual
+
 To debug a running DHIS2 instance you need:
 
 - A running instance with debug flags set in JAVA_OPTS (can be executed either with jetty-runner or d2-docker)
