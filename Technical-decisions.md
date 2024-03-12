@@ -38,3 +38,16 @@
 - Sneha:
     - Glass: Top-down/bottom-up approach for Glass
     - Glass: program rules engine. How to test? Separate to NPM package?
+
+## Technical decisions (12/03/2023)
+
+- Eduardo: DHIS2 (2.38) GET /api/events?filter=...&order=... -> SQL bug
+
+- Sneha: POST dataValueSets
+
+- d2-docker:
+    - DHIS2 >= 41 need Java 17 (PR in d2-docker, required for create core)
+    - export debug PORT-1000 -> Idea
+    - https://github.com/EyeSeeTea/know-how/wiki/Debug-DHIS2-Instance
+
+- feedback-app (jquery, github/clickup) -> feedback-component (react, clickup)
