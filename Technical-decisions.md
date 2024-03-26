@@ -51,3 +51,9 @@
     - https://github.com/EyeSeeTea/know-how/wiki/Debug-DHIS2-Instance
 
 - feedback-app (jquery, github/clickup) -> feedback-component (react, clickup)
+
+= Technical decisions (26/03/2024)
+
+- Sneha: async tracker (to be reviewed in more details)
+- Eduardo: data entry instantatious indicators? data-entry does with eval. Probably best option: analytics (continous). Also: categoryOptionCombo.displayName not translated from categoryOption.displayName
+- Arnau: d2-docker start --debug-port=N working + "audit" SQL table may come handy: select createdat, audittype, auditscope, createdby, klass from audit where auditscope = 'TRACKER' order by createdat desc limit 20
