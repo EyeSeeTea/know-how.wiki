@@ -55,5 +55,5 @@
 ## Technical decisions (26/03/2024)
 
 - Sneha: async tracker (to be reviewed in more details)
-- Eduardo: data entry instantatious indicators? data-entry does with eval. Probably best option: analytics (continous). Also: categoryOptionCombo.displayName not translated from categoryOption.displayName
-- Arnau: 1) d2-docker start --debug-port=N working, 2) "audit" SQL table may come handy: `select createdat, audittype, auditscope, createdby, klass from audit where auditscope = 'TRACKER' order by createdat desc limit 20`
+- Eduardo: data entry instantaneous indicators? data-entry does with eval. Probably best option: analytics (continous). Also: categoryOptionCombo.displayName not translated from categoryOption.displayName
+- Arnau: 1) `d2-docker start --debug-port=N` tested by Sneha/Ana, 2) "audit" SQL table may come handy: `select createdat, audittype, auditscope, createdby, klass from audit where auditscope = 'TRACKER' order by createdat desc limit 20`
