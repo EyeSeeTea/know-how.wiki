@@ -1,4 +1,4 @@
-## Next-Gen Image Formats
+## Adopting Next-Gen Image Formats
 
 W3C recently published an draft on [Web Sustainability Guidelines (WSG)](https://w3c.github.io/sustyweb/glance.html#abstract) where they make a point about taking a [more sustainable approach to image assets](https://w3c.github.io/sustyweb/#take-a-more-sustainable-approach-to-image-assets). After avoiding all unnecessary assets at the design phase, it is suggested to optimize and compress images, which is where next-gen formats can come in handy.
 
