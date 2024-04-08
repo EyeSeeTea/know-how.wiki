@@ -23,7 +23,7 @@ While physical properties (left, right, top, bottom) refer to fixed positioning 
 - `block-start` (analog to `top`)
 - `block-end` (analog to `bottom`)
 
-### What properties we can use as logical with full browser support?
+### What properties can we use as logical with full browser support?
 
 - Margins, borders, paddings 
 - Floating, positioning
