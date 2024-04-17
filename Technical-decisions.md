@@ -57,3 +57,14 @@
 - Sneha: async tracker (to be reviewed in more detail)
 - Eduardo: data entry instantaneous indicators? data-entry does with `eval`. Probably best option: analytics (continuous). Also: categoryOptionCombo.displayName not translated from categoryOption.displayName
 - Arnau: 1) `d2-docker start --debug-port=N` tested by Sneha/Ana, 2) "audit" SQL table may come handy: `select createdat, audittype, auditscope, createdby, klass from audit where auditscope = 'TRACKER' order by createdat desc limit 20`
+
+
+== Technical decisions (09/04/2024)
+
+- Eduardo: d2-ui-components, errores typescript con yarn link en un proyecto con vite (nuevo skeleton).
+- Jorge: añadir al wiki know-how casos de uso clean arch con escenarios típicos en EST apps React.
+- Arnau: latest DHIS2, plugin js deprecated, how to render visualizations in our React apps (uses iframe) -> Jorge
+
+- Milorad: meet for initial handover, still a lot to go (CNB, Samaritans, OCG, MSF, ...)
+- Arnau: how to use Oslo apps: approval-app, capture-app, something else? dashboard-app, ...
+ -> preguntas para Oslo
