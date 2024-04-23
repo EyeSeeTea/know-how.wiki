@@ -58,7 +58,6 @@
 - Eduardo: data entry instantaneous indicators? data-entry does with `eval`. Probably best option: analytics (continuous). Also: categoryOptionCombo.displayName not translated from categoryOption.displayName
 - Arnau: 1) `d2-docker start --debug-port=N` tested by Sneha/Ana, 2) "audit" SQL table may come handy: `select createdat, audittype, auditscope, createdby, klass from audit where auditscope = 'TRACKER' order by createdat desc limit 20`
 
-
 == Technical decisions (09/04/2024)
 
 - Eduardo: d2-ui-components, errores typescript con yarn link en un proyecto con vite (nuevo skeleton).
@@ -68,3 +67,17 @@
 - Milorad: meet for initial handover, still a lot to go (CNB, Samaritans, OCG, MSF, ...)
 - Arnau: how to use Oslo apps: approval-app, capture-app, something else? dashboard-app, ...
  -> preguntas para Oslo
+
+== Technical decisions (23/04/2024)
+
+- Ana: 
+ - Question about api ~rename function, is it supported in d2-api? YES
+  `displayShortName: { $fn: { name: "rename", to: "shortName" } } as const`
+  https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-240/metadata.html
+
+- Eduardo: 
+ - dataElement.valueType = "REFERENCE". Can we use that to reference to event (by ID). We don't know. Check if updates trigger validations. Check dhis2-core for this valueType.
+ - reduce events response -> filter (by TEA and Data elements)
+
+- Sneha: 
+  - a condition about a programRule override should be in data or domain? as rules are a concept of the domain, we want this condition in the domain (use case or entity)
