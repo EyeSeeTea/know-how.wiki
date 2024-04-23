@@ -83,3 +83,5 @@
 - Sneha: 
 
    - A condition about a programRule override should be in data or domain? as rules are a concept of the domain, we want this condition in the domain (use case or entity)
+
+https://drive.google.com/file/d/1qU-LADqfYkJZpSqjdrz5Zmv22o6l60gK/view?usp=drive_link
