@@ -85,3 +85,13 @@
    - A condition about a programRule override should be in data or domain? as rules are a concept of the domain, we want this condition in the domain (use case or entity)
 
 https://drive.google.com/file/d/1qU-LADqfYkJZpSqjdrz5Zmv22o6l60gK/view?usp=drive_link
+
+## Technical decisions (07/05/2024)
+
+- Sneha: browser cache. Which layer in clean arch?
+
+- Jorge: git flow branches names? some mismatch feat vs feature -> let's create a page in the know how with the decisions.
+
+- Eduardo: Data Entry app bug on double click data value -> history/audit pop-up (already reported by Ina in JIRA).
+
+- Arnau: Typescript: Instead of using `[a, b, c].join(", ")`, create a utils function `function join(strings: string[], joinChar: string): string` and use `join([a, b, c], ", ")`. This makes sure only string values are to be joined (useful on refactors). In general, write your TS code so the compiler can help you.
