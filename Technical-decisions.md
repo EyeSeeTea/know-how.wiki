@@ -95,3 +95,5 @@ https://drive.google.com/file/d/1qU-LADqfYkJZpSqjdrz5Zmv22o6l60gK/view?usp=drive
 - Eduardo: Data Entry app bug on double click data value -> history/audit pop-up (already reported by Ina in JIRA).
 
 - Arnau: Typescript: Instead of using `[a, b, c].join(", ")`, create a utils function `function join(strings: string[], joinChar: string): string` and use `join([a, b, c], ", ")`. This makes sure only string values are to be joined (useful on refactors). In general, write your TS code so the compiler can help you.
+
+https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=sharing&ts=663a1e24
