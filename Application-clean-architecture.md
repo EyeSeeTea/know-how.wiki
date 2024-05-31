@@ -43,5 +43,5 @@ Conventions:
 
 ### Examples
 
-Here, you can view examples of Clean Architecture
-https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples
+Here, you can view examples of Clean Architecture:
+- [Import](https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90--Import)
