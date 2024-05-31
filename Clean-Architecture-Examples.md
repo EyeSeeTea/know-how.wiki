@@ -11,6 +11,7 @@ Application to enter data values with a form.
 * New requirement:
 Implement the possibility to enter bulk data values from a file.
 
+
 ### Bad implementation 1
 
 This implementation creates a ImportUseCase receiving a CSV File as parameter and calling to an import method in the repository passing the CSV File.
@@ -80,7 +81,7 @@ export class DataValueD2RepositoryImpl implements DataValueRepository {
 This implementation is a bad implementation for the next reasons:
 * Responsibilities:
    - Import method in the repository has a lot of responsibilities (a lot of reasons to change):
-      - Knows excel: Read th CSV in a d2 repository (if in the future we change from CSV to JSON this method should change) 
+      - Knows excel: Read the CSV in a d2 repository (if in the future we change from CSV to JSON this method should change) 
       - Knows dhis2: Map between domain and dhis2 model and call to endpoints (if in the future the model or endpoint in dhis2 change this method should change) 
       - Knows enterprise business rules: if in this app for a data value the value should be > 10, the validation is done here (if in the future the enterprise business rules this method should change) 
      - Knows application business rules: if in this app only is possible to upload 100 data values in a bulk the validation is done here (if in the future the enterprise business rules this method should change) 
@@ -93,7 +94,7 @@ This implementation is a bad implementation for the next reasons:
 
 ### Good implementation 
 
-This implementation creates a ImportUseCase receiving a DataValue array as parameter and calling to an import method in the repository passing the array.
+This implementation creates a ImportUseCase receiving a DataValue array as parameter and calling the save method in the repository passing the array.
 
 #### Presentation
 
@@ -189,7 +190,12 @@ This implementation is a good implementation for the next reasons:
     - Knows dhis2: Map between domain and dhis2 model and call to endpoints 
     - Knows enterprise business rules: the domain entity contains this rules
     - Knows application business rules: use case is the unique place that knows this rules
-* The repository behave like a collection save is similar to add and the most important receive an expected a known type (domain entity)
+* The repository behaves like a collection save is similar to add and the most important receive an expected a known type (domain entity)
 * Repository receive a domain entity 
-* It's easy to change: if we have in the future to implement CSV and JSON there are a lot of possible code to reuse, we will need implement a new parse in the input part (custom hook)
+* It's easy to change: if we have in the future to implement CSV and JSON there are a lot of possible code to reuse, we will need to implement a new parse in the input part (custom hook)
 * It's possible to create unit tests for enterprise and application business logic
+
+## Summary
+
+Here the key to model a good implementation is understand that the file is not the data source of the application, then a repository is not necessary to read it. It is an input mechanism to enter bulk data, equal than the form to enter a simple data. We must understand the form and the file, in this case, like an input mechanism and treat it the same way.
+
