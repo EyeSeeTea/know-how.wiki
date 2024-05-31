@@ -80,10 +80,14 @@ export class DataValueD2RepositoryImpl implements DataValueRepository {
 This implementation is a bad implementation for the next reasons:
 * Responsibilities:
    - Import method in the repository has a lot of responsibilities (a lot of reasons to change):
-      - Read the Map CSV in a d2 repository (if in the future we change from CSV to JSON this method should change) 
-      - Map between domain and dhis2 model (if in the future the model in dhis2 change this method should change) 
-   - The repository doesn't behave like a collection (import is not a typical collection function)
-   - Repository doesn't receive a domain entity (remember: repositories receive domain entities and return domain entities)
+      - Knows excel: Read th CSV in a d2 repository (if in the future we change from CSV to JSON this method should change) 
+      - Knows dhis2: Map between domain and dhis2 model and call to endpoints (if in the future the model or endpoint in dhis2 change this method should change) 
+      - Knows enterprise business rules: if in this app for a data value the value should be > 10, the validation is done here (if in the future the enterprise business rules this method should change) 
+     - Knows application business rules: if in this app only is possible to upload 100 data values in a bulk the validation is done here (if in the future the enterprise business rules this method should change) 
+* The repository doesn't behave like a collection (import is not a typical collection function)
+* Repository doesn't receive a domain entity (remember: repositories receive domain entities and return domain entities)
+* Is not easy to change: if we have in the future to implement CSV and JSON there are no possible code to reuse, and probably we will duplicate a lot of code 
+* It's not possible to create unit tests for enterprise and application business logic
 
 
 
