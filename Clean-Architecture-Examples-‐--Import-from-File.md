@@ -60,7 +60,7 @@ export class importDataValuesUseCase {
 
 ```TypeScript
 
-export class DataValueD2RepositoryImpl implements DataValueRepository {
+export class DataValueD2Repository implements DataValueRepository {
     import(file: File):FutureData<void> {
         const spreadsheet = await this.readFile(file);
 
@@ -170,7 +170,7 @@ export class importDataValuesUseCase {
 
 ```TypeScript
 
-export class DataValueD2RepositoryImpl implements DataValueRepository {
+export class DataValueD2Repository implements DataValueRepository {
     async import(dataValues: DataValues):FutureData<void> {
         const d2DataValues = this.maptoD2DataValues
 
