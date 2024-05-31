@@ -1,5 +1,3 @@
-## Import
-
 When we are going to model an import action, it is very important to take in account the context.
 
 This example is a situation where we have a React app connected to Dhis2 API. In this case, Dhis2 is the data source of the application.
@@ -12,11 +10,11 @@ Application to enter data values with a form.
 Implement the possibility to enter bulk data values from a file.
 
 
-### Bad implementation 1
+## Bad implementation 1
 
 This implementation creates a ImportUseCase receiving a CSV File as parameter and calling to an import method in the repository passing the CSV File.
 
-#### Presentation
+### Presentation
 
 ```TypeScript
 export function useUploadFile() {
@@ -39,7 +37,7 @@ export function useUploadFile() {
 }
 ```
 
-#### Domain
+### Domain
 
 ```TypeScript
 export interface DataValueRepository {
@@ -58,7 +56,7 @@ export class importDataValuesUseCase {
 }
 ```
 
-#### Data
+### Data
 
 ```TypeScript
 
@@ -77,7 +75,7 @@ export class DataValueD2RepositoryImpl implements DataValueRepository {
 ```
 
 
-#### Reasons
+### Reasons
 This implementation is a bad implementation for the next reasons:
 * Responsibilities:
    - Import method in the repository has a lot of responsibilities (a lot of reasons to change):
@@ -92,11 +90,11 @@ This implementation is a bad implementation for the next reasons:
 
 
 
-### Good implementation 
+## Good implementation 
 
 This implementation creates a ImportUseCase receiving a DataValue array as parameter and calling the save method in the repository passing the array.
 
-#### Presentation
+### Presentation
 
 ```TypeScript
 export function useUploadFile() {
@@ -125,7 +123,7 @@ export function useUploadFile() {
 }
 ```
 
-#### Domain
+### Domain
 
 ```TypeScript
 export class DataValue extends Struct<DataValueAttrs>() {
@@ -168,7 +166,7 @@ export class importDataValuesUseCase {
 }
 ```
 
-#### Data
+### Data
 
 ```TypeScript
 
@@ -183,7 +181,7 @@ export class DataValueD2RepositoryImpl implements DataValueRepository {
 ```
 
 
-#### Reasons
+### Reasons
 This implementation is a good implementation for the next reasons:
 * Responsibilities: every responsibility is separated in a different place
     - Knows excel: Custom hook is the unique place that knows about Excel and how to parse to domain entity
