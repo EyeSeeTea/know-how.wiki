@@ -13,7 +13,7 @@ Implement the possibility to enter bulk data values from a file.
 
 ### Bad implementation 1
 
-This implementation creates a ImportUseCase receiving a CSV File as parameter and calling to an import method in the repository paasing the CSV File.
+This implementation creates a ImportUseCase receiving a CSV File as parameter and calling to an import method in the repository passing the CSV File.
 
 #### Presentation
 
@@ -26,7 +26,7 @@ export function useUploadFile() {
     const onDropFile = useCallback((file: File) => { setFile(file); },[]);
 
     const import = useCallback(() => {
-        compositionRoot.dataValues.import(file);
+        compositionRoot.dataValues.import(file).run(..., ...);;
     },[uploadedFile, compositionRoot.dataValues])
 
 
@@ -51,7 +51,7 @@ export interface DataValueRepository {
 export class importDataValuesUseCase {
     constructor(private dataValuesRepository: DataValueRepository) {}
 
-    async import(file: File):FutureData<void> {
+    import(file: File):FutureData<void> {
         return this.dataValuesRepository.import(file);
     }
 }
@@ -62,7 +62,7 @@ export class importDataValuesUseCase {
 ```TypeScript
 
 export class DataValueD2RepositoryImpl implements DataValueRepository {
-    async import(file: File):FutureData<void> {
+    import(file: File):FutureData<void> {
         const spreadsheet = await this.readFile(file);
 
         const dataValues = parseToDataValues(spreadsheet);
@@ -86,9 +86,110 @@ This implementation is a bad implementation for the next reasons:
      - Knows application business rules: if in this app only is possible to upload 100 data values in a bulk the validation is done here (if in the future the enterprise business rules this method should change) 
 * The repository doesn't behave like a collection (import is not a typical collection function)
 * Repository doesn't receive a domain entity (remember: repositories receive domain entities and return domain entities)
-* Is not easy to change: if we have in the future to implement CSV and JSON there are no possible code to reuse, and probably we will duplicate a lot of code 
+* It's not easy to change: if we have in the future to implement CSV and JSON there are no possible code to reuse, and probably we will duplicate a lot of code 
 * It's not possible to create unit tests for enterprise and application business logic
 
 
 
 ### Good implementation 
+
+This implementation creates a ImportUseCase receiving a DataValue array as parameter and calling to an import method in the repository passing the array.
+
+#### Presentation
+
+```TypeScript
+export function useUploadFile() {
+    const { compositionRoot } = useAppContext();
+
+    const [dataValues, setDataValues] = useState<DataValue[]>([]);
+
+    const onDropFile = useCallback((file: File) => { 
+       const spreadsheet = await this.readFile(file);
+
+       const dataValues = parseToDataValues(spreadsheet);
+       
+       setDataValues(dataValues); 
+    },[]);
+
+    const import = useCallback(() => {
+        compositionRoot.dataValues.import(dataValues).run(..., ...);;
+    },[dataValues, compositionRoot.dataValues])
+
+
+    return {
+        dataValues,
+        onDropFile,
+        import
+    };
+}
+```
+
+#### Domain
+
+```TypeScript
+export class DataValue extends Struct<DataValueAttrs>() {
+    createNew(attrs: DataValueAttrs): DataValue {
+        const value = +attrs.value;
+
+        // Enterprise business logic
+        if (isNaN(value)) {
+            throw new Error("Number value is required");
+        } else {
+            if (value < 10){
+                throw new Error("Value is too low");
+            }
+
+            return DataValue.create(attrs);
+        }
+    }
+}
+```
+
+```TypeScript
+export interface DataValueRepository {
+    get(): FutureData<DataValue[]>;
+    save(dataValues: DataValues): FutureData<void>;
+}
+```
+
+```TypeScript
+export class importDataValuesUseCase {
+    constructor(private dataValuesRepository: DataValueRepository) {}
+
+    import(dataValues: DataValues):FutureData<void> {
+        // Application business logic
+        if (dataValues.length > 100){
+            return Future.error("Only a max of 100 data values is allowed");
+        }
+
+        return this.dataValuesRepository.import(file);
+    }
+}
+```
+
+#### Data
+
+```TypeScript
+
+export class DataValueD2RepositoryImpl implements DataValueRepository {
+    async import(dataValues: DataValues):FutureData<void> {
+        const d2DataValues = this.maptoD2DataValues
+
+        return this.saveDataValues(d2DataValues);
+    }
+    ...
+}
+```
+
+
+#### Reasons
+This implementation is a good implementation for the next reasons:
+* Responsibilities: every responsibility is separated in a different place
+    - Knows excel: Custom hook is the unique place that knows about Excel and how to parse to domain entity
+    - Knows dhis2: Map between domain and dhis2 model and call to endpoints 
+    - Knows enterprise business rules: the domain entity contains this rules
+    - Knows application business rules: use case is the unique place that knows this rules
+* The repository behave like a collection save is similar to add and the most important receive an expected a known type (domain entity)
+* Repository receive a domain entity 
+* It's easy to change: if we have in the future to implement CSV and JSON there are a lot of possible code to reuse, we will need implement a new parse in the input part (custom hook)
+* It's possible to create unit tests for enterprise and application business logic
