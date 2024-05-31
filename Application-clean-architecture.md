@@ -40,3 +40,8 @@ Conventions:
 - **Presentation** layer (``/src/webapp``): React components. It can only use domain entities and the composition root.
 
 - The **composition root** (``/src/CompositionRoot.ts``) glues together use cases and data repositories. It will be called only from the presentation layer.
+
+### Examples
+
+Here, you can view examples of Clean Architecture
+https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples
