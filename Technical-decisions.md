@@ -97,3 +97,13 @@ https://drive.google.com/file/d/1qU-LADqfYkJZpSqjdrz5Zmv22o6l60gK/view?usp=drive
 - Arnau: Typescript: Instead of using `[a, b, c].join(", ")`, create a utils function `function join(strings: string[], joinChar: string): string` and use `join([a, b, c], ", ")`. This makes sure only string values are to be joined (useful on refactors). In general, write your TS code so the compiler can help you.
 
 https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=sharing&ts=663a1e24
+
+## Technical decisions (04/06/2024)
+
+- Ana: discussion about skeleton for libraries. We will try to re-use and expand dhis2-script-skeleton, because the base it's very similar (we'll create a separate build script for the library)
+
+- Eduardo: translations in user-extended-app not working. Problem: defaultNs overriden by feedback-component. Quick/hack solution: set defaultNS to app. Solution for the long run: i18n.t abstracted in src/utils/i18n.ts, pass explict ns (namespace) and use it in all our application. Check also https://github.com/EyeSeeTea/central-planning-reporting/blob/development/src/utils/i18n.ts (typed interpolation)
+
+- Sneha: do you have templates / guidelines to write technical documentation? Example for OCC: https://docs.google.com/document/d/1WNvGY5RDxyVrog4-GgwABA_I4dvh-8F4wJYu2Sk-V8E/edit example for: https://docs.google.com/document/d/1UPxwHFBj8sVCBgPaqztwOVGb9wpt_rmWr-9R5cMUu2s/edit - To check: https://app.diagrams.net/, https://sequencediagram.org/
+
+- Jorge: Created https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90--Import-from-File Check and ask him in case of doubts / something to expand on.
