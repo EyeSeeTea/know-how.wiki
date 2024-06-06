@@ -104,6 +104,6 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
 
 - Eduardo: translations in user-extended-app not working. Problem: defaultNs overriden by feedback-component. Quick/hack solution: set defaultNS to app. Solution for the long run: i18n.t abstracted in src/utils/i18n.ts, pass explict ns (namespace) and use it in all our application. Check also https://github.com/EyeSeeTea/central-planning-reporting/blob/development/src/utils/i18n.ts (typed interpolation)
 
-- Sneha: do you have templates / guidelines to write technical documentation? Example for OCC: https://docs.google.com/document/d/1WNvGY5RDxyVrog4-GgwABA_I4dvh-8F4wJYu2Sk-V8E/edit example for: https://docs.google.com/document/d/1UPxwHFBj8sVCBgPaqztwOVGb9wpt_rmWr-9R5cMUu2s/edit - To check: https://app.diagrams.net/, https://sequencediagram.org/
+- Sneha: do you have templates / guidelines to write technical documentation? Example for OCC: https://docs.google.com/document/d/1WNvGY5RDxyVrog4-GgwABA_I4dvh-8F4wJYu2Sk-V8E/edit example for: https://docs.google.com/document/d/1UPxwHFBj8sVCBgPaqztwOVGb9wpt_rmWr-9R5cMUu2s/edit - To check: https://app.diagrams.net/, https://sequencediagram.org/ -> Add notes to PR template.
 
 - Jorge: Created https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90--Import-from-File Check and ask him in case of doubts / something to expand on.
