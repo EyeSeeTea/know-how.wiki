@@ -100,7 +100,7 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
 
 ## Technical decisions (04/06/2024)
 
-- Ana: discussion about skeleton for libraries. We will try to re-use and expand dhis2-script-skeleton, because the base it's very similar (we'll create a separate build script for the library)
+- Ana: discussion about skeleton for libraries. We will try to re-use and expand [dhis2-script-skeleton](https://github.com/EyeSeeTea/dhis2-script-skeleton), because the base it's very similar (we'll create a separate build script for the library)
 
 - Eduardo: translations in user-extended-app not working. Problem: defaultNs overriden by feedback-component. Quick/hack solution: set defaultNS to app. Solution for the long run: i18n.t abstracted in src/utils/i18n.ts, pass explict ns (namespace) and use it in all our application. Check also https://github.com/EyeSeeTea/central-planning-reporting/blob/development/src/utils/i18n.ts (typed interpolation)
 
