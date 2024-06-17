@@ -30,7 +30,7 @@ $ docker build -t ubuntu-systemd:22.04
 $ docker run -d --tty --cgroupns=host --tmpfs /tmp --tmpfs /run --tmpfs /run/lock --volume /sys/fs/cgroup:/sys/fs/cgroup --name ubuntu-systemd ubuntu-systemd
 ```
 
-Setup the Cisco VPN infrastructure and run `journalctl -f`. Now we finally see logs from the vpnagentd. These four lines (shown in reverse order) stand out, as they preceded the shutdown process:
+Setup the Cisco VPN infrastructure and run `journalctl -f`. Now we finally see logs from the vpnagentd. These four lines (shown in reverse order) stand out, as they precede the shutdown process:
 
 ```
 csc_vpnagent[1541]: Function: main File: ../../vpn/Agent/VpnMgr.cpp Line: 2239 Invoked Function: IHostMgr::enableHostMgr Return Code: -33030135 (0xFE080009) Description: TUNTAPMGR_ERROR_UNEXPECTED
