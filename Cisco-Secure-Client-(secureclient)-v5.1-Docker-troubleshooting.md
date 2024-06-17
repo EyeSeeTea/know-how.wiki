@@ -1,21 +1,21 @@
 ## Setup
 
-See https://app.clickup.com/t/8694c8v7w for details.
+See https://app.clickup.com/t/8694c8v7w for context.
 
 ```
 $ docker build . ubuntu_anyconnect
 $ docker run -p 5901:5901 --privileged -it ubuntu_anyconnect
 ```
 
-Problem: The VPN does not connect, with a very generic error message: "Cisco Secure Client was not able to establish a connection to the specified secure gateway."
+Problem: The VPN does not connect, it stops with a very generic error message: "Cisco Secure Client was not able to establish a connection to the specified secure gateway."
 
 ## Analysis
 
 https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/release/notes/release-notes-cisco-secure-client-5-1.html#ID-1454-0000039b__ID-1454-0000041c
 
-The following dependencies are not met in the initial docker: iptables, NetworkManager, systemd
+These dependencies are not met in the initial docker: iptables, NetworkManager, systemd
 
-However, before installing any dependency or doing more tests blindingly, we'd really need to know what's happening. No log files were found anywhere in the system, so we check the journal:
+However, before installing any dependency or doing more tests, we'd really need to know what the error is. No log files were found anywhere in the system, and the journal is not working:
 
 ```
 # journalctl
@@ -46,7 +46,7 @@ $ apt install radius2
 $ r2 -A -c 'aaa; pd $SS > vpnagentd.txt' secureclient/bin/vpnagentd <<< "q"
 ```
 
-If we search for occurrences of rename, we find:
+If we search for occurrences of `rename`, we find:
 
 ```
 │           0x000311eb      0f859f000000   jne 0x31290
@@ -55,12 +55,12 @@ If we search for occurrences of rename, we find:
 │           0x000311ff      e82c93ffff     call sym.imp.rename         ; int rename(const char *oldpath, const char *newpath)
 ```
 
-So the problem could be that rename (/etc/resolv.conf -> /etc/resolv.conf.vpnbackup). Let's use `strace` to confirm:
+So the problem seems to be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbackup. Let's use `strace` to confirm:
 
 ```
 # strace -o strace-vpnagentd -ff -tt /opt/cisco/secureclient/bin/vpnagentd -d
 
-# grep -r resolv.conf.vpnbackup resolv.conf.vpnbackup.*
+# grep resolv.conf.vpnbackup strace-vpnagentd.*
 rename("/etc/resolv.conf", "/etc/resolv.conf.vpnbackup") = -1 EBUSY (Device or resource busy)
 ```
 
@@ -74,9 +74,9 @@ mv: cannot move '/etc/resolv.conf' to '/etc/resolv.conf.vpnbackup': Device or re
 /etc/resolv.conf is a mountpoint
 ```
 
-The reason: "In Docker, the /etc/resolv.conf file is often a bind mount from the host's /etc/resolv.conf. This is done to ensure that the container uses the same DNS settings as the host system, providing consistent DNS resolution."
+That's because: "In Docker, the /etc/resolv.conf file is often a bind mount from the host's /etc/resolv.conf. This is done to ensure that the container uses the same DNS settings as the host system, providing consistent DNS resolution."
 
-This default behavior (AFAIK) cannot be changed, but we can disable the mount point within the container:
+This default behavior (AFAIK) cannot be changed, but we can always disable the mount point within the container once it's running:
 
 ```
 # cp /etc/resolv.conf .
@@ -91,8 +91,8 @@ And now the VPN connects successfully.
 ### Dependencies
 
 - systemd: A bit overkill (once we have the problem detected, we don't need logs), but it can be done (check the Dockerfile of docker-ubuntu-systemd).
-- NetworkManager: Apparently, it's not used. Also, to make it work we need to add extra infrastructure to the docker, let's skip it.
-- iptables: Even though the agent worked without it, this one is simple to meet: `apt install iptables`. 
+- NetworkManager: Apparently, it's not used. Also, to make it work we'd need to add extra infrastructure to the docker, let's skip it.
+- iptables: Even though the agent worked without it, this one is simple: `apt install iptables`. 
 
 ### How to clone the VPN infrastructure
 
