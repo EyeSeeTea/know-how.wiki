@@ -46,7 +46,7 @@ $ apt install radius2
 $ r2 -A -c 'aaa; pd $SS > vpnagentd.txt' secureclient/bin/vpnagentd <<< "q"
 ```
 
-If we search for occurrences of rename, we found:
+If we search for occurrences of rename, we find:
 
 ```
 │           0x000311eb      0f859f000000   jne 0x31290
@@ -55,10 +55,11 @@ If we search for occurrences of rename, we found:
 │           0x000311ff      e82c93ffff     call sym.imp.rename         ; int rename(const char *oldpath, const char *newpath)
 ```
 
-So the problem could be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbackup. Using `strace` we confirm if that this is what's really happening:
+So the problem could be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbackup. Let's use `straceto we confirm:
 
 ```
 # strace -o strace-vpnagentd -ff -tt /opt/cisco/secureclient/bin/vpnagentd -d
+
 # grep -r resolv.conf.vpnbackup resolv.conf.vpnbackup.*
 rename("/etc/resolv.conf", "/etc/resolv.conf.vpnbackup") = -1 EBUSY (Device or resource busy)
 ```
@@ -90,12 +91,12 @@ And now the VPN connects successfully.
 ### Dependencies
 
 - systemd: A bit overkill (once we have the problem detected, we don't need logs), but it can be done (check the Dockerfile of docker-ubuntu-systemd).
-- NetworkManager: It does not seem to be used. Also, to make it work we need to add  infrastructure to the docker, let's skip it.
-- iptables: This one is simple to meet: `apt install iptables`.
+- NetworkManager: Apparently, it's not used. Also, to make it work we need to add extra infrastructure to the docker, let's skip it.
+- iptables: Even though the agent worked without it, this one is simple to meet: `apt install iptables`. 
 
 ### How to clone the VPN infrastructure
 
-The VPN can manually be installed (with the persisted user authorization!) by copying these folders:
+The VPN can manually be installed (including the persisted user authorization) by copying these folders:
 
 -   `/opt/cisco/`
 -   `/root/.cisco`
