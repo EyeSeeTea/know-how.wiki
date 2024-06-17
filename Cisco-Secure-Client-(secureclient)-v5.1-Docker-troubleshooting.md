@@ -15,14 +15,14 @@ https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secur
 
 The following dependencies are not met in the initial docker: iptables, NetworkManager, systemd
 
-However, before installing any dependency or doing more tests blindingly, we'd to know what's happening. No log files were found anywhere in the system, so we check the journal:
+However, before installing any dependency or doing more tests blindingly, we'd really need to know what's happening. No log files were found anywhere in the system, so we check the journal:
 
 ```
 # journalctl
 No journal files were found
 ```
 
-That's because `journal` depends on systemd, which is not active in a normal docker. Let's build then an ubuntu image with systemd enabled:
+That's because `journal` depends on systemd, which is not active in a normal docker. Let's build then an Ubuntu image with systemd enabled:
 
 ```
 $ git clone https://github.com/robertdebock/docker-ubuntu-systemd
@@ -30,7 +30,7 @@ $ docker build -t ubuntu-systemd:22.04
 $ docker run -d --tty --cgroupns=host --tmpfs /tmp --tmpfs /run --tmpfs /run/lock --volume /sys/fs/cgroup:/sys/fs/cgroup --name ubuntu-systemd ubuntu-systemd
 ```
 
-Setup the Cisco VPN infrastructure and run `$ journalctl -f`. Now we finally see logs from the vpnagentd. These four lines (shown in reverse order) stand out, as they preceed the shutdown process:
+Setup the Cisco VPN infrastructure and run `journalctl -f`. Now we finally see logs from the vpnagentd. These four lines (shown in reverse order) stand out, as they preceded the shutdown process:
 
 ```
 csc_vpnagent[1541]: Function: main File: ../../vpn/Agent/VpnMgr.cpp Line: 2239 Invoked Function: IHostMgr::enableHostMgr Return Code: -33030135 (0xFE080009) Description: TUNTAPMGR_ERROR_UNEXPECTED
@@ -39,7 +39,7 @@ csc_vpnagent[1541]: Function: setDNSInfo File: ../../vpn/Agent/TunTapMgr.cpp Lin
 csc_vpnagent[1541]: Function: linux_set_dns File: ../../vpn/Agent/TunTapMgr.cpp Line: 4548 Invoked Function: rename Return Code: 16 (0x00000010) Description: unknown
 ```
 
-There is a problem with a `rename` call, but we don't know the details. Let's install a disassembler to review:
+There is a problem with a `rename` call, but we don't know the details. Let's disassemble the executable:
 
 ```
 $ apt install radius2
@@ -55,7 +55,7 @@ If we search for occurrences of rename, we found:
 │           0x000311ff      e82c93ffff     call sym.imp.rename         ; int rename(const char *oldpath, const char *newpath)
 ```
 
-So the problem could be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbackup. We use now `strace` to confirm that this is what's really happening:
+So the problem could be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbackup. Using `strace` we confirm if that this is what's really happening:
 
 ```
 # strace -o strace-vpnagentd -ff -tt /opt/cisco/secureclient/bin/vpnagentd -d
@@ -63,7 +63,7 @@ So the problem could be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbacku
 rename("/etc/resolv.conf", "/etc/resolv.conf.vpnbackup") = -1 EBUSY (Device or resource busy)
 ```
 
-Indeed. But why does this happen?
+Indeed. But why?
 
 ```
 # mv /etc/resolv.conf /etc/resolv.conf.vpnbackup
@@ -75,7 +75,7 @@ mv: cannot move '/etc/resolv.conf' to '/etc/resolv.conf.vpnbackup': Device or re
 
 The reason: "In Docker, the /etc/resolv.conf file is often a bind mount from the host's /etc/resolv.conf. This is done to ensure that the container uses the same DNS settings as the host system, providing consistent DNS resolution."
 
-This default behaviour (AFAIK) cannot be changed, but we can disable the mount point within the container:
+This default behavior (AFAIK) cannot be changed, but we can disable the mount point within the container:
 
 ```
 # cp /etc/resolv.conf .
@@ -89,13 +89,13 @@ And now the VPN connects successfully.
 
 ### Dependencies
 
-- systemd: This one is a bit overkill, once we have the problem detected we don't need logs, but it can be done (check the Dockerfile of docker-ubuntu-systemd).
-- NetworkManager: It does not seem to be used. Also, it needs extra infrastructure in the Docker, let's skip it.
+- systemd: A bit overkill (once we have the problem detected, we don't need logs), but it can be done (check the Dockerfile of docker-ubuntu-systemd).
+- NetworkManager: It does not seem to be used. Also, to make it work we need to add  infrastructure to the docker, let's skip it.
 - iptables: This one is simple to meet: `apt install iptables`.
 
 ### How to clone the VPN infrastructure
 
-The VPN can manually be installed (with the persisted user authorization) by copying these folders:
+The VPN can manually be installed (with the persisted user authorization!) by copying these folders:
 
 -   `/opt/cisco/`
 -   `/root/.cisco`
