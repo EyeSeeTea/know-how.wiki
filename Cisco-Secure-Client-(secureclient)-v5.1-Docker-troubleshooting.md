@@ -55,7 +55,7 @@ If we search for occurrences of rename, we find:
 │           0x000311ff      e82c93ffff     call sym.imp.rename         ; int rename(const char *oldpath, const char *newpath)
 ```
 
-So the problem could be the rename /etc/resolv.conf -> /etc/resolv.conf.vpnbackup. Let's use `straceto we confirm:
+So the problem could be that rename (/etc/resolv.conf -> /etc/resolv.conf.vpnbackup). Let's use `strace` to confirm:
 
 ```
 # strace -o strace-vpnagentd -ff -tt /opt/cisco/secureclient/bin/vpnagentd -d
