@@ -107,3 +107,28 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
 - Sneha: do you have templates / guidelines to write technical documentation? Example for OCC: https://docs.google.com/document/d/1WNvGY5RDxyVrog4-GgwABA_I4dvh-8F4wJYu2Sk-V8E/edit example for: https://docs.google.com/document/d/1UPxwHFBj8sVCBgPaqztwOVGb9wpt_rmWr-9R5cMUu2s/edit - To check: https://app.diagrams.net/, https://sequencediagram.org/ -> Add notes to PR template.
 
 - Jorge: Created https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90--Import-from-File Check and ask him in case of doubts / something to expand on.
+
+## Technical decisions (18/06/2024)
+
+- Ana: Question about DHIS2 API response extranet.who.int/dhis2-dev -> http_code=333. Nacho: It's the WHO firewall. Sometimes it fails  even with url.length 2K.
+
+- Nacho: metadata-sync, which changes we'd like in the backend? events async/sync problem, OU tree performance, step when selecting OUgroups. Anything more? 
+   - Eduardo: /api/metadata?defaults=EXCLUDE (https://dhis2.atlassian.net/browse/DHIS2-17564)
+   - Jorge: 
+    // Due to a limitation in the analytics endpoint, it's not possible request with dx dimension by program stage and data element
+    // only program and data element is allowed. For this reason the complex id for program data element to aggregated data element is
+    // program-dataElement
+    // Jira-issue: https://jira.dhis2.org/browse/DHIS2-12382
+
+
+
+
+- Eduardo: 
+
+- Jorge: 
+
+- Sneha: 
+
+- Arnau:
+
+
