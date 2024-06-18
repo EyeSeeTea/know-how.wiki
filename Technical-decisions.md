@@ -120,15 +120,10 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
     // program-dataElement
     // Jira-issue: https://jira.dhis2.org/browse/DHIS2-12382
 
+- Eduardo: if dataValues.count = 0 -> analytics not created, we get an error about "analytics" table not being created.
 
+- Jorge: Nothing.
 
+- Sneha: Nothing.
 
-- Eduardo: 
-
-- Jorge: 
-
-- Sneha: 
-
-- Arnau:
-
-
+- Arnau: Snyk, Dependency-Track, used in mdSync.
