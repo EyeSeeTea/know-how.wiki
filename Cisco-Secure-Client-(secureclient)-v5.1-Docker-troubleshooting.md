@@ -78,7 +78,7 @@ That's because: "In Docker, the /etc/resolv.conf file is often a bind mount from
 
 ## Solution
 
-The default behavior of mounting /etc/resolv.conf cannot be changed (AFAIK), but we can always disable the mount point within the container once it's running:
+The default behavior of mounting `/etc/resolv.conf` cannot be changed (AFAIK), but we can always disable the mount point within the container once it's running:
 
 ```
 # cp /etc/resolv.conf .
@@ -92,9 +92,9 @@ And now the VPN connects successfully.
 
 ### Dependencies
 
-- systemd: A bit overkill (once we have the problem detected, we don't need logs), but it can be done (check the Dockerfile of docker-ubuntu-systemd).
-- NetworkManager: Apparently, it's not used. Also, to make it work we'd need to add extra infrastructure to the docker, let's skip it.
-- iptables: Even though the agent worked without it, this one is simple: `apt install iptables`. 
+- systemd: As we've seen, it can be done, but it's a bit overkill once we have the problem detected. I don't think we need it for now.
+- NetworkManager: Apparently, it's not used. Also, to make it work we'd need to add extra infrastructure to the docker, I'd skip it.
+- iptables: Even though the agent worked without it, this one is simple to meet: `apt install iptables`. 
 
 ### How to clone the VPN infrastructure
 
