@@ -76,7 +76,9 @@ mv: cannot move '/etc/resolv.conf' to '/etc/resolv.conf.vpnbackup': Device or re
 
 That's because: "In Docker, the /etc/resolv.conf file is often a bind mount from the host's /etc/resolv.conf. This is done to ensure that the container uses the same DNS settings as the host system, providing consistent DNS resolution."
 
-This default behavior (AFAIK) cannot be changed, but we can always disable the mount point within the container once it's running:
+## Solution
+
+The default behavior of mounting /etc/resolv.conf cannot be changed (AFAIK), but we can always disable the mount point within the container once it's running:
 
 ```
 # cp /etc/resolv.conf .
