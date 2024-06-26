@@ -82,7 +82,7 @@ The default behavior of mounting `/etc/resolv.conf` cannot be changed (AFAIK), b
 
 ```
 # cp /etc/resolv.conf .
-# umount /etc/resolf.conf
+# umount /etc/resolv.conf
 # cp resolv.conf /etc/
 ```
 
