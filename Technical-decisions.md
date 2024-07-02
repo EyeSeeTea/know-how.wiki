@@ -126,16 +126,21 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
 
 ## Meeting 02/07/2024
 
-Ana - What is best way for custom debounce implementation - Jorge will share implementation
-    - Should we use type/interface for Props of React Component - use type by deafult, and use interface only if required as per coding dojo
-    - vitest version is very old in skeleton app 0.32.2, can we update the latest version ? -  yes, lets update. 
+Ana  
+* What is best way for custom debounce implementation - Jorge will share implementation
+* Should we use type/interface for Props of React Component - use type by deafult, and use interface only if required as per coding dojo
+* vitest version is very old in skeleton app 0.32.2, can we update the latest version ? -  yes, lets update. 
 
 
-Eduardo - Nothing to call out.
+Eduardo 
+* Nothing to call out.
 
-Jorge - New feature of metadata sync - for syncing data in the background when it takes too long - Need more context on requirement. Something similar done in AMR surveys, code to be shared.
+Jorge
+* New feature of metadata sync - for syncing data in the background when it takes too long - Need more context on requirement. Something similar done in AMR surveys, code to be shared.
 
-Sneha - how to pass credentials as parameter to script? - Do not use source .env (wont work on windows), use a json file instead. 
+Sneha
+* How to pass credentials as parameter to script? - Do not use source .env (wont work on windows), use a json file instead. 
 
-Arnau - remember to match version of node in .../.github/workflows/main.yml with version in .nvmrc
+Arnau 
+* Remember to match version of node in .../.github/workflows/main.yml with version in .nvmrc
 
