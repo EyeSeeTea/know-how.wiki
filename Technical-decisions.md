@@ -136,7 +136,7 @@ Eduardo
 * Nothing to call out.
 
 Jorge
-* New feature of metadata sync - for syncing data in the background when it takes too long - Need more context on requirement. Something similar done in AMR surveys, code to be shared.
+* New feature of metadata sync, for syncing data in the background when it takes too long - Need more context on requirement. Something similar done in AMR surveys, code to be shared.
 
 Sneha
 * How to pass credentials as parameter to script? - Do not use source .env (wont work on windows), use a json file instead. 
