@@ -98,7 +98,7 @@ https://drive.google.com/file/d/1qU-LADqfYkJZpSqjdrz5Zmv22o6l60gK/view?usp=drive
 
 https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=sharing&ts=663a1e24
 
-## Technical decisions (04/06/2024)
+## Meeting 04/06/2024
 
 - Ana: discussion about skeleton for libraries. We will try to re-use and expand [dhis2-script-skeleton](https://github.com/EyeSeeTea/dhis2-script-skeleton), because the base it's very similar (we'll create a separate build script for the library)
 
@@ -122,8 +122,8 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
 
 - Eduardo: if dataValues.count = 0 -> analytics not created, we get an error about "analytics" table not being created.
 
-- Jorge: Nothing.
-
-- Sneha: Nothing.
-
 - Arnau: Snyk, Dependency-Track, used in mdSync.
+
+## Meeting 02/07/2024
+
+- 
