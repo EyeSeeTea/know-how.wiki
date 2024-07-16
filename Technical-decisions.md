@@ -126,7 +126,7 @@ https://drive.google.com/file/d/1xtUs_JlCBjrw97U5DiLUDaBi1qOInhGv/view?usp=shari
 
 ## Meeting 02/07/2024
 
-Ana  
+Ana
 * What is best way for custom debounce implementation - Jorge will share implementation
 * Should we use type/interface for Props of React Component - use type by deafult, and use interface only if required as per coding dojo
 * vitest version is very old in skeleton app 0.32.2, can we update the latest version ? -  yes, lets update. 
@@ -144,3 +144,19 @@ Sneha
 Arnau 
 * Remember to match version of node in .../.github/workflows/main.yml with version in .nvmrc
 
+## Meeting 16/07/2024
+
+Sneha
+
+- [Zebra] hardcoded IDs in data layer -> better try to use mapping by code.
+- [Zebra] trackedEntity.code?: d2-api missing
+
+Eduardo
+- [CPR] How to filter TEIs by empty attribute: filter=TEAID:eq: not work -> TEAID:eq:// not working, why?
+
+Ana
+- [Glass] Loops with many requests: try to reduce requests by user arrays (of orgUnit, of periods, ...)
+
+Arnau
+
+- https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/data.html -> dataValueSets >= 2.39 has now filter by dataElement (multiple values)
