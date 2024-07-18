@@ -148,14 +148,14 @@ Arnau
 
 Sneha
 
-- [Zebra] hardcoded IDs in data layer -> better try to use mapping by code.
+- [Zebra] hardcoded IDs in data layer? better try to use maps by code.
 - [Zebra] trackedEntity.code?: d2-api missing
 
 Eduardo
-- [CPR] How to filter TEIs by empty attribute: filter=TEAID:eq: not work -> TEAID:eq:// not working, why?
+- [CPR] How to filter TEIs by empty attribute: `filter=TEAID:eq:` does not work. `TEAID:eq://` does not work either (valid?)
 
 Ana
-- [Glass] Loops with many requests: try to reduce requests by user arrays (of orgUnit, of periods, ...)
+- [Glass] Loops with many requests: try to reduce requests by asking for all groups (of orgUnit or periods...). It always depends on the features of a particular DHIS2 endpoint.
 
 Arnau
 
