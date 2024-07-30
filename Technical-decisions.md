@@ -160,3 +160,20 @@ Ana
 Arnau
 
 - https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/data.html -> dataValueSets >= 2.39 has now filter by dataElement (multiple values)
+
+## Meeting 30/07/2024
+
+Ana
+
+- [bulk load / glass] Eduardo developed a selector for dataElements of type ORGANISATION_UNIT (only aggregated). Ana has done the same with program data elements (with a special requirement: selectable org units are not the same than the main org units selector). Do we want this to integrate it in upstream Bulk Load.
+
+Arnau
+
+- As discussed with Sneha (https://github.com/EyeSeeTea/d2-api/pull/149), we should have different
+types for GET and POST operations (objects to be POSTed are always smaller). That's typically also true for repository level: `getPost(): Post` vs `savePost(post: PostToSave)`.
+
+Sneha
+
+- Discuss about metadatasync vs custom sync script (in the app). Typically, we'll use the latter if we have simple/custom requirements.
+
+- Status of DHIS2 rule engine. Maybe Jorge knows about it?
