@@ -183,3 +183,11 @@ Sneha
 Eduardo:
 
 - New feature dataStore API - http://localhost:8080/api/dataStore/d2-autogen-forms?fields=&page=2&pageSize=10&totalPages=true -> How to integrate in d2-api. Let's add a new method: `getItems(): Record<string, unknown>`
+
+Arnau:
+
+- Typed i18n: https://github.com/EyeSeeTea/dhis2-app-skeleton/pull/91/files
+
+Ana:
+
+- d2-api: let's add user.username (for now only in user.userCrendentials). <= 2.40 we have username at root and userCredentials. In 2.41 we see that userCredentials has disappear and fields have been moved to the root (some seem to be missing? lastLogin, ...)
