@@ -177,3 +177,9 @@ Sneha
 - Discuss about metadatasync vs custom sync script (in the app). Typically, we'll use the latter if we have simple/custom requirements.
 
 - Status of DHIS2 rule engine. Maybe Jorge knows about it?
+
+## Meeting 13/08/2024
+
+Eduardo:
+
+- New feature dataStore API - http://localhost:8080/api/dataStore/d2-autogen-forms?fields=&page=2&pageSize=10&totalPages=true -> How to integrate in d2-api. Let's add a new method: `getItems(): Record<string, unknown>`
