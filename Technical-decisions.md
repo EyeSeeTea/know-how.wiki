@@ -191,3 +191,25 @@ Arnau:
 Ana:
 
 - Zebra. d2-api: let's add user.username (currently only in user.userCrendentials). <= 2.40 has username at root and userCredentials. In 2.41 we see that userCredentials has disappeared and fields have been moved to the root (some seem to be missing? lastLogin, ...)
+
+## Meeting 27/08/2024
+
+Ana:
+
+- Discussion about customizing maps-app (iframe? dhis2 pluginWrapper infrastructure?)
+
+Arnau
+
+- Discussion about the usage of const strings for values (example: status -> "enable", "disable") vs enum. Let's try enum's.
+
+Eduardo:
+
+- Discussion about training-app being used as a React component (with npjs package). Add a new build mode: component.
+
+Florian:
+
+- Endpoint /analytics/enrollments/query, not implemented in d2-api. Policy? Let's implement it. Eduardo already did it in CPR app.
+
+Sneha:
+
+- Discussion about clean architecture in Zebra (useCase merging info from many repositories)
