@@ -213,3 +213,16 @@ Florian:
 Sneha:
 
 - Discussion about clean architecture in Zebra (useCase merging info from many repositories)
+
+## Meeting 10/09/2024
+
+Ana: 
+
+- Custom maps-app. How to have both the core and the custom installed in an instance? core_app=true/false. It's ok to have both at the same time. Let's keep different base branches in Github (independent branches): https://github.com/EyeSeeTea/dhis2-android-capture-app/branches
+
+Sneha: metadata-scheduler reload rules updated.
+
+Arnau: Discussion about upcasting/downcasting TS.
+
+const levelFromEnv = process.env["LOG_LEVEL"] || "";
+const level = isElementOfUnion(levelFromEnv, logLevels) ? levelFromEnv : "info";
