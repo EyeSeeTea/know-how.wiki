@@ -222,8 +222,8 @@ Ana:
 
 Sneha: 
 
-metadata-scheduler reload rules updated.
+- metadata-sync: scheduler to reload rules (in case of update).
 
 Arnau: 
 
-Typescript: we reviewed downcasting (unsafe, needs type-guards / Codec) vs upcasting (100% safe)
+- Typescript: we reviewed down-casting (unsafe, needs type-guards / Codec) vs up-casting (100% safe).
