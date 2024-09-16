@@ -3,7 +3,7 @@
 ## d2-docker
 
 - Run `d2-docker start` with the option `--debug-port=PORT` (example: 7080) [branch](https://github.com/EyeSeeTea/d2-docker/pull/120)
-- Start IntelliJ IDEA: Run -> Debug -> DEBUG_PROFILE_FOR_PORT_7080.
+- Start IntelliJ IDEA (check the setup section): Run -> Debug -> DEBUG_PROFILE_FOR_PORT_7080.
 
 You should see in the *Debug* panel: `Connected to the target VM, address: 'localhost:7080', transport: 'socket'`. 
 
@@ -20,3 +20,5 @@ You can now add breakpoints and stop the server at the point you want to debug.
   - `Run -> Debug -> Edit Configurations -> Remote -> +` 
   - `Name=dhis2:7080, Debugger model=Attach to remote JVM, Host=localhost, port=7080`
   - `Apply`.
+
+Note that there is no need to compile the project. Just checkout the branch the WAR uses and that's it.
