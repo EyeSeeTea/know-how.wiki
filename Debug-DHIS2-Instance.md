@@ -12,7 +12,7 @@ You can now add breakpoints and stop the server at the point you want to debug.
 ## Setup IntelliJ IDEA
 
 - Install IntelliJ IDEA (the free Community Edition works fine: https://www.jetbrains.com/idea/download)
-- Clone [https://github.com/dhis2/dhis2-core](dhis2-core] with the exact build of the WAR you are running:
+- Clone [dhis2-core](https://github.com/dhis2/dhis2-core) with the exact build of the WAR you are running:
   - `$ curl http://localhost:8080/api/system/info.json | jq .revision`
   - `$ git checkout REVISION`.
 - Create an IDEA project from the DHIS2 core sources.
