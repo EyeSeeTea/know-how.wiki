@@ -227,3 +227,17 @@ Sneha:
 Arnau: 
 
 - Typescript: we reviewed down-casting (unsafe, needs type-guards / Codec) vs up-casting (100% safe).
+
+## Meeting 24/09/2024
+
+Eduardo:
+
+- Endpoint metadata, defaults=EXCLUDE|INCLUDE, JIRA issue, DHIS2 team had forgotten about it.
+
+Sneha:
+
+- Tracker post events with dataValues, async=true fails, async=false works -> JIRA issue will be opened
+
+Arnau:
+
+- d2-api new tracker refactors, let's try the branch in our applications: https://github.com/EyeSeeTea/d2-api/pull/151
