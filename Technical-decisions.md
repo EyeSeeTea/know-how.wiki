@@ -236,7 +236,7 @@ Eduardo:
 
 Sneha:
 
-- Tracker post events with dataValues, async=true fails, async=false works -> JIRA issue will be opened
+- Tracker post events with dataValues, async=true fails, async=false works. It appears when the dataElement type was changed but the current value does not match new type. -> JIRA issue will be opened
 
 Arnau:
 
