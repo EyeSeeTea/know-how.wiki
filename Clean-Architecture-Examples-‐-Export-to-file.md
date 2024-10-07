@@ -23,7 +23,7 @@ In this scenario, the presentation layer is responsible for the export action
 ```TypeScript
 // Custom hook
 export function useDataElements() {
-    const [dataElements, setDataElements] = useState<File>();
+    const [dataElements, setDataElements] = useState<DataElement[]>();
 
     ...
 
