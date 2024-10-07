@@ -45,3 +45,4 @@ Conventions:
 
 Here, you can view examples of Clean Architecture:
 - [Import from File](https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90--Import-from-File)
+- [Export to file](https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90-Export-to-file)
