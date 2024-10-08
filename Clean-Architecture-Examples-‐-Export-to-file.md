@@ -16,7 +16,7 @@ It's another way to render the information that replace a UI component.
 
 Typically, we export the rows rendered in the table, and we already have the rows in a state in the custom hook.
 
-If all the data is not present in the state, for example, because we have pagination. Typically, we use an existed use case to render all data to export.
+If all the data is not present in the state, for example, because we have pagination. Typically, we use an existed use case to retrieve all data to export.
 
 In this scenario, the presentation layer is responsible for the export action 
 
