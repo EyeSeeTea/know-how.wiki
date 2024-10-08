@@ -241,3 +241,9 @@ Sneha:
 Arnau:
 
 - d2-api new tracker refactors, let's try the branch in our applications: https://github.com/EyeSeeTea/d2-api/pull/151
+
+## Meeting 08/10/2024
+
+Jorge: Clean Arch clarification - https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90-Export-to-file
+
+Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
