@@ -247,3 +247,11 @@ Arnau:
 Jorge: Clean Arch clarification - https://github.com/EyeSeeTea/know-how/wiki/Clean-Architecture-Examples-%E2%80%90-Export-to-file
 
 Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
+
+## Meeting 22/10/2024
+
+- Ana: the charts code that Jorge did for WHO-Barcelona, does it make sense to create a library for other projects? (now Zebra will need something similar).
+
+- Eduardo: question about unknown ID in the error response (Not metadata. Maybe event? check DB dump)
+
+- Arnau: Let's make https://github.com/EyeSeeTea/dhis2-app-skeleton collaborative with PRs, with all things that DEVs think it can be improved in the skeleton app for all to use in future projects. Then we discussed some of these things: having a unique repository object; or how to have a good displayName for React components in the React dev tools.
