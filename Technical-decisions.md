@@ -250,8 +250,8 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 ## Meeting 22/10/2024
 
-- Ana: the charts code that Jorge did for WHO-Barcelona, does it make sense to create a library for other projects? (now Zebra will need something similar).
+- Ana: The code for custom charts that Jorge did for WHO-Barcelona: does it make sense to create a generic library so it can be used in other projects? (something similar will be needed in Zebra).
 
-- Eduardo: question about unknown ID in the error response (Not metadata. Maybe event? check DB dump)
+- Eduardo: question about unknown ID in the error response (Not metadata. Maybe event? Finally: enrollment, table programinstance)
 
-- Arnau: Let's make https://github.com/EyeSeeTea/dhis2-app-skeleton collaborative with PRs, with all things that DEVs think it can be improved in the skeleton app for all to use in future projects. Then we discussed some of these things: having a unique repository object; or how to have a good displayName for React components in the React dev tools. Proposal: https://github.com/EyeSeeTea/dataset-configuration/pull/468#discussion_r1810399248
+- Arnau: Let's make https://github.com/EyeSeeTea/dhis2-app-skeleton a collaborative effort, all DEVs can open PRs so improvements in apps get to future projects. Then we discussed some of these things: having a unique `repositories` object; or how to have a good `displayName` for React components in the React Dev Rools. Proposal: https://github.com/EyeSeeTea/dataset-configuration/pull/468#discussion_r1810399248
