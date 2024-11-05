@@ -263,3 +263,5 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Eduardo: d2-api dataValuesSet -> added new param dataElement: [ID1, ID2, ...]
 
 - Ana: how to save very small number in event dataValues? two options: 1) string (scientific notation as text), 2) Change the unit so the very small values are bigger.
+
+- Arnau: We have typed routers in Zebra and new dataset-configuration, we can learn from that experiences and build the infrastructure to have 100% type-safe routes.
