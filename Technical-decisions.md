@@ -261,3 +261,5 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Sneha: how to know the data of the late analytics run (serverData + timeZone -> UTC)
 
 - Eduardo: d2-api dataValuesSet -> added new param dataElement: [ID1, ID2, ...]
+
+- Ana: how to save very small number in event dataValues? two options: 1) string (scientific notation as text), 2) Change the unit so the very small values are bigger.
