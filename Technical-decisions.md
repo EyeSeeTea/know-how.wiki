@@ -255,3 +255,9 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Eduardo: question about unknown ID in the error response (Not metadata. Maybe event? Finally: enrollment, table programinstance)
 
 - Arnau: Let's make https://github.com/EyeSeeTea/dhis2-app-skeleton a collaborative effort, all DEVs can open PRs so improvements in apps get to future projects. Then we discussed some of these things: having a unique `repositories` object; or how to have a good `displayName` for React components in the React Dev Rools. Proposal: https://github.com/EyeSeeTea/dataset-configuration/pull/468#discussion_r1810399248
+
+## Meeting 05/11/2024
+
+- Sneha: how to know the data of the late analytics run (serverData + timeZone -> UTC)
+
+- Eduardo: d2-api dataValuesSet -> added new param dataElement: [ID1, ID2, ...]
