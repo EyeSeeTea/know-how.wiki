@@ -258,10 +258,10 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 ## Meeting 05/11/2024
 
-- Sneha: how to know the data of the late analytics run (serverData + timeZone -> UTC)
+- Sneha: how to know the date of the latest analytics run? problem:it's in local date (so we need: serverDate + timeZone -> UTC)
 
-- Eduardo: d2-api dataValuesSet -> added new param dataElement: [ID1, ID2, ...]
+- Eduardo: PR for d2-api, endpoint dataValues -> added new param `dataElement: [ID1, ID2, ...]`
 
-- Ana: how to save very small number in event dataValues? two options: 1) string (scientific notation as text), 2) Change the unit so the very small values are bigger.
+- Ana: how to save small & scientific numbers in event dataValues? two options: 1) as string, if no calculations from DHIS2 are needed 2) Change the unit so the very small values are bigger (example: 1e-9 -> assume units μ 1-e6 -> 0.001)
 
-- Arnau: We have typed routers in Zebra and new dataset-configuration, we can learn from that experiences and build the infrastructure to have 100% type-safe routes.
+- Arnau: We have typed routers in Zebra and new dataset-configuration app, we can learn from that experiences and build the infrastructure to have 100% type-safe routes.
