@@ -258,7 +258,7 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 ## Meeting 05/11/2024
 
-- Sneha: how to know the date of the latest analytics run? problem:it's in local date (so we need: serverDate + timeZone -> UTC)
+- Sneha: how to know the date of the latest analytics run? problem: it's in local timezone (so we need: serverDate + timeZone -> UTC)
 
 - Eduardo: [d2-api PR](https://github.com/EyeSeeTea/d2-api/pull/152), endpoint dataValues -> added new param `dataElement: [ID1, ID2, ...]`
 
