@@ -264,4 +264,4 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 - Ana: how to save small & scientific numbers in event dataValues? two options: 1) as string, if no calculations from DHIS2 are needed 2) Change the unit so the very small values are bigger (example: 1e-9 -> assume units μ 1-e6 -> 0.001)
 
-- Arnau: We have typed routers in Zebra and new dataset-configuration app, we can learn from that experiences and build the infrastructure to have 100% type-safe routes: https://github.com/EyeSeeTea/dataset-configuration/blob/0ca0c93ac43c549c00c07f71912cf272196319ca/src/webapp/routes.ts, https://github.com/EyeSeeTea/zebra-dev/blob/development/src/webapp/hooks/useRoutes.ts
+- Arnau: We have React typed routers in Zebra and new DataSet Configuration apps, we can learn from these experiences for 100% type-safe routes: https://github.com/EyeSeeTea/dataset-configuration/blob/0ca0c93ac43c549c00c07f71912cf272196319ca/src/webapp/routes.ts, https://github.com/EyeSeeTea/zebra-dev/blob/development/src/webapp/hooks/useRoutes.ts
