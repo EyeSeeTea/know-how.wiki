@@ -143,7 +143,7 @@ export class importDataValuesUseCase {
             return Future.error("Only a max of 100 data values is allowed");
         }
 
-        return this.dataValuesRepository.import(file);
+        return this.dataValuesRepository.save(dataValues);
     }
 }
 ```
@@ -152,7 +152,7 @@ export class importDataValuesUseCase {
 
 ```TypeScript
 export class DataValueD2Repository implements DataValueRepository {
-    async import(dataValues: DataValue[]): FutureData<void> {
+    async save(dataValues: DataValue[]): FutureData<void> {
         const d2DataValues = this.maptoD2DataValues(dataValues);
         return this.saveDataValues(d2DataValues);
     }
