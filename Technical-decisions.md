@@ -265,3 +265,13 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Ana: how to save small & scientific numbers in event dataValues? two options: 1) as string, if no calculations from DHIS2 are needed 2) Change the unit so the very small values are bigger (example: 1e-9 -> assume units μ 1-e6 -> 0.001)
 
 - Arnau: We have React typed routers in Zebra and new DataSet Configuration apps, we can learn from these experiences for 100% type-safe routes: https://github.com/EyeSeeTea/dataset-configuration/blob/0ca0c93ac43c549c00c07f71912cf272196319ca/src/webapp/routes.ts, https://github.com/EyeSeeTea/zebra-dev/blob/development/src/webapp/hooks/useRoutes.ts
+
+## Meeting 19/11/2024
+
+- Ana: question about clean architecture, import a file (in addition of event post) -> new repository. CaseFileRepository.
+
+- Eduardo: getList -> different entity, different repo? yes. Rule of thumb: the methods on a given repository should use the same entity.
+
+- Jorge: Pair-programming proposal to check complex PRs in depth (part of the Coding Dojo?). To discuss. Consultancy hours.
+
+- Sneha: how to return warnings/errors? create a custom type (ex: {metrics: Metric[], warnings: string[]}). But this kind of types should be return from domain (ie use cases) and not repositories. Now we can easily test the logic.
