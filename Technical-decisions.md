@@ -279,3 +279,10 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 ## Meeting 03/12/2024
 
 - Eduardo: question: "what's the official way to use visualizer plugin as the old plugins have been removed?". That's something we did in CPR, we login the plugin.html and pass props. However, we note that DHIS2 has no documentation nor the code is typed, so we need inspection of code or network tab. 
+
+  - https://docs.dhis2.org/archive/en/2.30/developer/html/webapi_plugins.html
+
+  - https://play.im.dhis2.org/stable-2-40-6/dhis-web-dashboard/#/
+    - https://play.im.dhis2.org/stable-2-40-6/dhis-web-maps/plugin.html
+    - https://play.im.dhis2.org/stable-2-40-6/dhis-web-data-visualizer/plugin.html
+    - https://play.im.dhis2.org/stable-2-40-6/api/40/visualizations/DeRrc1gTMjn?fields=id,displayName~rename(name),type...
