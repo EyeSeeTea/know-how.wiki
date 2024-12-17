@@ -291,6 +291,6 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 - Ana: 1) import excel in glass, with orgUnit. 2) Symmetric crypto: https://www.npmjs.com/package/cryptr (but other libraries will do as well), 3) links in short.io, redirects in browser, how? Limitations of browser (to check), can get the URL of a 302? (probably no).
 
-- Eduardo: 
+- Eduardo: [d2-ui-components, OrgUnitSelector] Does it make sense to add a new argument to the onChange prop? yes, let's add it without breaking existing code.
 
 - Jorge: 2.41 adds a new auth endpoint with support for 2FA: https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/users.html?h=develop+2.41#webapi_user_login
