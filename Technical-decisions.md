@@ -289,7 +289,7 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 ## Meeting 17/12/2024
 
-- Ana: 1) import excel in ZEBRA, with column orgUnit like we use in Bulk Load. 2) Symmetric crypto: https://www.npmjs.com/package/cryptr (but other libraries will do as well), 3) links in short.io, redirects in browser, how? Limitations of browser (to check), can get the URL of a 302? (probably no). If necessary, build a custom service that returns the redirect URL in the client.
+- Ana: 1) import data in ZEBRA. 2) Symmetric crypto: https://www.npmjs.com/package/cryptr (but other libraries will do as well), 3) links in short.io, redirects in browser, how? Limitations of browser (to check), can get the URL of a 302? (probably no). If necessary, build a custom service that returns the redirect URL in the client.
 
 - Eduardo: [d2-ui-components, OrgUnitSelector] Does it make sense to add a new argument to the onChange prop? yes, let's add it without breaking existing code.
 
