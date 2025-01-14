@@ -294,3 +294,9 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Eduardo: [d2-ui-components, OrgUnitSelector] Does it make sense to add a new argument to the onChange prop? yes, let's add it without breaking existing code.
 
 - Jorge: 2.41 adds a new auth endpoint with support for 2FA: https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/users.html?h=develop+2.41#webapi_user_login
+
+## Meeting 14/01/2025
+
+- Sneha: 1) she has prepared a visual class diagram with clean arch for zebra. 2) zebra dhis2 update 2.38 -> 2.41 , 3) dataStore big value size, maybe segmentate in different keys? also, check the latest DHIS2 changes for that (pagination?)
+
+- Eduardo: d2-api new tracker instances object in 2.41 is now trackedEntities/events/enrollments
