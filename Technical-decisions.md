@@ -300,3 +300,6 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Sneha: 1) she has prepared a visual class diagram with clean arch for zebra. 2) zebra dhis2 update 2.38 -> 2.41, how to test? only integration test can catch this (we typically only have units) 3) dataStore big value size, what to do? maybe segmentation acrosss different keys? also, check the latest DHIS2 changes (pagination) to see if something is relevant. Check also https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/data-store.html#partial-update-experimental
 
 - Eduardo: d2-api new tracker instances object in 2.41 is now trackedEntities/events/enrollments (transparently)
+
+## Meeting 28/01/2025
+
