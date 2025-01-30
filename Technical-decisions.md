@@ -304,7 +304,7 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 ## Meeting 28/01/2025
 
 - Arnau: 
-  - Eslint rule to force usage of string in literal templates: `this must be a string: ${name}`: https://typescript-eslint.io/rules/restrict-template-expressions/
+  - Eslint rule to force usage of string in literal templates: ``this must be a string: ${name}``: https://typescript-eslint.io/rules/restrict-template-expressions/
 
 - Ana: 
    - Glass 2.41: d2-api, when to update? proposal: some time before a (medium/major) release so it can be tested together with the new features.
