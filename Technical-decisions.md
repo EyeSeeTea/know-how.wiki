@@ -305,7 +305,7 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 - Arnau: Eslint rule to force usage of string in literal templates: https://typescript-eslint.io/rules/restrict-template-expressions/
 
-- Anna: 
+- Ana: 
    - Glass 2.41: d2-api when to update? some time (one week?) before a release so it can be tested together with new features.
    - Glass 2.41: d2-api fields in new tracker that are not optional -> PR https://github.com/EyeSeeTea/d2-api/pull/158
    - Futures: sequentialWithAccumulator -> useful to get values even if there was an error. Test and add to dhis2-app-skeleton if ok
