@@ -303,15 +303,16 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 ## Meeting 28/01/2025
 
-- Arnau: Eslint rule to force usage of string in literal templates: https://typescript-eslint.io/rules/restrict-template-expressions/
+- Arnau: 
+  - Eslint rule to force usage of string in literal templates: `this must be a string: ${name}`: https://typescript-eslint.io/rules/restrict-template-expressions/
 
 - Ana: 
-   - Glass 2.41: d2-api when to update? some time (one week?) before a release so it can be tested together with new features.
-   - Glass 2.41: d2-api fields in new tracker that are not optional -> PR https://github.com/EyeSeeTea/d2-api/pull/158
-   - Futures: sequentialWithAccumulator -> useful to get values even if there was an error. Test and add to dhis2-app-skeleton if ok
+   - Glass 2.41: d2-api, when to update? proposal: some time before a (medium/major) release so it can be tested together with the new features.
+   - Glass 2.41: d2-api, fields in new tracker that are not optional -> PR https://github.com/EyeSeeTea/d2-api/pull/158
+   - Futures: sequentialWithAccumulator -> useful to get values even if there was an error. Test and add to dhis2-app-skeleton if ok? -> YES.
 
 - Eduardo:
-   - data-quality-app: Problem with POST new tracker validationResult.getErrors() -> review authorities, review code.
+   - data-quality-app: Problem with POST new tracker validationResult.getErrors() -> review authorities, review core code.
 
 - Jorge:
-  - training-app in capture -> cannot use all the viewport.
+  - training-app in capture plugins -> only shown inside the iframe, cannot use all the viewport.
