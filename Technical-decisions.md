@@ -323,6 +323,5 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 ## Meeting 11/02/2025
 
 * Sneha
-
-**  In Zebra, we need to store the mapping between an "Disease Event Tracker" and associated indicators. This list will keep growing with time. Instead of using datastore, we are thinking about create a event program. What is the opinion on using programs to store configuration/"data about data"
+> * In Zebra, we need to store the mapping between an "Disease Event Tracker" and associated indicators. This list will keep growing with time. Instead of using datastore, we are thinking about create a event program. What is the opinion on using programs to store configuration/"data about data"
 
