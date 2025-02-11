@@ -326,6 +326,12 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 - Sneha:
    - In Zebra, we need to store the mapping between an "Disease Event Tracker" and associated indicators. This list will keep growing with time. Instead of using datastore, we are thinking about create a event program. What is the opinion on using programs to store configuration/"data about data"
 
+- Ana:
+   - We have to create a TEI in a ZEBRA tracker program and mapping this TEI to another TEIs from another tracker programs which have events with number of cases: for this they have one attribute to add the ZEBRA TEI id.
+Then we have a screen in the app with visualizations of the ZEBRA TEI created, and these visualizations show the number of cases (that is an information inside the TEIs of the other program). So we have to create the correct program indicator → for this we have thought that once we do the link between ZEBRA TEI and the others,  we can create the program indicator with a filter using the ZEBRA ID attribute == “ZEBRA TEI id” 
+
+   - sequentialWithAccumulation in skeleton
+
 
 
 
