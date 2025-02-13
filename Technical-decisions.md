@@ -326,9 +326,9 @@ https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-240/data-store
 
 Both options are OK (now data store has fields+pagination). 
 
-When to use events? if you expect to use visualization features and filtering out of the box.
+When to use events? if you expect to use visualization features and filtering out of the box. 
 
-When to use dataStore? full flexibility with the JSON types, or cannot modellized with events.
+When to use data store? full flexibility with the JSON types, or cannot modeled with events. You don't need any extra metadata to be setup in the instance.
 
 - Ana:
    - [Zebra] We have to create a TEI in a ZEBRA tracker program and mapping this TEI to another TEIs from another tracker programs which have events with number of cases: for this they have one attribute to add the ZEBRA TEI id.
