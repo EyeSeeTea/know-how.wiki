@@ -324,7 +324,7 @@ Arnau: Typescript 5.6 stable. Improved checking of truthy predicates.
 
 https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-240/data-store.html
 
-Both options are OK (now data store has fields+pagination).
+Both options are OK (now data store has fields+pagination). Using program events you get more filter + visualization features out of the box.
 
 - Ana:
    - [Zebra] We have to create a TEI in a ZEBRA tracker program and mapping this TEI to another TEIs from another tracker programs which have events with number of cases: for this they have one attribute to add the ZEBRA TEI id.
