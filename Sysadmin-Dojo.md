@@ -2,6 +2,7 @@
 
 - remote session: screen / tmux
 
+```shell
     $ screen -DR
     # sudo apt install screen
     $ create a sane ~/.screenrc
@@ -17,8 +18,11 @@
     cat /usr/local/bin/sshs
     #!/bin/bash
     exec ssh -t "$@" screen -DR "$SESSION"
+```
 
 - shell tools (pipes): 
+
+```shell
     cat -n 
     cat file | vi -
     cat -A file # Get terminals and non-printable (tabs, ...)
@@ -59,24 +63,25 @@
 
     comm: # compare file1 file2 (lines that are ONLY in file1, ONLY in file2 or COMMON)
     comm -23 <(sort values) <(sort values2)
+```
 
 ## TODO
 
 Next day: Ina to provide some metadata json, let's diff the IDs.
 
-xargs
+Maybe: think of some use case that you may have.
 
+- history: history command in bashrc + helper script h
+- xargs
+- How to debug DHIS2 core?
 - curl-xyz + jq vs postman (example with pipes)
-
 - Networking, in particular, in WIDP. Example: nc -l -p 80
-- Process automatization
+- Process automation
 - How to read and parse Linux logs and audit systems. Example: tail -f /var/log/httpd/*log
 - Current challenges: Ina and Nazar are setting a horizontal scaling with a load balancer at WIDP. The load balancer is giving some CORS problems when entering the second instance
 - Process Automation (Ansible, Infrastructure as Code) https://github.com/dhis2/dhis2-server-tools
 - Docker in detail. docker vs kubernetes (docker is not in red hat repository, podman, kubernetes, related technology)
 - Python for sysadmins. Best practices and standard. Example: requirements.txt
 - Performance in Postgresql and tomcat
-
-- history: history command in bashrc + helper script h
 - run-remote.sh (OCG)
 - bash scripts, best practices
