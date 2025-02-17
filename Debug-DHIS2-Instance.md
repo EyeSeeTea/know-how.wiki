@@ -17,8 +17,8 @@ At this point, you can add breakpoints and stop the server at specific locations
 
 Add the `-agentlib:jdwp` option to `CATALINA_OPTS` and restart the instance:
 
-```sh
-echo "export CATALINA_OPTS=\"$CATALINA_OPTS -agentlib:jdwp=transport=dt_socket,address=7080,server=y,suspend=n\"" >> tomcat/bin/setenv.sh
+```shell
+$ echo "export CATALINA_OPTS=\"$CATALINA_OPTS -agentlib:jdwp=transport=dt_socket,address=7080,server=y,suspend=n\"" >> tomcat/bin/setenv.sh
 ```
 
 ## Setup IntelliJ IDEA
@@ -45,6 +45,6 @@ echo "export CATALINA_OPTS=\"$CATALINA_OPTS -agentlib:jdwp=transport=dt_socket,a
 
 If your Docker or Tomcat instance is running on a remote machine, create an SSH tunnel to access it:
 
-```sh
-ssh -L 7080:localhost:7080 USER@HOST
+```shell
+$ ssh -L 7080:localhost:7080 USER@HOST
 ```
