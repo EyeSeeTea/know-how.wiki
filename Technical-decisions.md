@@ -335,3 +335,28 @@ When to use data store? full flexibility with the JSON types, or cannot modeled 
 Then we have a screen in the app with visualizations of the ZEBRA TEI created, and these visualizations show the number of cases (that is an information inside the TEIs of the other program). So we have to create the correct program indicator → for this we have thought that once we do the link between ZEBRA TEI and the others,  we can create the program indicator with a filter using the ZEBRA ID attribute == “ZEBRA TEI id” -> check TEI relationships, check with the metadata team.
 
    - [skeleton] Future.sequentialWithAccumulation in skeleton
+
+## Meeting 25/02/2025
+
+- Arnau:
+
+    DHIS2 developer meeting (30/01/2025): The New Data Store Management App
+    https://www.youtube.com/watch?v=skgoQg-kPos
+
+    current dataStore app (8 years old): 
+        - https://play.im.dhis2.org/dev-2-41/dhis-web-datastore/index.html
+        - only for global dataStore
+        - deprecated UI, not intuitive UX
+    
+    new dataStore app:
+        - Demo: https://pr-139.datastore.netlify.dhis2.org/#/dataStore (final decision: 2-page layout)
+        - Code: https://github.com/dhis2/datastore-app/tree/beta
+        - support user dataStore
+        - update UI/UX
+        - support sharing settings (TODO, soon)
+        - support downloads namespaces (TODO)
+        - new codebase (app-platform v2 with vite + Typescript)
+        - tree view has been removed
+        - code view using react-codemirror
+        - Expected to be publicly available with v42
+        - checked CodeMirror vs Monaco: Lightweight (500k vs 5M, good mobile support, simple API, offline mode))
