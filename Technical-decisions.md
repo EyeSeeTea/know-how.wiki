@@ -338,25 +338,35 @@ Then we have a screen in the app with visualizations of the ZEBRA TEI created, a
 
 ## Meeting 25/02/2025
 
-- Arnau:
+Arnau:
 
-    DHIS2 developer meeting (30/01/2025): The New Data Store Management App
-    https://www.youtube.com/watch?v=skgoQg-kPos
+DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 
-    current dataStore app (8 years old): 
-        - https://play.im.dhis2.org/dev-2-41/dhis-web-datastore/index.html
-        - only for global dataStore
-        - deprecated UI, not intuitive UX
-    
-    new dataStore app:
-        - Demo: https://pr-139.datastore.netlify.dhis2.org/#/dataStore (final decision: 2-page layout)
-        - Code: https://github.com/dhis2/datastore-app/tree/beta
-        - support user dataStore
-        - update UI/UX
-        - support sharing settings (TODO, soon)
-        - support downloads namespaces (TODO)
-        - new codebase (app-platform v2 with vite + Typescript)
-        - tree view has been removed
-        - code view using react-codemirror
-        - Expected to be publicly available with v42
-        - checked CodeMirror vs Monaco: Lightweight (500k vs 5M, good mobile support, simple API, offline mode))
+[Watch on YouTube](https://www.youtube.com/watch?v=skgoQg-kPos)
+
+## Current Data Store App (8 Years Old)
+- [Demo](https://play.im.dhis2.org/dev-2-41/dhis-web-datastore/index.html)
+- Only supports **global dataStore**
+- Deprecated UI, **not intuitive UX**
+
+## New Data Store App
+- **Demo:** [Preview](https://pr-139.datastore.netlify.dhis2.org/#/dataStore) *(Final decision: 2-page layout)*
+- **Code:** [GitHub Repository](https://github.com/dhis2/datastore-app/tree/beta)
+- **New Features:**
+  - Supports **user dataStore**
+  - **Updated UI/UX**
+  - Support for **sharing settings** *(TODO, coming soon)*
+  - Support for **downloading namespaces** *(TODO)*
+  - **New codebase**: `app-platform v2` with `Vite + TypeScript`
+  - **Tree view removed**
+  - **Code view** using `react-codemirror`
+  - Expected **public release with v42`
+
+## CodeMirror vs Monaco Comparison
+
+| Feature           | CodeMirror | Monaco |
+|------------------|-----------|--------|
+| **Size**         | 500k      | 5M     |
+| **Mobile Support** | ✅       | ❌     |
+| **API Simplicity** | ✅       | ❌     |
+| **Offline Mode** | ✅       | ❌     |
