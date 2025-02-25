@@ -338,7 +338,7 @@ Then we have a screen in the app with visualizations of the ZEBRA TEI created, a
 
 ## Meeting 25/02/2025
 
-Arnau:
+### Arnau
 
 DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 
@@ -372,6 +372,8 @@ DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 | **Offline Mode** | ✅       | ❌     |
 
 
-- Jorge:
+### Jorge
+
   - Deprecated github actions provoke bug -> Error: This request has been automatically failed because it uses a deprecated version of `actions/cache: v2`. Please update your workflow to use v3/v4 of actions/cache to avoid interruptions. Learn more: https://github.blog/changelog/2024-12-05-notice-of-upcoming-releases-and-breaking-changes-for-github-actions/#actions-cache-v1-v2-and-actions-toolkit-cache-package-closing-down
+
   - PR fixing the bug in metadata sync https://github.com/EyeSeeTea/metadata-synchronization/pull/987
