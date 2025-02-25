@@ -340,6 +340,10 @@ Then we have a screen in the app with visualizations of the ZEBRA TEI created, a
 
 ### Arnau
 
+- d2-api v40: https://github.com/EyeSeeTea/d2-api/pull/161
+
+---
+
 DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 
 [Watch on YouTube](https://www.youtube.com/watch?v=skgoQg-kPos)
@@ -370,6 +374,12 @@ DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 | **Mobile Support** | ✅       | ❌     |
 | **API Simplicity** | ✅       | ❌     |
 | **Offline Mode** | ✅       | ❌     |
+
+### Dumebi
+
+- amr-surveys: PWA mode with vite plugin. For now, app support, no POST values.
+- Wiki: offline mode
+- To make a PR against for skeleton App
 
 
 ### Jorge
