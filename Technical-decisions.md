@@ -349,7 +349,7 @@ DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 [Watch on YouTube](https://www.youtube.com/watch?v=skgoQg-kPos)
 
 ## Current Data Store App (8 Years Old)
-- [Demo](https://play.im.dhis2.org/dev-2-41/dhis-web-datastore/index.html)
+- [App v41 in Play](https://play.im.dhis2.org/dev-2-41/dhis-web-datastore/index.html)
 - Only supports **global dataStore**
 - Deprecated UI, **not intuitive UX**
 
@@ -377,10 +377,11 @@ DHIS2 Developer Meeting (30/01/2025): The New Data Store Management App
 
 ### Dumebi
 
+https://github.com/EyeSeeTea/amr-surveys/pull/84/files
+
 - amr-surveys: PWA mode with vite plugin. For now, app support, no POST values.
 - Wiki: offline mode
 - To make a PR against for skeleton App
-
 
 ### Jorge
 
