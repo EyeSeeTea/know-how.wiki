@@ -393,3 +393,142 @@ https://github.com/EyeSeeTea/amr-surveys/pull/84/files
 ### Ana
 
 - Refactor Scheduler in Metadata Sync following Clean Architecture -> Scheduler is more similar to a View and we need to decouple the logic 
+
+
+## Meeting 11/03/2025
+
+### Jorge
+
+I see limitations in the struct approach to create domain entities.
+* It’s not friendly overwrite create method with validations to avoid to have default create without validations
+
+```TypeScript
+export type EmailProps = {
+    recipients: string[];
+    subject: string;
+    text: string;
+};
+
+export class Email extends Struct<EmailProps>() {
+    /* TypeScript error
+      Class static side 'typeof Email' incorrectly extends base class static side '{ create: <U extends Struct<EmailProps>.Base>(this: new (attrs: EmailProps) => U, attrs: EmailProps) => U; }'.
+  The types returned by 'create(...)' are incompatible between these types.
+    Type 'Email' is not assignable to type 'U'.
+      'U' could be instantiated with an arbitrary type which could be unrelated to 'Email'.
+
+
+     static create(props: EmailProps): Email {
+        // Validation logic here
+        
+        return new Email(props);
+    }
+    */
+
+   // It's necessary so
+    static create<U>(this: new (props: EmailProps) => U, props: EmailProps): U {
+
+        return new this(props);
+
+    }
+}
+```
+* It's not valid for value Objects because has implicitly _update
+
+* If you compose entities with value objects is normal to have different input data and input props to create value objects in the entity to centralize errors and this is not possible using struct: Example: 
+
+Email Address valueo object
+```TypeScript
+export interface EmailAddressProps {
+    value: string;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export class EmailAddress extends ValueObject<EmailAddressProps> {
+    public readonly value: string;
+
+    private constructor(props: EmailAddressProps) {
+        super(props);
+
+        this.value = props.value;
+    }
+
+    public static create(email: string): Either<ValidationError, EmailAddress> {
+        const error = this.validate(email);
+
+        if (error) {
+            return Either.error(error);
+        } else {
+            return Either.success(new EmailAddress({ value: this.format(email) }));
+        }
+    }
+
+    private static validate(email: string): ValidationError | undefined {
+        const isValid = EMAIL_PATTERN.test(email);
+
+        return isValid
+            ? undefined
+            : { property: "value", error: "invalid_email", description: "Email must be a valid email address" };
+    }
+
+    private static format(email: string): string {
+        return email.trim().toLowerCase();
+    }
+}
+
+```
+
+Email entity
+```TypeScript
+export type EmailData = {
+    recipients: string[];
+    subject: string;
+    text: string;
+};
+
+export type EmailProps = Pick<EmailData, "subject" | "text"> & {
+    recipients: EmailAddress[];
+};
+
+export class Email extends ValueObject<EmailProps> {
+    public readonly recipients: EmailAddress[];
+    public readonly subject: string;
+    public readonly text: string;
+
+    private constructor(props: EmailProps) {
+        super(props);
+
+        this.recipients = props.recipients;
+        this.subject = props.subject;
+        this.text = props.text;
+    }
+
+    public static create(data: EmailData): Either<ValidationError[], Email> {
+        const recipientsError = data.recipients.length === 0;
+
+        if (recipientsError)
+            return Either.error([
+                {
+                    property: "recipients",
+                    error: "invalid_recipients",
+                    description: "Email must have at least one recipient",
+                },
+            ]);
+
+        const emailResponses = data.recipients.map(email => EmailAddress.create(email));
+
+        const emailErrors = _.compact(
+            emailResponses.filter(response => response.isError).map(response => response.value.error)
+        );
+
+        if (emailErrors.length > 0) {
+            return Either.error(emailErrors);
+        } else {
+            const emails = _.compact(emailResponses.map(response => response.value.data));
+
+            return Either.success(new Email({ ...data, recipients: emails }));
+        }
+    }
+}
+
+```
