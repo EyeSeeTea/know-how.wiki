@@ -434,7 +434,7 @@ export class Email extends Struct<EmailProps>() {
 ```
 * It's not valid for value Objects because has implicitly _update
 
-* If you compose entities with value objects is normal to have different input data and input props to create value objects in the entity to centralize errors and this is not possible using struct: Example: 
+* If you compose value object or entities with other value objects is normal to have different input data and input props to create value objects in the entity to centralize errors and this is not possible using struct: Example: 
 
 Email Address valueo object
 ```TypeScript
