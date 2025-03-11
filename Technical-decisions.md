@@ -432,7 +432,7 @@ export class Email extends Struct<EmailProps>() {
     }
 }
 ```
-* It's not valid for value Objects because has implicitly _update
+* It's not valid for value Objects because has implicitly _update that it should no exist in value objects
 
 * If you compose value object or entities with other value objects is normal to have different input data and input props to create value objects in the entity to centralize errors and this is not possible using struct: Example: 
 
