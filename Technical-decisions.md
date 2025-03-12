@@ -1,5 +1,15 @@
 ## Meeting 11/03/2025
 
+### Arnau
+
+Good news from the Typescript. They are getting 10x compilation speed-ups for Typescript Native (written in Go):
+
+https://devblogs.microsoft.com/typescript/typescript-native-port/
+
+> The JS-based codebase will continue development into the 6.x series, and TypeScript 6.0 will introduce some deprecations and breaking changes to align with the upcoming native codebase.
+
+> When the native codebase has reached sufficient parity with the current TypeScript, we’ll be releasing it as TypeScript 7.0. This is still in development and we’ll be announcing stability and feature milestones as they occur.
+
 ### Jorge
 
 I see limitations in the struct approach to create domain entities.
