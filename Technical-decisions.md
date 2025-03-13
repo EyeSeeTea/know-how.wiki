@@ -1,4 +1,4 @@
-## Meeting 11/03/2025
+## Meeting 25/03/2025
 
 ### Arnau
 
@@ -9,6 +9,8 @@ https://devblogs.microsoft.com/typescript/typescript-native-port/
 > The JS-based codebase will continue development into the 6.x series, and TypeScript 6.0 will introduce some deprecations and breaking changes to align with the upcoming native codebase.
 
 > When the native codebase has reached sufficient parity with the current TypeScript, we’ll be releasing it as TypeScript 7.0. This is still in development and we’ll be announcing stability and feature milestones as they occur.
+
+## Meeting 11/03/2025
 
 ### Jorge
 
