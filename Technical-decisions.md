@@ -2,13 +2,9 @@
 
 ### Arnau
 
-Good news from the Typescript. They are getting 10x compilation speed-ups for Typescript Native (written in Go):
+Good news from the Typescript team: they are currently porting (not rewriting) the TS compiler to Go (now it's TS), and they are getting ~ 10x compilation speed-ups in real codebases: https://devblogs.microsoft.com/typescript/typescript-native-port/
 
-https://devblogs.microsoft.com/typescript/typescript-native-port/
-
-> The JS-based codebase will continue development into the 6.x series, and TypeScript 6.0 will introduce some deprecations and breaking changes to align with the upcoming native codebase.
-
-> When the native codebase has reached sufficient parity with the current TypeScript, we’ll be releasing it as TypeScript 7.0. This is still in development and we’ll be announcing stability and feature milestones as they occur.
+**Roadmap:** The TS-based codebase will continue development into the 6.x series. When the native codebase has reached sufficient parity with the current TypeScript, they will release it as TypeScript 7.0. 
 
 ## Meeting 11/03/2025
 
