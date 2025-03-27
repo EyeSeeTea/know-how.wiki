@@ -6,6 +6,37 @@ Good news from the Typescript team: they are currently porting (not rewriting) t
 
 **Roadmap:** The TS-based codebase will continue development into the 6.x series. When the native codebase has reached sufficient parity with the current TypeScript, they will release it as TypeScript 7.0. 
 
+### Eduardo
+
+- Currently, d2-api throws an error for [HTTP status codes ≥ 300 and exposes an error instance](https://github.com/EyeSeeTea/d2-api/blob/master/src/data/FetchHttpClientRepository.ts#L102) that makes it difficult to retrieve the complete DHIS2 error in our applications. To access the full error details, you'll need to perform an explicit type cast.
+
+```ts
+this.api.metadata.post({ dataSets: [] })
+  .map(() => {
+    // success
+  }).mapError(error) => {
+    // any >= 400 http status
+    const error = err as unknown as MapError;
+    const errorResponse = error?.response?.data?.response;
+    if (!errorResponse) throw new Error(err.message ?? "Unknown error");
+
+    const errorMessage = getErrorFromResponse(errorResponse);
+    throw new Error(errorMessage);
+}
+
+type MapError = { response: MapErroResponse; };
+
+type MapErroResponse = { data: ErrorResponse | undefined; };
+
+type ErrorResponse = { response: MetadataResponse; };
+```
+
+- Remove RxJS from d2-ui-components to potentially reduce our build size by 800KB. Currently, it’s only used in 3 components:
+
+  - [UserSearch.jsx](https://github.com/EyeSeeTea/d2-ui-components/blob/development/src/sharing/UserSearch.jsx#L3)
+  - [OrgUnitTree.component.js](https://github.com/EyeSeeTea/d2-ui-components/blob/33b98bbefe1a88742a36120aec7bc906460ebd65/src/org-unit-tree/OrgUnitTree.component.js#L6)
+  - [MultiSelector.jsx](https://github.com/EyeSeeTea/d2-ui-components/blob/33b98bbefe1a88742a36120aec7bc906460ebd65/src/multi-selector/MultiSelector.jsx#L4)
+
 ## Meeting 11/03/2025
 
 ### Jorge
