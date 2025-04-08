@@ -2,6 +2,9 @@
 
 ### Ana
 
+Clean architecture: implementation of import file and export file in metadata-skeleton
+- Import file: first import file to get data (in presentation) and pass that data to usecase to process data + export processed data?
+- Export file: in usecase process data and export processed data in reposiroty?
 
 
 ## Meeting 25/03/2025
