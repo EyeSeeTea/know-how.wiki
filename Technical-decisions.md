@@ -6,7 +6,10 @@ Clean architecture: implementation of import file and export file in metadata-sk
 - Import file: first import file to get data (in presentation) and pass that data to usecase to process data + export processed data?
 - Export file: in usecase process data and export processed data in reposiroty?
 
-To be discussed with Jorge
+To be discussed with Jorge.
+
+- In this case import and export can be inside the use case as the app domain is import data (get) + process data (it seems that the processing is to remove duplicate metadata based on the id) + export data (save).
+- The use case has to be in charge of 3 steps: get + process + save. Get and save are part of a repository, so in case of changing the part of importing data from jsons and exporting it to another json, this is a change that is reflected only in the repository not in then domain. 
 
 ### Arnau
 
