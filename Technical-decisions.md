@@ -2,7 +2,7 @@
 
 ### Ana
 
-Clean architecture: implementation of import file and export file in metadata-skeleton
+Clean architecture: implementation of import file and export file in metadata-skeleton (check https://github.com/EyeSeeTea/dhis2-metadata-skeleton/pull/1)
 - Import file: first import file to get data (outside domain) and pass that data to usecase to process data + export processed data (save)?
 - Export file: in usecase process data and export processed data in reposiroty (save)?
 
