@@ -7,6 +7,20 @@ https://github.com/EyeSeeTea/dhis2-app-skeleton/pull/102
 
 Pending: react/vite, because of material-ui v4 -> v6/v7 (https://mui.com/blog/material-ui-v7-is-here/)
 
+### Jorge
+
+MetadataSync an error to sync dashboard with map. It seeems a bug in dhis2 trying create an existed user in destination.
+
+However, I've found a workaround to avoid it
+
+1 - Remove owner and share settings to sync
+
+https://github.com/user-attachments/assets/5f74737a-781f-42da-9730-a76f78745b55
+
+Furthermore, there is a case where syncing a dashboard with map works without remove owner and shared preferences. If another user has created the map
+
+https://github.com/user-attachments/assets/54048ee0-bda3-4919-83f0-56aff0e29af7
+
 ## Meeting 08/04/2025
 
 ### Ana
