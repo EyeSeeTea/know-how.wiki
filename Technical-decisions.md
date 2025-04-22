@@ -5,7 +5,7 @@
 https://github.com/EyeSeeTea/dhis2-app-skeleton/pull/102
 [feature] Upgrade node + libraries
 
-Pending: v4 -> v7
+Pending: react/vite, because of material-ui v4 -> v6/v7 (https://mui.com/blog/material-ui-v7-is-here/)
 
 ## Meeting 08/04/2025
 
