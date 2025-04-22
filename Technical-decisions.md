@@ -1,3 +1,12 @@
+## Meeting 22/04/2025
+
+### Arnau
+
+https://github.com/EyeSeeTea/dhis2-app-skeleton/pull/102
+[feature] Upgrade node + libraries
+
+Pending: v4 -> v7
+
 ## Meeting 08/04/2025
 
 ### Ana
