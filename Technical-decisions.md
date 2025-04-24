@@ -21,6 +21,8 @@ Furthermore, there is a case where syncing a dashboard with map works without re
 
 https://github.com/user-attachments/assets/54048ee0-bda3-4919-83f0-56aff0e29af7
 
+Nacho: Typically, it's good to sync before the visualizations than the dashboard.
+
 ## Meeting 08/04/2025
 
 ### Ana
