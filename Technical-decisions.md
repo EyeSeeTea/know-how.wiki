@@ -1,3 +1,11 @@
+## Meeting 06/05/2025
+
+### Arnau
+
+https://github.com/EyeSeeTea/central-planning-reporting/pull/410
+
+Deployed DHIS2 apps contain the revision (latest git commit + diff hash, if any) in index.html for easy inspection (not possible not add it in manifest.webapp, as DHIS2 keeps only known properties)
+
 ## Meeting 22/04/2025
 
 ### Arnau
