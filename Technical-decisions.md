@@ -6,6 +6,12 @@ https://github.com/EyeSeeTea/central-planning-reporting/pull/410
 
 Deployed DHIS2 apps contain the revision (latest git commit + diff hash, if any) in index.html for easy inspection (not possible not add it in manifest.webapp, as DHIS2 keeps only known properties)
 
+### Ana + Matias
+
+Clean architecture: implementation of multiple optionSets in a set of custom Forms for Glass (see https://github.com/EyeSeeTea/glass-dev/commit/3995a42025f3b66bf1a2c3a1ea5400cc0bfefa4a for latest implementation). What is the approach to implement this, correctly representing business entities, while avoiding code duplication and performance issues. 
+
+To be discussed with Jorge
+
 ## Meeting 22/04/2025
 
 ### Arnau
