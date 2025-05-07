@@ -10,7 +10,11 @@ Deployed DHIS2 apps contain the revision (latest git commit + diff hash, if any)
 
 Clean architecture: implementation of multiple optionSets in a set of custom Forms for Glass (see https://github.com/EyeSeeTea/glass-dev/commit/3995a42025f3b66bf1a2c3a1ea5400cc0bfefa4a for latest implementation). What is the approach to implement this, correctly representing business entities, while avoiding code duplication and performance issues. 
 
-To be discussed with Jorge
+Discussed with Jorge:
+
+- One business entity per Option is preferred to model the domain. One big Options entity is discouraged to avoid coupling.
+- This way persistence is abstracted and can be changed later.
+- Optimizations can be made at the repository level, while it does not affect the business layer. Beware of premature optimization.
 
 ## Meeting 22/04/2025
 
