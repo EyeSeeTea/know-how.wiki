@@ -15,6 +15,7 @@ Discussed with Jorge:
 - One business entity per Option is preferred to model the domain. One big Options entity is discouraged to avoid coupling.
 - This way persistence is abstracted and can be changed later.
 - Optimizations can be made at the repository level, while it does not affect the business layer. Beware of premature optimization.
+- The solution to avoid duplicating code is to create a base class in the data layer or a common function to call from the repositories. The problem is always solved in the layer where you have it, in this case in the data layer, so that the domain does not know about it.
 
 ### Eduardo
 
