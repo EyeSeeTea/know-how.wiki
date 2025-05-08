@@ -16,6 +16,10 @@ Discussed with Jorge:
 - This way persistence is abstracted and can be changed later.
 - Optimizations can be made at the repository level, while it does not affect the business layer. Beware of premature optimization.
 
+### Eduardo
+
+Clean Architecture: Best way to implement matomo and google analytics is keeping all the code in the presentation layer so it's not necessary to have entities, repositories and data implementations. You can see the full implementation [in this PR](https://github.com/EyeSeeTea/home-page-app-dev/pull/43)
+
 ## Meeting 22/04/2025
 
 ### Arnau
