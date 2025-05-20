@@ -24,6 +24,7 @@ For projects that have failing actions due to depreciated `actions/cache@v2`, we
 Notes:
 - requires project to have `.nvmrc`
 - public repos use github runners and private repos use our self-hosted runner
+- for custom apps, discuss with PM
 
 Workflows: https://github.com/EyeSeeTea/github-workflows
 Reference to overriding runner: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
