@@ -18,6 +18,17 @@ DHIS2 team announced that web Capture App is adopting the shared Kotlin-based ru
 
 https://community.dhis2.org/t/capture-app-update-announcing-a-unified-rule-engine-in-v42/64929
 
+### Geonina
+For projects that have failing actions due to depreciated `actions/cache@v2`, we can start using the shared workflow. This is to standardize our workflows and future updates are automatically applied to projects that use it. 
+
+Notes:
+- requires project to have `.nvmrc`
+- public repos use github runners and private repos use our self-hosted runner
+
+Workflows: https://github.com/EyeSeeTea/github-workflows
+Reference to overriding runner: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
+Projects without localize: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
+
 ## Meeting 06/05/2025
 
 ### Arnau
