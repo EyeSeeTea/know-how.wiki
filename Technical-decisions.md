@@ -1,3 +1,23 @@
+## Meeting 20/05/2025
+
+### Arnau
+
+#### Heads-up: Upcoming Changes in DHIS2 v42
+
+The new Data Entry app (React)—which will be the only data entry interface shipped in DHIS2 v42—completely removes support for JavaScript in custom forms.
+
+This has important implications for several of our tools, particularly d2-autogen-forms, and likely other related projects.
+
+Preliminary Analysis: Adrián, Miquel, and I did a quick review, and Eduardo also contributed with his own analysis. We should now consolidate our findings and start planning for the required adaptations.
+
+https://community.dhis2.org/t/retirement-of-the-old-data-entry-app-and-the-tracker-capture-app-in-v42/64852
+
+### Rule engine
+
+DHIS2 team announced that web Capture App is adopting the shared Kotlin-based rule engine already used by the Android App and back-end API:
+
+https://community.dhis2.org/t/capture-app-update-announcing-a-unified-rule-engine-in-v42/64929
+
 ## Meeting 06/05/2025
 
 ### Arnau
