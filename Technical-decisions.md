@@ -1,4 +1,4 @@
-## Meeting 20/05/2025
+## Meeting 2025/20/05
 
 ### Arnau
 
@@ -8,11 +8,11 @@ The new Data Entry app (React)—which will be the only data entry interface shi
 
 This has important implications for several of our tools, particularly d2-autogen-forms, and likely other related projects.
 
-Preliminary Analysis: Adrián, Miquel, and I did a quick review, and Eduardo also contributed with his own analysis. We should now consolidate our findings and start planning for the required adaptations.
+Preliminary Analysis: Adrián, Miquel, and I did a quick review, and Eduardo also contributed with his own analysis. We will need to create our app (or customize the official).
 
 https://community.dhis2.org/t/retirement-of-the-old-data-entry-app-and-the-tracker-capture-app-in-v42/64852
 
-### Rule engine
+#### Heads-up: Common Rule engine for all platforms.
 
 DHIS2 team announced that web Capture App is adopting the shared Kotlin-based rule engine already used by the Android App and back-end API:
 
