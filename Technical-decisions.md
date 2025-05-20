@@ -26,9 +26,9 @@ Notes:
 - public repos use github runners and private repos use our self-hosted runner
 - for custom apps, discuss with PM
 
-Workflows: https://github.com/EyeSeeTea/github-workflows
-Reference to overriding runner: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
-Projects without localize: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
+- Workflows: https://github.com/EyeSeeTea/github-workflows
+- Reference to overriding runner: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
+- Projects without localize: https://github.com/EyeSeeTea/central-planning-reporting/blob/development/.github/workflows/main.yml
 
 ## Meeting 06/05/2025
 
