@@ -2,7 +2,7 @@
 
 ### Arnau
 
-#### Heads-up: Upcoming Changes in DHIS2 v42
+#### Heads-up: Data Entry in DHIS2 v42
 
 The new Data Entry app (React)—which will be the only data entry interface shipped in DHIS2 v42—completely removes support for JavaScript in custom forms.
 
