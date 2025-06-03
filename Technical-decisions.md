@@ -12,6 +12,25 @@ Scenarios:
 1. updating same metadata where we can use the same endpoint (i.e. `api.tracker.post`) - possibly build the payload and do a bulk update but not sure how that plays with clean arch
 2. different endpoints
 
+Some random notes (Arnau):
+
+- rollback:
+a -> b -> c -> d
+error-c
+rollback-b -> rollback-a
+
+1) - RootEntity  -> RootEntityRepository
+a -> b -> c (1 single method in the data repository)
+2) - app -> mitigation -> retries (app) / rollback
+3) - script -> check the integrity of data -> fixes
+4) - data repositories (3 isolated calls) -> payload -> payload.commit() -> 1 single POST [Geonina]
+This only works if all the involved calls are of the same type (tracker.post, metadata.post)
+
+## Arnau
+
+Latest version of DHIS2 introduced a bug with the processing of manifest.webapp -> href. For more details, see:
+
+https://app.clickup.com/t/86997dg15
 
 ## Meeting 2025/20/05
 
