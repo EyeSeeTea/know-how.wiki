@@ -8,6 +8,10 @@ save diseaseOutbreakEvent > save saveIncidentManagerTeamMemberRole > delete case
 
 If the internet is very slow and a timeout occurs at any point during one of the steps, the data becomes corrupted. What would be the best way to prevent this from happening?
 
+Scenarios:
+1. updating same metadata where we can use the same endpoint (i.e. `api.tracker.post`) - possibly build the payload and do a bulk update but not sure how that plays with clean arch
+2. different endpoints
+
 
 ## Meeting 2025/20/05
 
