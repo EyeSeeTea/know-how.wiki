@@ -1,5 +1,14 @@
 ## Meeting 2025/03/06
 
+### Geonina & Ana
+
+Problem:
+We have on ZEBRA some use cases that update things in different steps, for example: https://github.com/EyeSeeTea/zebra-dev/blob/development/src/domain/usecases/utils/disease-outbreak/SaveDiseaseOutbreak.ts
+save diseaseOutbreakEvent > save saveIncidentManagerTeamMemberRole > delete cases file > save new cases file
+
+If the internet is very slow and a timeout occurs at any point during one of the steps, the data becomes corrupted. What would be the best way to prevent this from happening?
+
+
 ## Meeting 2025/20/05
 
 ### Arnau
