@@ -12,7 +12,7 @@ Scenarios:
 1. updating same metadata where we can use the same endpoint (i.e. `api.tracker.post`) - possibly build the payload and do a bulk update but not sure how that plays with clean arch
 2. different endpoints
 
-Some random notes (Arnau):
+Some random notes (from the meeting):
 
 Workflow:
 ```
