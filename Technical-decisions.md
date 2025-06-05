@@ -15,9 +15,11 @@ Scenarios:
 Some random notes (Arnau):
 
 Workflow:
+```
 a -> b -> c -> d
 error on C
 actions: rollback:b -> rollback:a
+```
 
 (Note that rollback actions may also fail)
 
