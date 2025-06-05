@@ -14,23 +14,21 @@ Scenarios:
 
 Some random notes (Arnau):
 
-- rollback:
+Workflow:
 a -> b -> c -> d
-error-c
-rollback-b -> rollback-a
+error on C
+actions: rollback:b -> rollback:a
 
-1) - RootEntity  -> RootEntityRepository
-a -> b -> c (1 single method in the data repository)
-2) - app -> mitigation -> retries (app) / rollback
-3) - script -> check the integrity of data -> fixes
-4) - data repositories (3 isolated calls) -> payload -> payload.commit() -> 1 single POST [Geonina]
-This only works if all the involved calls are of the same type (tracker.post, metadata.post)
+(Note that rollback actions may also fail)
 
-## Arnau
+1) Having RootEntity + RootEntityRepository: a -> b -> c -> d (1 single method in the data repository)
+2) Mitigation -> retries mechanism in the app
+3) Script: check the integrity of data + apply fixes
+4) Make the data repositories a "session" with a final single session.commit [Geonina]. This only works if all the involved calls are of the same type (tracker.post, metadata.post)
 
-Latest version of DHIS2 introduced a bug with the processing of manifest.webapp -> href. For more details, see:
+### Arnau
 
-https://app.clickup.com/t/86997dg15
+New versions of DHIS2 have introduced a bug with the processing of manifest.webapp. Now the manifest.webapp endpoint returns the file unprocessed. So now href="*" instead of the base URL of the instance. Our apps use that "*" feature, so they do not load. For more details, see: https://app.clickup.com/t/86997dg15
 
 ## Meeting 2025/20/05
 
