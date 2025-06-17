@@ -12,6 +12,14 @@ App: https://play.im.dhis2.org/dev/apps/route-manager
 
 Testing in Metadata Sync: https://github.com/EyeSeeTea/metadata-synchronization/pull/1013/files#diff-1f0093ea663ae6398a8babb40b517951552a0b15b065a107e3ec76fb4c381b8c
 
+### Eduardo
+
+- Support for personal access tokens in d2-api https://github.com/EyeSeeTea/d2-api/pull/169
+- Duplicated header bar in v42
+
+![image](https://github.com/user-attachments/assets/07b983e9-0b9d-4efc-b169-cc0ce79734d0)
+
+
 ## Meeting 2025/06/03
 
 ### Geonina & Ana
