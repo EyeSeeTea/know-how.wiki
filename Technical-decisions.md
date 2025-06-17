@@ -1,4 +1,14 @@
-## Meeting 2025/03/06
+## Meeting 2025/06/17
+
+### Arnau
+
+Interface with external services (DHIS2 instances or any other kind of API) through "Routes":
+
+API docs: https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-240/route.html
+
+App: https://play.im.dhis2.org/dev/apps/route-manager
+
+## Meeting 2025/06/03
 
 ### Geonina & Ana
 
