@@ -20,6 +20,20 @@ Testing in Metadata Sync: https://github.com/EyeSeeTea/metadata-synchronization/
 ![image](https://github.com/user-attachments/assets/07b983e9-0b9d-4efc-b169-cc0ce79734d0)
 
 
+### Matias
+
+Maintenance of forks. Conventions and standard procedures to be defined and documented?
+  - DHIS2 core and apps mostly, includes backports of bugfixes and custom fixes or features.
+  - In some cases we have one fork per install. 
+  - Versioning: `{upstreamVersion}-eyeseetea-fork-{forkVersion}` e.g `2.41.4-eyeseetea-fork-1`
+  - Branches / Tags: 
+    - `deploy/{install}/{upstreamVersion}` branches
+    - tag `deploy/{install}/{current}`
+    - tag `{upstreamVersion}-eyeseetea-fork-{forkVersion}`
+  - Handling PRs (we keep PRs open in core, but we merged them in capture)
+  - Contributing upstream
+
+
 ## Meeting 2025/06/03
 
 ### Geonina & Ana
