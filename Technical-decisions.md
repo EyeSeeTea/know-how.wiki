@@ -8,6 +8,10 @@ API docs: https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-240/
 
 App: https://play.im.dhis2.org/dev/apps/route-manager
 
+### Ana
+
+Testing in Metadata Sync: https://github.com/EyeSeeTea/metadata-synchronization/pull/1013/files#diff-1f0093ea663ae6398a8babb40b517951552a0b15b065a107e3ec76fb4c381b8c
+
 ## Meeting 2025/06/03
 
 ### Geonina & Ana
