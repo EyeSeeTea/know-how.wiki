@@ -33,6 +33,12 @@ Maintenance of forks. Conventions and standard procedures to be defined and docu
   - Handling PRs (we keep PRs open in core, but we merged them in capture)
   - Contributing upstream
 
+### Geonina
+- `userCredentials` is going to be flattened with user but querying via `userCredentials` has more backwards compatibility due to inconsistencies in 2FA prop name.
+
+v2.39 → `user.twoFA`                 `user.userCredentials.twoFA`
+v2.40/1 → `user.twoFactorEnbled`  `user.userCredentials.twoFA`
+v2.42 → supposedly in `user.twoFactorEnabled` since `userCredentials` is removed but [schema](https://play.im.dhis2.org/stable-2-42-0/api/schemas/user.json) doesn't show either fields
 
 ## Meeting 2025/06/03
 
