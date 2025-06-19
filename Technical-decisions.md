@@ -10,7 +10,7 @@ App: https://play.im.dhis2.org/dev/apps/route-manager
 
 ### Ana
 
-Testing in Metadata Sync: https://github.com/EyeSeeTea/metadata-synchronization/pull/1013/files#diff-1f0093ea663ae6398a8babb40b517951552a0b15b065a107e3ec76fb4c381b8c
+Improve testing in Metadata Sync: https://github.com/EyeSeeTea/metadata-synchronization/pull/1013/files#diff-1f0093ea663ae6398a8babb40b517951552a0b15b065a107e3ec76fb4c381b8c
 
 - Data needed for the test in json files or create fixtures to keep the file cleaner and more readable
 - Be more explicit instead of use anything()
