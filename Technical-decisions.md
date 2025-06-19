@@ -12,6 +12,34 @@ App: https://play.im.dhis2.org/dev/apps/route-manager
 
 Testing in Metadata Sync: https://github.com/EyeSeeTea/metadata-synchronization/pull/1013/files#diff-1f0093ea663ae6398a8babb40b517951552a0b15b065a107e3ec76fb4c381b8c
 
+- Data needed for the test in json files or create fixtures
+- Be more explicit instead of use anything()
+- Responses can be defined as arrays
+
+```
+// DATA
+const usersFixtures = {
+    user1: {
+        id: "user1",
+        name: "User 1",
+        email: "user1@email.com",
+    },
+    user2: {
+        id: "user2",
+        name: "User 2",
+        email: "user2@email.com",
+    },
+};
+
+// RESPONSES
+const responsesFixtures = [
+    {
+        response: [{ users: [usersFixtures.user1, usersFixtures.user2] }],
+        request: { ids: [usersFixtures.user1.id, usersFixtures.user2.id] },
+    },
+];
+```
+
 ### Eduardo
 
 - Support for personal access tokens in d2-api https://github.com/EyeSeeTea/d2-api/pull/169
