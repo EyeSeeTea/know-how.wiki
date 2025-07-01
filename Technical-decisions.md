@@ -1,3 +1,9 @@
+## Meeting 2025/07/01
+
+### Matias
+
+DHIS2 Backend Team Way of Work: Useful resource for working with the DHIS2 core backend. Includes guides, coding best practices, conventions, documentation. [Link](https://github.com/dhis2/wow-backend/tree/master)
+
 ## Meeting 2025/06/17
 
 ### Arnau
