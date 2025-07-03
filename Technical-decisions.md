@@ -4,6 +4,75 @@
 
 DHIS2 Backend Team Way of Work: Useful resource for working with the DHIS2 core backend. Includes guides, coding best practices, conventions, documentation. [Link](https://github.com/dhis2/wow-backend/tree/master)
 
+### Eduardo
+
+[In v40](https://play.im.dhis2.org/stable-2-40-8/) you can duplicate `eventVisualizations` using the `POST /eventVisualizations` endpoint:
+
+- User "A" creates a private visualization (`kUDSYDORl0l`) (no users/groups in sharing)
+
+![image](https://github.com/user-attachments/assets/dfe0d49d-ddf0-400f-99e9-fdf26d5c8cca)
+
+- Then user "B" can't get the visualization by using the metadata endpoint `GET /metadata?filter=id:eq:kUDSYDORl0l`, but have full access to the information using the endpoint `GET /eventVisualizations/{kUDSYDORl0l}`
+
+```json
+{
+  "name": "PRIVATE_EVENT_VISUALIZATION",
+  "id": "gkPX1xMWEU1",
+  "createdBy": {
+    "id": "uXEPz1BqxRs",
+    "code": null,
+    "name": "John Traore",
+    "displayName": "John Traore",
+    "username": "admin"
+  },
+  ...
+}
+```
+
+If you modify the `createdBy` attribute and set the current user credentials:
+
+```json
+{
+  "name": "PRIVATE_EVENT_VISUALIZATION",
+  "id": "gkPX1xMWEU1",
+    "createdBy": {
+    "id": "uXEPz1BqxRs",
+    "code": null,
+    "name": "Guest User",
+    "displayName": "Guest User",
+    "username": "guest_user"
+  },
+  ...
+}
+```
+
+then `POST /eventVisualizations` you will get an 201 CREATED response:
+
+```json
+{
+    "httpStatus": "Created",
+    "httpStatusCode": 201,
+    "status": "OK",
+    "response": {
+        "responseType": "ObjectReport",
+        "uid": "gkPX1xMWEU1",
+        "klass": "org.hisp.dhis.eventvisualization.EventVisualization",
+        "errorReports": []
+    }
+}
+```
+
+now `GET /eventVisualizations/{kUDSYDORl0l}` throws error: 
+
+```json
+{
+  "httpStatus": "Conflict",
+  "httpStatusCode": 409,
+  "status": "ERROR",
+  "message": "More than one entity found for query"
+}
+```
+
 ## Meeting 2025/06/17
 
 ### Arnau
