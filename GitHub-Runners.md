@@ -99,6 +99,12 @@ docker build -t [IMAGE-NAME] --build-arg GITHUB_URL=https://github.com/EyeSeeTea
 This will create an image that is already registered, meaning you don't need a new token each time you restart it.
 If its needed the image can be rebuild with a new token to "reinstall" and expired runner keeping the same name and labels.
 
+Once the docker is running check the logs with:
+```bash
+ docker logs [IMAGE-NAME] -f
+```
+It should show a connection confirmation and a list of jobs received.
+
 ## Related GitHub docs
 
 For more info about defining workflows:
