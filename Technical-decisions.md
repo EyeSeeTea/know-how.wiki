@@ -11,6 +11,29 @@
 husky - post-merge hook exited with code 2 (error)
 ```
 
+### Ina
+
+Keep in mind that using `metadatasync-server` as a script, rather than as a standalone long-running process, might be easier to maintain and operate. Problematic cases:
+
+* Rules that do not get updated (appears fixed, but took time to develop)
+* Datastore values that remain outdated
+* Server errors that leave the script in a semi-dead state
+
+When executed via cron, the script runs every N minutes and loads all server variables at that specific moment.
+If we adopt this approach, we would likely need to revise how the green icon status is displayed in MetadataSync to better reflect the script-based execution.
+
+Current setup in `metadata-sync`:
+
+We are currently using a scheduler application, kept alive with Supervisor. This approach has some drawbacks:
+
+* Changes in instance configurations may not be automatically reloaded by the scheduler
+* We are responsible for maintaining the scheduler, including timing, retries, and failure handling
+* We need to monitor the scheduler process to ensure it's running (e.g., via Supervisor)
+
+Cron-based alternative:
+
+Instead of relying on the scheduler app, we could use cron entries (e.g., files under `/etc/cron.d/`) that directly call scripts in our applications. This would reduce complexity and make the system more transparent and easier to monitor.
+
 ## Meeting 2025/07/01
 
 ### Matias
