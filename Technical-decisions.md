@@ -4,12 +4,12 @@
 
 - Error in dep-check hook: https://github.com/EyeSeeTea/dhis2-app-skeleton/blob/master/.githooks/dep-check
 
-´´´
+```
 1 file changed, 1 insertion(+), 1 deletion(-)
 ./.githooks/dep-check: 3: function: not found
 ./.githooks/dep-check: 5: Syntax error: "}" unexpected
 husky - post-merge hook exited with code 2 (error)
-´´´
+```
 
 ## Meeting 2025/07/01
 
