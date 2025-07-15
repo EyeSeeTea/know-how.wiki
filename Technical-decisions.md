@@ -18,6 +18,7 @@ Keep in mind that using `metadatasync-server` as a script, rather than as a stan
 * Rules that do not get updated (appears fixed, but took time to develop)
 * Datastore values that remain outdated
 * Server errors that leave the script in a semi-dead state
+* Rules that do not get updated (looks already fixed but take a while develop it)
 
 When executed via cron, the script runs every N minutes and loads all server variables at that specific moment.
 If we adopt this approach, we would likely need to revise how the green icon status is displayed in MetadataSync to better reflect the script-based execution.
