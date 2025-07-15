@@ -11,6 +11,8 @@
 husky - post-merge hook exited with code 2 (error)
 ```
 
+- PR with improvement: https://github.com/EyeSeeTea/dhis2-app-skeleton/pull/104
+
 ### Ina
 
 Keep in mind that using `metadatasync-server` as a script, rather than as a standalone long-running process, might be easier to maintain and operate. Problematic cases:
