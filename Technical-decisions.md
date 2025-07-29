@@ -46,6 +46,11 @@ https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.h
 * LibreOffice automatically evaluates formulas upon opening file. Just need to save.
 * MS Office doesn't do it automatically for all cells. Would need to press F9 then save. (STILL NEED TO CONFIRM)
 
+### Matias
+
+* Need a strategy for upgrading app dependencies (packages, node). I ran into multiple issues when trying to do so.
+  * Let's take a more gradual approach, begin by updating to Node 18 or 20 first.
+
 ## Meeting 2025/07/15
 
 ### Ana
