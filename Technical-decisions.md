@@ -36,6 +36,10 @@ Post Payload format:
 Doc:
 https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html?h=develop#webapi_collections_adding_removing_objects_single_request 
 
+### Ana
+
+* Some params and pagination missing in `analytics/enrollments/query` endpoint in d2-api: https://github.com/EyeSeeTea/d2-api/pull/172
+* Documentation: https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/analytics.html#webapi_enrollment_analytics_query_parameters
 
 ## Meeting 2025/07/15
 
