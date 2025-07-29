@@ -1,3 +1,42 @@
+## Meeting 2025/07/29
+
+### Ina
+
+I observed different behaviors when adding users to user groups via various methods in **2.41**:
+
+Using the **DHIS2 User App**:
+
+Adding a user to a user group or a user group inside a user:
+
+The **lastUpdated** field of the user group **is updated and audit log saved**.
+This behavior aligns with partial updates as per DHIS2 API documentation.
+<img width="1562" height="185" alt="Captura desde 2025-07-11 09-13-52 (1)" src="https://github.com/user-attachments/assets/3efa30bf-b49f-431e-be0b-aaecdc41d42b" />
+
+(User App → User)
+https://portal-uat.who.int/dhis2/api/41/users/CWiDGgaocMv 
+
+PATCH payload method:
+[{"op":"add","path":"/userGroups","value":[{"id":"UmSnxmr4LE0"},{"id":"xkqIMftyWVk"}]},{"op":"add","path":"/attributeValues","value":[]}]
+
+Doc:
+https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html?h=develop#webapi_partial_updates 
+
+
+But **User Extended App**:
+
+When adding a user to a group: The lastUpdated field of the user group does not change, **No entry appears in the audit log.**
+
+https://portal-uat.who.int/dhis2/api/userGroups/UmSnxmr4LE0/users 
+
+Post Payload format:
+{  "additions": [{      "id": "CWiDGgaocMv"    } ]}
+
+<img width="1387" height="155" alt="image (3) (1)" src="https://github.com/user-attachments/assets/5d51c458-c719-485a-823b-e0664f7f08ba" />
+
+Doc:
+https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html?h=develop#webapi_collections_adding_removing_objects_single_request 
+
+
 ## Meeting 2025/07/15
 
 ### Ana
