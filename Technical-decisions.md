@@ -41,6 +41,11 @@ https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.h
 * Some params and pagination missing in `analytics/enrollments/query` endpoint in d2-api: https://github.com/EyeSeeTea/d2-api/pull/172
 * Documentation: https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/analytics.html#webapi_enrollment_analytics_query_parameters
 
+### Geonina
+* Excel files store evaluated results of formulas and can be accessed programmatically (`xlsx-populate`)
+* LibreOffice automatically evaluates formulas upon opening file. Just need to save.
+* MS Office doesn't do it automatically for all cells. Would need to press F9 then save. (STILL NEED TO CONFIRM)
+
 ## Meeting 2025/07/15
 
 ### Ana
