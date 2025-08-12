@@ -2,7 +2,7 @@
 
 ### Arnau
 
-[From last Ina] Confirmed that PATCH operations is the way to go, RFC, and the other one will be removed.
+[Follow-up of last Ina intervention] Confirmed that PATCH operations are the way to go; this one follow a standard RFC, the other PATCH (additions/removals) will be removed. More details: https://app.clickup.com/t/8699d5xgj?comment=90120145652921
 
 ## Meeting 2025/07/29
 
