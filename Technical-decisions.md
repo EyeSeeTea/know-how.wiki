@@ -4,6 +4,10 @@
 
 [Follow-up of last Ina intervention] Confirmed that PATCH operations are the way to go; this one follow a standard RFC, the other PATCH (additions/removals) will be removed. More details: https://app.clickup.com/t/8699d5xgj?comment=90120145652921
 
+### Matias
+
+D2Api userCredentials removed from user -> This impacts d2-api. Schemas for 2.41 and 2.42 should be created, check that it's ok.
+
 ## Meeting 2025/07/29
 
 ### Ina
