@@ -1,3 +1,9 @@
+## Meeting 2025/08/12
+
+### Arnau
+
+[From last Ina] Confirmed that PATCH operations is the way to go, RFC, and the other one will be removed.
+
 ## Meeting 2025/07/29
 
 ### Ina
