@@ -8,6 +8,12 @@
 
 D2Api userCredentials removed from user -> This impacts d2-api. Schemas for 2.41 and 2.42 should be created, check that it's ok.
 
+### Geonina
+Codex PR review in training-app was able to give insightful feedback that also affects home-page-app.
+Could be good practice to have codex perform PR reviews especially on bigger PRs. Not all feedback will be useful but it can **potentially catch functional errors that manual reviewing won't.**
+
+For reference: https://github.com/EyeSeeTea/training-app/pull/220#issuecomment-3177704547 
+
 ## Meeting 2025/07/29
 
 ### Ina
