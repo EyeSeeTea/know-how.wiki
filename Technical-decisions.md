@@ -4,6 +4,10 @@
 
 [Follow-up of last Ina intervention] Confirmed that PATCH operations are the way to go; this one follow a standard RFC, the other PATCH (additions/removals) will be removed. More details: https://app.clickup.com/t/8699d5xgj?comment=90120145652921
 
+Update:
+- https://github.com/EyeSeeTea/d2-api/pull/176
+- https://github.com/EyeSeeTea/user-extended-app/pull/322
+
 ### Matias
 
 D2Api userCredentials removed from user -> This impacts d2-api. Schemas for 2.41 and 2.42 should be created, check that it's ok.
@@ -51,6 +55,10 @@ Post Payload format:
 
 Doc:
 https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html?h=develop#webapi_collections_adding_removing_objects_single_request 
+
+Update:
+- https://github.com/EyeSeeTea/d2-api/pull/176
+- https://github.com/EyeSeeTea/user-extended-app/pull/322
 
 ### Ana
 
