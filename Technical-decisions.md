@@ -8,6 +8,12 @@ Return httpBadRequest 400 because the filter value arrive with encode characters
 
 Created issue: https://dhis2.atlassian.net/browse/DHIS2-20010 
 
+### Arnau
+
+https://github.com/EyeSeeTea/dhis_tally_sheets
+
+> Fwd: DHIS2 App Hub Submission - HMIS Tally sheets Review
+
 ## Meeting 2025/08/12
 
 ### Arnau
