@@ -12,7 +12,17 @@ Created issue: https://dhis2.atlassian.net/browse/DHIS2-20010
 
 https://github.com/EyeSeeTea/dhis_tally_sheets
 
+Review from Oslo:
+
 > Fwd: DHIS2 App Hub Submission - HMIS Tally sheets Review
+
+- **App name**: Remove "HMIS".
+- **App icon**: Meets requirements but should better reflect app functionality.
+- **Documentation**: Add short workflow explanation (datasets → Excel generation).
+- **Performance**: Address commented concerns (dataset caching, selection handling).
+- **Future**:
+  - Add DHIS2 v42 support.
+  - Gradually migrate from `@eyeseetea/d2-ui-components` & Material-UI → `@dhis2/ui`.
 
 ## Meeting 2025/08/12
 
@@ -23,17 +33,6 @@ https://github.com/EyeSeeTea/dhis_tally_sheets
 Update:
 - https://github.com/EyeSeeTea/d2-api/pull/176
 - https://github.com/EyeSeeTea/user-extended-app/pull/322
-
-### Review Summary – DHIS2 Tally Sheets App
-
-- **App name**: Remove "HMIS".
-- **App icon**: Meets requirements but should better reflect app functionality.
-- **Documentation**: Add short workflow explanation (datasets → Excel generation).
-- **Performance**: Address commented concerns (dataset caching, selection handling).
-- **Future**:
-  - Add DHIS2 v42 support.
-  - Gradually migrate from `@eyeseetea/d2-ui-components` & Material-UI → `@dhis2/ui`.
-
 
 ### Matias
 
