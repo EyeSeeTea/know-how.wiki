@@ -24,6 +24,17 @@ Update:
 - https://github.com/EyeSeeTea/d2-api/pull/176
 - https://github.com/EyeSeeTea/user-extended-app/pull/322
 
+### Review Summary – DHIS2 Tally Sheets App
+
+- **App name**: Remove "HMIS".
+- **App icon**: Meets requirements but should better reflect app functionality.
+- **Documentation**: Add short workflow explanation (datasets → Excel generation).
+- **Performance**: Address commented concerns (dataset caching, selection handling).
+- **Future**:
+  - Add DHIS2 v42 support.
+  - Gradually migrate from `@eyeseetea/d2-ui-components` & Material-UI → `@dhis2/ui`.
+
+
 ### Matias
 
 D2Api userCredentials removed from user -> This impacts d2-api. Schemas for 2.41 and 2.42 should be created, check that it's ok.
