@@ -2,11 +2,7 @@
 
 ### Jorge
 
-Routes endpoint with parameters like filter=id:in:[uid,uid] doesn't work
-
-Return httpBadRequest 400 because the filter value arrive with encode characters
-
-Created issue: https://dhis2.atlassian.net/browse/DHIS2-20010 
+Routes endpoint with parameters like `filter=id:in:[id1,id2]` do not work, it return httpBadRequest 400 because the filter value arrives with double encoded characters. Reported by us: https://dhis2.atlassian.net/browse/DHIS2-20010 
 
 ### Arnau
 
