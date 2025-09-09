@@ -44,6 +44,33 @@ In Metadata Sync, Matias added a change to use transformations to create the pay
 
 Important: Internally, attributes belong to the Tracked Entity, and there’s an ongoing task to remove attributes from Enrollment to avoid confusion/errors ([Tracked entity attributes under TrackedEntity, not Enrollment](https://dhis2.atlassian.net/browse/DHIS2-16093)).
 
+### Ana
+
+- d2-logger using event program logger: Error found in v2.41.5 using new tracker endpoint importing events to an event program asynchronously (ticket https://dhis2.atlassian.net/browse/DHIS2-20098)
+
+```
+db-1       | 2025-09-08 16:45:26.991 CEST [179] ERROR:  duplicate key value violates unique constraint "uk_rqkhk3ebvk1kflf7qigbaxeyp"
+db-1       | 2025-09-08 16:45:26.991 CEST [179] DETAIL:  Key (name)=(TRACKER_IMPORT_JOB (1757342726927)) already exists.
+db-1       | 2025-09-08 16:45:26.991 CEST [179] STATEMENT:  insert into jobconfiguration (uid, code, created, lastUpdated, lastupdatedby, name, queuename, queueposition, cronExpression, delay, jobtype, schedulingtype, jobstatus, lastexecutedstatus, executedby, enabled, jsonbjobparameters, jobconfigurationid) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
+```
+
+We don't use await in the logger because we don't want to stop the script execution to wait for each log. 
+
+Key name duplicated because they use timestamp to build unique name for the job (Found by Matías) https://github.com/dhis2/dhis2-core/blob/master/dhis-2/dhis-api/src/main/java/org/hisp/dhis/scheduling/JobConfiguration.java#L208
+
+WORKAROUND (not tested): don't use timestamp as key
+
+- Random error using the method upload from Files in d2-api: 1st POST to fileResources and then POST to metadata with new document in documents array. Maybe related to https://community.dhis2.org/t/metadata-import-in-version-2-41/60333 (PR with fix https://github.com/dhis2/dhis2-core/pull/17846)
+
+WORKAROUND (not tested): instead of POST to metadata, instead use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents)
+
+```json
+{
+    "name": "test",
+    "url": "p3BAZQerEQJ" // file resource id
+}
+```
+
 ## Meeting 2025/08/26
 
 ### Jorge
