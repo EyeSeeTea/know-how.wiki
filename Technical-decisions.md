@@ -60,7 +60,16 @@ Key name duplicated because they use timestamp to build unique name for the job 
 
 WORKAROUND (not tested): don't use timestamp as key
 
-- Random error using the method upload from Files in d2-api: 1st POST to fileResources and then POST to metadata with new document in documents array. Maybe related to https://community.dhis2.org/t/metadata-import-in-version-2-41/60333 (PR with fix https://github.com/dhis2/dhis2-core/pull/17846)
+- Random error using the method upload from Files in d2-api: 1st POST to fileResources and then POST to metadata with new document in documents array (ticket https://dhis2.atlassian.net/browse/DHIS2-20096). Maybe related to https://community.dhis2.org/t/metadata-import-in-version-2-41/60333 (PR with fix https://github.com/dhis2/dhis2-core/pull/17846)
+
+```
+{
+    "httpStatus": "Internal Server Error",
+    "httpStatusCode": 500,
+    "status": "ERROR",
+    "message": "Cannot invoke \"java.lang.Iterable.forEach(java.util.function.Consumer)\" because \"typeReports\" is null"
+}
+```
 
 WORKAROUND (not tested): instead of POST to metadata, instead use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents)
 
