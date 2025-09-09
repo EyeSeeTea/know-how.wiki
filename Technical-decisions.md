@@ -4,7 +4,7 @@
 
 I've found an error in 2.41.4 in new tracker endpoint.
 
-The error is when you send a post wih attributes under tracked entity and enrollment and there is an attribute that exists in the server.
+The error is when you send a post with attributes to delete (with empty or null value) under tracked entity and enrollment.
 
 Dhis2 mark twice the same attribute to delete and hibernate throws an exception unmanaged by dhis2.
 
