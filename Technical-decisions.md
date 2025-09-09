@@ -40,7 +40,7 @@ In 2.41.4 the solution is send attributes only under tracked entity but the solu
 
 In 2.40 is necessary send the attributes under enrollment 
 
-In Metadata Sync, Matias add a change to use transformations to create the payload according to the version. 
+In Metadata Sync, Matias added a change to use transformations to create the payload according to the version. 
 
 Important: Internally, attributes belong to the Tracked Entity, and there’s an ongoing task to remove attributes from Enrollment to avoid confusion/errors ([Tracked entity attributes under TrackedEntity, not Enrollment](https://dhis2.atlassian.net/browse/DHIS2-16093)).
 
