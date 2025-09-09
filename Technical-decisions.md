@@ -44,7 +44,7 @@ In Metadata Sync, Matias added a change to use transformations to create the pay
 
 Important: Internally, attributes belong to the Tracked Entity, and there’s an ongoing task to remove attributes from Enrollment to avoid confusion/errors ([Tracked entity attributes under TrackedEntity, not Enrollment](https://dhis2.atlassian.net/browse/DHIS2-16093)).
 
-### Ana
+### Ana & Matías
 
 - d2-logger using event program logger: Error found in v2.41.5 using new tracker endpoint importing events to an event program asynchronously (ticket https://dhis2.atlassian.net/browse/DHIS2-20098)
 
