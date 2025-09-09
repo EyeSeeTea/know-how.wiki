@@ -1,3 +1,49 @@
+## Meeting 2025/09/09
+
+### Jorge
+
+I've found an error in 2.41.4 in new tracker endpoint.
+
+The error is when you send a post wih attributes under tracked entity and enrollment and there is an attribute that exists in the server.
+
+Dhis2 mark twice the same attribute to delete and hibernate throws an exception unmanaged by dhis2.
+
+```json
+{
+    "trackedEntities": [
+        {
+            "enrollments": [
+                {
+                    "attributes": [...],
+                    "events": [...]
+                }
+            ],
+            "attributes": [...],
+            "relationships": [...]
+        }
+    ]
+}
+```
+
+The final response error is:
+
+```json
+{
+    "httpStatus": "Internal Server Error",
+    "httpStatusCode": 500,
+    "status": "ERROR",
+    "message": "Cannot invoke \"org.hisp.dhis.tracker.imports.report.PersistenceReport.getStats()\" because \"persistenceReport\" is null"
+}
+```
+
+In 2.41.4 the solution is send attributes only under tracked entity but the solution provokes errors in 2.40 to create new attributes.
+
+In 2.40 is necessary send the attributes under enrollment 
+
+In Metadata Sync, Matias add a change to use transformations to create the payload according to the version. 
+
+Important: Internally, attributes belong to the Tracked Entity, and there’s an ongoing task to remove attributes from Enrollment to avoid confusion/errors ([Tracked entity attributes under TrackedEntity, not Enrollment](https://dhis2.atlassian.net/browse/DHIS2-16093)).
+
 ## Meeting 2025/08/26
 
 ### Jorge
