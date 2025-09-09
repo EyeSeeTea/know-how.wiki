@@ -80,6 +80,29 @@ WORKAROUND (not tested): Debug dhis2-core and try to find error or if it does no
 }
 ```
 
+### Matias
+
+#### DHIS2 Core and Core apps fork maintenance
+
+- Versioning
+  - Previously: `upstream/patch/{version}` -> `deploy/widp/{version}` -> cherry-pick, apply patches (if already in upstream, close PR)
+  - Now: `deploy/widp/{previousVersion}` -> `deploy/widp/{version}` -> cherry-pick, only apply missing patches
+  - Problems: this branching model diverges from what I see it is being done in upstream (i.e. `2.41` -> `patch/2.41.5` -> apply version strings and sometimes other commits)
+- Patch management
+  - Previously we had one PR open per issue, with title tagged with instance name. After each release, cherry-pick and re-apply these changes.
+  - Now: the PR is merged
+  - Problems I see: We lose track and visibility of the custom changes applied. What happens if we move to a new major?
+  - Problem we had: too many open PRs, can be chaotic
+- Squash discussion
+  - I had two feature branches: `backport-email-2fa` and `sms-2fa`, forked from `2.41.3.1`
+  - I had to reapply these changes into `2.41.4.2` and then to `2.41.5`.
+  - One branch is a collection of cherry-picks from 2.42 with multiple manual resolutions and changes. Other is pure new implementation. 
+  - I thought it was a good idea to keep the `deploy/widp/2.41.5` history clean and squash all those commits into one per branch/feature. 
+  - I don't see how this can be problematic, since we own these branches, is not that I'm squashing or rewriting upstream history.
+  - [2.41.5-squash](https://github.com/EyeSeeTea/dhis2-core/tree/deploy/widp/2.41.5-squash) vs [2.41.5](https://github.com/EyeSeeTea/dhis2-core/tree/deploy/widp/2.41.5)
+- Nice git feature to know about for this kind of work: [git rerere](https://git-scm.com/docs/git-rerere)
+
+
 ## Meeting 2025/08/26
 
 ### Jorge
