@@ -71,5 +71,13 @@ yes-always: false
   Use **`/clear`** to reset history/context if cost grows too large.
 
 
-
 More commands [here](https://aider.chat/docs/usage/commands.html)
+
+### Personal Observations
+- Strengths: 
+    - when dealing with minor edits in legacy code and multi-file edits
+    - model agnostic, even has a copy paste model where Aider copies the prompt it uses so you can paste in an LLM chat and then paste the response back to Aider to perform necessary updates.
+
+- Weakness: Token cost awareness can **disrupt flow** if you are constantly watching usage
+
+- Final recommendation: For developers with high familiarity with the code base
