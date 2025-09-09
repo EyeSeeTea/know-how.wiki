@@ -102,6 +102,17 @@ WORKAROUND (not tested): Debug dhis2-core and try to find error or if it does no
   - [2.41.5-squash](https://github.com/EyeSeeTea/dhis2-core/tree/deploy/widp/2.41.5-squash) vs [2.41.5](https://github.com/EyeSeeTea/dhis2-core/tree/deploy/widp/2.41.5)
 - Nice git feature to know about for this kind of work: [git rerere](https://git-scm.com/docs/git-rerere)
 
+### Geonina
+Personal experience with Aider:
+- Strengths: 
+    - when dealing with minor edits in legacy code and multi-file edits
+    - model agnostic, even has a copy paste model where Aider copies the prompt it uses so you can paste in an LLM chat and then paste the response back to Aider to perform necessary updates.
+
+- Weakness: Token cost awareness can **disrupt flow** if you are constantly watching usage
+
+- Final recommendation: For developers with high familiarity with the code base
+
+A quick setup guide [here](https://github.com/EyeSeeTea/know-how/wiki/Tools)
 
 ## Meeting 2025/08/26
 
