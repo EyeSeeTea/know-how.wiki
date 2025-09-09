@@ -64,7 +64,7 @@ WORKAROUND (not tested): don't use timestamp as key
 
 WORKAROUND (not tested): instead of POST to metadata, instead use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents)
 
-```json
+```
 {
     "name": "test",
     "url": "p3BAZQerEQJ" // file resource id
