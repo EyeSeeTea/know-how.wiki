@@ -71,7 +71,7 @@ WORKAROUND (not tested): don't use timestamp as key
 }
 ```
 
-WORKAROUND (not tested): Debug dhis2-core and try to find error or ~~if it does not fail instead of POST to metadata, use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents) as it's done in Reports > Resources in DHIS2~~ It fails randomly with the same error, then try to apply this fix: https://github.com/dhis2/dhis2-core/pull/17846
+WORKAROUND (not tested): Debug dhis2-core and try to find error or ~~if it does not fail instead of POST to metadata, use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents) as it's done in Reports > Resources in DHIS2~~ It fails randomly with the same error, then test this fix: https://github.com/dhis2/dhis2-core/pull/17846
 
 
 ```
