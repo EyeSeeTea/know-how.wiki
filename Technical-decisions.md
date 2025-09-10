@@ -71,16 +71,8 @@ WORKAROUND (not tested): don't use timestamp as key
 }
 ```
 
-WORKAROUND (not tested): Debug dhis2-core and try to find error or ~~if it does not fail instead of POST to metadata, use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents) as it's done in Reports > Resources in DHIS2~~ It fails randomly with the same error:
+WORKAROUND (not tested): Debug dhis2-core and try to find error or ~~if it does not fail instead of POST to metadata, use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents) as it's done in Reports > Resources in DHIS2~~ It fails randomly with the same error, then try to apply this fix: https://github.com/dhis2/dhis2-core/pull/17846
 
-```
-{
-    "httpStatus": "Internal Server Error",
-    "httpStatusCode": 500,
-    "status": "ERROR",
-    "message": "Cannot invoke \"java.lang.Iterable.forEach(java.util.function.Consumer)\" because \"typeReports\" is null"
-}
-```
 
 ```
 {
