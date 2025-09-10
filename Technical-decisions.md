@@ -115,6 +115,52 @@ Personal experience with Aider:
 
 A quick setup guide [here](https://github.com/EyeSeeTea/know-how/wiki/Tools)
 
+### Eduardo
+
+1. What's the reason custom templates in Bulk Load only allow selecting one org. unit? https://github.com/EyeSeeTea/Bulk-Load/blob/development/src/webapp/components/template-selector/TemplateSelector.tsx#L316. 
+
+UPDATE: Not really a limitation here, we can add a new option per custom template. "Allow multiple org. units" set to "false" by default. to avoid introducing breaking changes.
+
+2. In user-extended we're exposing [`authorities` in the domain](https://github.com/EyeSeeTea/user-extended-app/blob/development/src/domain/entities/User.ts#L37), but we're only using these to know if the user can perform certain actions through methods:
+
+```ts
+export const isSuperAdmin = (user: User): boolean => {
+    return user.authorities.includes("ALL");
+};
+
+export const hasReplicateAuthority = (user: User): boolean => {
+    return _.some(user.authorities, authorities => authorities.includes("F_REPLICATE_USER"));
+};
+```
+
+Proposal: Since `authorities` is a DHIS2 concept we can remove from the domain and add `isSuperAdmin` and `canReplicateUser` properties instead.
+
+```ts
+// User.ts
+type User = {
+  ...,
+  isSuperAdmin: boolean;
+  canReplicateUser: boolean;
+}
+```
+
+and generate these values in the implementation `UserD2ApiRepository`
+
+```ts
+export class UserD2ApiRepository {
+
+  private toDomainUser(input: ApiUserWithAudit): User {
+    return {
+      ...input,
+      isSuperAdmin: input.authorities.includes("ALL"),
+      canReplicateUser: _.some(input.authorities, authorities => authorities.includes("F_REPLICATE_USER"));
+    }
+  }
+
+}
+```
+
+
 ## Meeting 2025/08/26
 
 ### Jorge
