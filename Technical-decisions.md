@@ -58,7 +58,7 @@ We don't use await in the logger because we don't want to stop the script execut
 
 Key name duplicated because they use timestamp to build unique name for the job (Found by Matías) https://github.com/dhis2/dhis2-core/blob/master/dhis-2/dhis-api/src/main/java/org/hisp/dhis/scheduling/JobConfiguration.java#L208
 
-WORKAROUND (not tested): don't use timestamp as key
+WORKAROUND (not tested): don't use timestamp as key --> https://github.com/EyeSeeTea/dhis2-core/pull/99
 
 - Random error found in v2.41.5 using the method upload from Files in d2-api: 1st POST to fileResources and then POST to metadata with new document in documents array (ticket https://dhis2.atlassian.net/browse/DHIS2-20096). Maybe related to https://community.dhis2.org/t/metadata-import-in-version-2-41/60333 (PR with fix https://github.com/dhis2/dhis2-core/pull/17846)
 
@@ -73,12 +73,27 @@ WORKAROUND (not tested): don't use timestamp as key
 
 WORKAROUND (not tested): Debug dhis2-core and try to find error or ~~if it does not fail instead of POST to metadata, use [POST to documents](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-241/metadata.html#webapi_documents) as it's done in Reports > Resources in DHIS2~~ It fails randomly with the same error, then test this fix: https://github.com/dhis2/dhis2-core/pull/17846
 
+UPDATE: this PR https://github.com/dhis2/dhis2-core/pull/17846 does not fix anything, it only sends error with message "Post-condition was null" using this function:
+
 
 ```
-{
-    "name": "test",
-    "url": "p3BAZQerEQJ" // file resource id
-}
+  /**
+   * Should be called after a {@link #runStage(Callable)} or {@link #runStage(Object, Callable)} or
+   * on of the other variants in case the returned value may be null but never should be null in
+   * order to be able to continue the process.
+   *
+   * @param value a value returned by a {@code runStage} method that might be null
+   * @return the same value but only if it is non-null
+   * @param <T> type of the checked value
+   * @throws CancellationException in case the value is null, this is similar to starting the
+   *     cancellation based exception that would occur by starting the next stage except that it
+   *     also has a message indicating that a failed post condition was the cause
+   */
+  @Nonnull
+  default <T> T nonNullStagePostCondition(@CheckForNull T value) throws CancellationException {
+    if (value == null) throw new CancellationException("Post-condition was null");
+    return value;
+  }
 ```
 
 ### Matias
