@@ -96,6 +96,8 @@ UPDATE: this PR https://github.com/dhis2/dhis2-core/pull/17846 does not fix anyt
   }
 ```
 
+UPDATE: document with findings: https://docs.google.com/document/d/1zTG9jwbrJwqtLjCc7jkQoLRn0EU9zISuW4yoZjIuPtI/edit?usp=sharing
+
 ### Matias
 
 #### DHIS2 Core and Core apps fork maintenance
