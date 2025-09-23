@@ -10,6 +10,13 @@
 Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. Two (code + id) vs metadata specific. 
 
 2. **Bulk-load -** [dynamic tei validation](https://github.com/EyeSeeTea/Bulk-Load/pull/368/files#diff-89bab468fa92d89bd645580a67a0f912679cafd0e2ff66648b3c7f968de4deb4)
+What are potential issues of making this dynamic?
+```
+// Excel shows all empty rows, limit the maximum number of TEIs
+const maxTeiRows = 1024;
+```
+
+3. Simulate iPhone
 
 ## Meeting 2025/09/09
 
