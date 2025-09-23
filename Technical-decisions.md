@@ -1,16 +1,16 @@
 ## Meeting 2025/09/23
 
 ### Geonina
-2.42 update in GET `/api/metadata`
+1. 2.42 update in GET `/api/metadata`
 - seems like `identifiable` is only used for token operator now https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-242/metadata.html
 - looks like it's treating it as a property causing an error https://play.im.dhis2.org/stable-2-42-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
 works in 2.41
 https://play.im.dhis2.org/stable-2-41-5-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
-Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries.
-1. two `/metadata` queries? ids then codes?
-2. multiple specific metadata queries `/dataElements`, `/dataElementGroupSets`, etc..  
+Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. Two (code + id) vs metadata specific. 
+
+2. Bulk-load - [dynamic tei validation](https://github.com/EyeSeeTea/Bulk-Load/pull/368/files#diff-89bab468fa92d89bd645580a67a0f912679cafd0e2ff66648b3c7f968de4deb4)
 
 ## Meeting 2025/09/09
 
