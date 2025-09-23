@@ -7,7 +7,7 @@
 
 - works in 2.41 https://play.im.dhis2.org/stable-2-41-5-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
-Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. 
+- can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. 
     - Two (code + id) larger requests + merge
     - multiple (9) smaller metadata specific requests 
 
