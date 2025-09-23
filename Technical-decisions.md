@@ -5,8 +5,7 @@
 - seems like `identifiable` is only used for token operator now https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-242/metadata.html
 - looks like it's treating it as a property causing an error https://play.im.dhis2.org/stable-2-42-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
-works in 2.41
-https://play.im.dhis2.org/stable-2-41-5-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
+- works in 2.41 https://play.im.dhis2.org/stable-2-41-5-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
 Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. Two (code + id) vs metadata specific. 
 
