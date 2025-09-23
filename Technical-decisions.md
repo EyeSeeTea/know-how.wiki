@@ -7,7 +7,9 @@
 
 - works in 2.41 https://play.im.dhis2.org/stable-2-41-5-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
-Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. Two (code + id) vs metadata specific. 
+Note: can't use rootJunctions , so to fix compatibility, we need to split `identifiable:in` queries. 
+    - Two (code + id) larger requests + merge
+    - multiple (9) smaller metadata specific requests 
 
 2. **Bulk-load -** [dynamic tei validation](https://github.com/EyeSeeTea/Bulk-Load/pull/368/files#diff-89bab468fa92d89bd645580a67a0f912679cafd0e2ff66648b3c7f968de4deb4)
 What are potential issues of making this dynamic?
