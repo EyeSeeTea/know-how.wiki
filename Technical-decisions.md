@@ -1,5 +1,13 @@
 ## Meeting 2025/09/23
 
+### Jorge
+
+New error Routes endpoint.
+
+Sending a POST using form data with a binary file doesn't work
+
+https://dhis2.atlassian.net/browse/DHIS2-20130
+
 ### Geonina
 1. **2.42 update in GET `/api/metadata`**
 - seems like `identifiable` is only used for token operator now https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-242/metadata.html
