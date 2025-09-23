@@ -26,6 +26,14 @@ What are potential issues of making this dynamic?
 const maxTeiRows = 1024;
 ```
 
+### Ana & Matías
+
+- Updates from last meeting
+
+- Empty `[]` responses from `GET /system/tasks/TRACKER_IMPORT_JOB/id` and `GET /system/tasks/DATAVALUE_IMPORT/id` while importing/deleting. For a while, the responses are empty, but then the information starts to appear and it takes a long time for a few items. Importing/deleting takes a very long time because of this. (tested in dev.eyeseetea). In pre prod, we had the same problem but it never returned the information until the instance was restored over the weekend.
+
+[Screencast from 2025-09-19 15-36-57.webm](https://github.com/user-attachments/assets/901cee45-e9c7-40eb-931d-a2e786f0234c)
+
 3. Simulate iPhone
 
 ## Meeting 2025/09/09
