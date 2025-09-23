@@ -36,6 +36,14 @@ const maxTeiRows = 1024;
 
 3. Simulate iPhone
 
+### Arnau
+
+DHIS2 Developer Meetups 2025-09-11
+
+Summary: Vite app platform now allows extensible configs, enabling aliases, plugins, globals, and monorepo support with real-world usage in Capture, Growth Charts, and Event Visualizer. The DHIS2 CLI alpha reduces size, drops Yarn 1 lock-in, supports pnpm/npm, simplifies bootstrapping, and plans richer templates, documentation, and further optimization.
+
+https://app.clickup.com/t/869ah841u?comment=90120156039306
+
 ## Meeting 2025/09/09
 
 ### Jorge
