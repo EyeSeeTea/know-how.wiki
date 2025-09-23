@@ -25,6 +25,7 @@ What are potential issues of making this dynamic?
 // Excel shows all empty rows, limit the maximum number of TEIs
 const maxTeiRows = 1024;
 ```
+3. Simulate iPhone
 
 ### Ana & Matías
 
@@ -34,8 +35,6 @@ const maxTeiRows = 1024;
 
 [Screencast from 2025-09-19 15-36-57.webm](https://github.com/user-attachments/assets/901cee45-e9c7-40eb-931d-a2e786f0234c)
 
-3. Simulate iPhone
-
 ### Arnau
 
 DHIS2 Developer Meetups 2025-09-11
@@ -43,6 +42,10 @@ DHIS2 Developer Meetups 2025-09-11
 Summary: Vite app platform now allows extensible configs, enabling aliases, plugins, globals, and monorepo support with real-world usage in Capture, Growth Charts, and Event Visualizer. The DHIS2 CLI alpha reduces size, drops Yarn 1 lock-in, supports pnpm/npm, simplifies bootstrapping, and plans richer templates, documentation, and further optimization.
 
 https://app.clickup.com/t/869ah841u?comment=90120156039306
+
+### Matias
+
+- To consider creating a `capture-plugin` skeleton
 
 ## Meeting 2025/09/09
 
