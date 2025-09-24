@@ -49,6 +49,15 @@ https://app.clickup.com/t/869ah841u?comment=90120156039306
 
 - To consider creating a `capture-plugin` skeleton
 
+### Carlos
+
+- `HomePage App` does not work on v2.42
+
+- As already mentioned, on v2.42, the user attribute for 2FA, `twoFactorEnabled`, is missing from both schema and API. All previous attributes were removed consciously (`twoFA`, `userCredentials`), but this has to be a mistake since there is no documentation regarding its removal. It affects `Users App`, `User Extended App` and some scripts from WIDP that use the value to enforce 2FA compliance. Opened a [jira](https://dhis2.atlassian.net/browse/DHIS2-20097) issue.
+
+- Migrating from our custom v.2.41.5-eyeseetea-fork3 to v2.42 or later may cause some issues during flyway migration, since our custom version back-ported a couple migrations and all of those that should have run prior to them cause the process to fail. You may skip this behavior and run all pending migrations regardless of the order (taking into account that the only pending migrations were for v2.42) by adding `flyway.migrate_out_of_order = on` to the `dhis.conf` file of the instance.
+
+
 ## Meeting 2025/09/09
 
 ### Jorge
