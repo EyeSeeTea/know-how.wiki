@@ -11,7 +11,9 @@ https://dhis2.atlassian.net/browse/DHIS2-20130
 ### Geonina
 1. **2.42 update in GET `/api/metadata`**
 - seems like `identifiable` is only used for token operator now https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-242/metadata.html
-- looks like it's treating it as a property causing an error https://play.im.dhis2.org/stable-2-42-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
+- looks like it's treating it as a property causing an error 
+    - ERROR: https://play.im.dhis2.org/stable-2-42-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
+    - using `token` operator works https://play.im.dhis2.org/stable-2-42-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:token:IRID
 
 - works in 2.41 https://play.im.dhis2.org/stable-2-41-5-1/api/metadata?attributes:fields=id,code,name&attributes:filter=identifiable:in:[IRID]
 
