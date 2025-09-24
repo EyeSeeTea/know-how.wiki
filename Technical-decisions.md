@@ -31,7 +31,7 @@ const maxTeiRows = 1024;
 
 ### Ana & Matías
 
-- Updates from last meeting
+- [Updates from last meeting](https://github.com/EyeSeeTea/know-how/wiki/Technical-decisions#ana--mat%C3%ADas-1)
 
 - Empty `[]` responses from `GET /system/tasks/TRACKER_IMPORT_JOB/id` and `GET /system/tasks/DATAVALUE_IMPORT/id` while importing/deleting. For a while, the responses are empty, but then the information starts to appear and it takes a long time for a few items. Importing/deleting takes a very long time because of this. (tested in dev.eyeseetea). In pre prod, we had the same problem but it never returned the information until the instance was restored over the weekend.
 
