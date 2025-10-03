@@ -237,6 +237,63 @@ export class UserD2ApiRepository {
 }
 ```
 
+### Nazar
+
+Due to WIDP Cybersecurity tasks we looked into a way to prevent leaking credentials.
+Two tools were tested, `Trivy` and `Gitleaks`. In the end `Trivy` was picked due to being potentially more versatile and having a less bothersome license process.
+
+For now we have a pre-commit husky hook that will check the staged files for `VITE_DHIS2_AUTH = user:pass`, if the value is not `admin:district` the commit will fail.
+To avoid the commit from being too verbose the staged files are copied to a tmp folder from where the scan is executed, otherwise we get:
+
+```
+Report Summary
+
+┌────────┬──────┬─────────┐
+│ Target │ Type │ Secrets │
+├────────┼──────┼─────────┤
+│   -    │  -   │    -    │
+└────────┴──────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+```
+
+for each file in the commit. After the scan the tmp folder is deleted.
+
+If the scan gets any hits the commit is aborted and a report is printed:
+
+```
+Report Summary
+
+┌────────┬──────┬─────────┐
+│ Target │ Type │ Secrets │
+├────────┼──────┼─────────┤
+│ .env   │ text │    1    │
+└────────┴──────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+.env (secrets)
+
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+HIGH: dhis2 (vite-dhis2-auth)
+════════════════════════════════════════
+Hardcoded VITE_DHIS2_AUTH credential
+────────────────────────────────────────
+ .env:5 (offset: 81 bytes)
+────────────────────────────────────────
+   3   
+   4   VITE_DHIS2_BASE_URL=https://dev.eyeseetea.com/play
+   5 [ *********************************
+   6   
+────────────────────────────────────────
+
+```
+
+To use this hook you need to have `trivy` installed, see: [Trivy Installation](https://trivy.dev/latest/getting-started/installation/)
 
 ## Meeting 2025/08/26
 
