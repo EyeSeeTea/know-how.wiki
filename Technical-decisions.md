@@ -41,6 +41,9 @@ Summary:
 - Instructions, custom modes, prompts for copilot: Create a new repo or reuse existing repo?
 - MDSync instances selector perf optimization: avoid re-fetching instances list. Using Context vs. Caching at repo level vs. other alternatives. 
 
+### Geonina
+- containerized script for portable execution: https://github.com/EyeSeeTea/clickup-time-control/tree/feat/clickup-to-dhis2
+
 ## Meeting 2025/09/23
 
 ### Jorge
