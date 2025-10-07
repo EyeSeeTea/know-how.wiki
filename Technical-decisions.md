@@ -36,6 +36,10 @@ Summary:
 3. For big XLSX files: we need to load the entire file so we need to find another solution to manage the memory limits (maybe some server-side solution?)
 4. Or all the big files procesed in the server-side
 
+### Matias
+
+- Instructions, custom modes, prompts for copilot: Create a new repo or reuse existing repo?
+- MDSync instances selector perf optimization: avoid re-fetching instances list. Using Context vs. Caching at repo level vs. other alternatives. 
 
 ## Meeting 2025/09/23
 
