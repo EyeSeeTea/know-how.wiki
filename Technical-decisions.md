@@ -40,6 +40,7 @@ Summary:
 
 - Instructions, custom modes, prompts for copilot: Create a new repo or reuse existing repo?
 - MDSync instances selector perf optimization: avoid re-fetching instances list. Using Context vs. Caching at repo level vs. other alternatives. 
+- https://github.com/EyeSeeTea/widp-know-how/wiki/DHIS2-Core-Fork
 
 ### Geonina
 - containerized script for portable execution: https://github.com/EyeSeeTea/clickup-time-control/tree/feat/clickup-to-dhis2
