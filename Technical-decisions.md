@@ -20,6 +20,24 @@ https://github.com/search?q=org%3AEyeSeeTea+validationMode+language%3ATypeScript
 
 Disabled property for columns in Table component: https://github.com/EyeSeeTea/d2-ui-components/pull/251
 
+### Ana
+Uploading a file of 500MB in client-side:
+
+- We need to upload an read a file (CSV, TXT, XLSX) to validate the data before uploading both the file and the data to dhis2
+- When we read the file to validate it, the entire file is loaded into the browser’s JavaScript heap (Chrome ~2GB and Firefix 2-4GB) and we have an out of memory
+- I have created [a proof of concept to read in chunks the file](https://github.com/EyeSeeTea/glass-dev/pull/360), this test proves that for big CSV and TXT files we can parse files safely in the browser, but we had 3 million rows so with bigger files we will have same OOM problem again:
+
+<img width="777" height="390" alt="image" src="https://github.com/user-attachments/assets/c0091d6b-0620-4f06-81bf-4d5db0a2f7cf" />
+
+- We need a solution for being able to manage all this data and also another problem we can have is with big XLSX files, we cannot use the "read in chunks" approach. For example for manage the data: if we need all the data in the browser we can persist it into a client-side storage layer like IndexedDB(built-in browser database for storing structured data). This way the full dataset lives on the client side, so we can query it in pages without exceeding memory limits.
+
+Summary:
+1. For files (CSV, TXT, XLSX) that are not very large, the same code we have now
+2. For big CSV/TXT files: we can read in chunks + some solution to persist data in client-side without OOM (all client-side)
+3. For big XLSX files: we need to load the entire file so we need to find another solution to manage the memory limits (maybe some server-side solution?)
+4. Or all the big files procesed in the server-side
+
+
 ## Meeting 2025/09/23
 
 ### Jorge
