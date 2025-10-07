@@ -20,6 +20,7 @@ Disabled property for columns in Table component: https://github.com/EyeSeeTea/d
 
 ### Ana
 Uploading a file of 500MB in client-side:
+- Workflow: User uploads a file in the browser > Client-side validation using all rows > Upload file to DHIS2 Reports → Resources if all ok and set this file to be async uploaded as TEIs/Events/DataValues at night using a script > in this script: downloads the file from Reports → Resources, read all, run custom validations and program rules, if all ok upload to dhis2 in chunks
 
 - We need to upload an read a file (CSV, TXT, XLSX) to validate the data before uploading both the file and the data to dhis2
 - When we read the file to validate it, the entire file is loaded into the browser’s JavaScript heap (Chrome ~2GB and Firefix 2-4GB) and we have an out of memory
