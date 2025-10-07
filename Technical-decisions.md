@@ -43,6 +43,7 @@ Summary:
 
 ### Geonina
 - containerized script for portable execution: https://github.com/EyeSeeTea/clickup-time-control/tree/feat/clickup-to-dhis2
+- running in n8n: npm > docker
 
 ## Meeting 2025/09/23
 
