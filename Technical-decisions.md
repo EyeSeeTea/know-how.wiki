@@ -1,5 +1,11 @@
 ## Meeting 2025/09/23
 
+### Eduardo
+
+Disabled property for columns in Table component: https://github.com/EyeSeeTea/d2-ui-components/pull/251
+
+## Meeting 2025/09/23
+
 ### Jorge
 
 New error Routes endpoint.
