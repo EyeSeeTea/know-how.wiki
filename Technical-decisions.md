@@ -2,7 +2,7 @@
 
 ### Arnau
 
-Use case: Update an event when some of the data elements of the program stage have been removed. We get 409 `"DataElement 'yAxNDLaQMJv' is not part of `t4q1pnIvnHw` program stage"`.
+Use case: Update an event when some of the data elements of the program stage have been removed. We get 409 `"DataElement 'yAxNDLaQMJv' is not part of 't4q1pnIvnHw' program stage"`.
 
 Solution:
 
