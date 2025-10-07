@@ -1,5 +1,21 @@
 ## Meeting 2025/10/07
 
+### Arnau
+
+Use case: Update an event when some of the data elements of the program stage have been removed. We get 409 ""DataElement `yAxNDLaQMJv` is not part of `t4q1pnIvnHw` program stage"" 
+
+Solution:
+
+Data values has POST /api/dataValueSets?force=true
+
+New tracker has POST /api/tracker?validationMode=FULL|FAIL_FAST|SKIP -> use "SKIP"
+
+https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-239/new-tracker.html
+
+Apparently, we have not used it yet in any project:
+
+https://github.com/search?q=org%3AEyeSeeTea+validationMode+language%3ATypeScript&type=code&l=TypeScript
+
 ### Eduardo
 
 Disabled property for columns in Table component: https://github.com/EyeSeeTea/d2-ui-components/pull/251
