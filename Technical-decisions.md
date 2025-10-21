@@ -48,7 +48,7 @@ Created a new backup script for files (dataValues, documents, apps, etc) for tom
     - new events to replace field change
     - triggering change
     - changes to add compatibility in other apps may not be trivial
-2. PR review guide for Juniors
+2. PR review guide for Juniors https://github.com/EyeSeeTea/know-how/wiki/PR-Guide
 
 ### Ana & Matias
 
