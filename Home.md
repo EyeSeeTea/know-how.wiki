@@ -42,10 +42,6 @@
 
 [[Sysadmin Dojo]]
 
-[[Technical decisions]]
-
-[[Technical decisions (2024)]]
-
 [[Testing]]
 
 [[Training ideas]]
