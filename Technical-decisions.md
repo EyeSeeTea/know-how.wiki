@@ -46,6 +46,7 @@ Created a new backup script for files (dataValues, documents, apps, etc) for tom
     - remove script removal and manually run scripts
     - add legacy bridge
     - new events to replace field change
+    - triggering change
 2. PR review guide for Juniors
 
 ## Meeting 2025/10/07
