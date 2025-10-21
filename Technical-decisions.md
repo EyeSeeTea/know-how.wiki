@@ -31,6 +31,14 @@ This works correctly for v42 because the certificate in that version includes a 
 -----END CERTIFICATE-----
 ```
 
+### Carlos
+
+Minor bugs in d2-docker:
+
+- starting with `d2-docker start -k`, it will still reset the apps, dataValues and documents to the ones present in the image. It only overwrites the content from the image to the container, no deletions are made. Since DHIS2 does not allow to edit files, dataValues and documents will still be the same, but for apps, it may restore a previous version. Created a PR with a fix, but just to let you know that any restart might restore a previous version unless you create a commit.
+- `d2-docker rm` will not remove the images if you have started them at some point, complaining that a container is referencing them. It is a consequence of the update from `docker-compose (v1)` to `docker compose (v2)` since the behavior of a `docker compose ps` does not show any stopped container, but `docker-compose ps` does. Created a PR with a fix.
+- `core` container might not finish starting if there is any machine named `data` in the same network. Having a search domain in the DNS configuration of the host machine is the main concern, since a DNS request for just `data` won't probably get attended (it would be different if such a `data` entry were in the `/etc/hosts` of the host machine, though), but it might get a response for a FQDN such as `data.domain.com`. PR created to remove search domains inside the `core` container. Note that this "fix" might have side consequences in certain conditions: since we have removed the search domain from the tomcat process, any route, proxy, e-mail server, sms server, etc configured in DHIS2 will need to have a FQDN instead of a short name. I.e. if you had configured a SMTP server as "mail:587", it will require "mail.domain.com:587" from this point forwards.
+
 ## Meeting 2025/10/07
 
 ### Arnau
