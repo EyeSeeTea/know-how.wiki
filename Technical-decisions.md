@@ -39,6 +39,12 @@ Minor bugs in d2-docker:
 - `d2-docker rm` will not remove the images if you have started them at some point, complaining that a container is referencing them. It is a consequence of the update from `docker-compose (v1)` to `docker compose (v2)` since the behavior of a `docker compose ps` does not show any stopped container, but `docker-compose ps` does. Created a PR with a fix.
 - `core` container might not finish starting if there is any machine named `data` in the same network. Having a search domain in the DNS configuration of the host machine is the main concern, since a DNS request for just `data` won't probably get attended (it would be different if such a `data` entry were in the `/etc/hosts` of the host machine, though), but it might get a response for a FQDN such as `data.domain.com`. PR created to remove search domains inside the `core` container. Note that this "fix" might have side consequences in certain conditions: since we have removed the search domain from the tomcat process, any route, proxy, e-mail server, sms server, etc configured in DHIS2 will need to have a FQDN instead of a short name. I.e. if you had configured a SMTP server as "mail:587", it will require "mail.domain.com:587" from this point forwards.
 
+### Geonina
+1. Allowing scripts in new data-entry app
+    - remove script removal and manually run scripts
+    - add legacy bridge
+    - new events to replace field change
+2. PR review guide for Juniors
 
 ## Meeting 2025/10/07
 
