@@ -49,6 +49,19 @@ Created a new backup script for files (dataValues, documents, apps, etc) for tom
     - triggering change
 2. PR review guide for Juniors
 
+### Ana & Matias
+
+- Core bug with async import jobs (TRACKER_IMPORT_JOB) happened in production. Continuation of previous investigation.
+  - One single job of the same type can execute at a time system-wide.
+  - If one job is taking more time than `jobsRescheduleAfterMinutes` (system settings -> Scheduled jobs -> number of minutes.. stale job..), the housekeeping job marks it as FAILED in the db. However, the job worker continues running.
+  - This causes an internal queue of jobs to contain the same job ids multiple times. Job details and statuses are only stored in-memory. API responses are inconsistent, no clear way to check which worker is running.
+  - using d2-api `api.system.waitFor("TRACKER_IMPORT_JOB", id)` will poll for job status until a response is returned (even an empty string). This can take as long as the expensive job finishes. Consider using `maxRetries` param.
+
+### Matias
+
+- When adding d2-api to a capture-plugin project, it makes the build fail because two react versions are in conflict. To workaround it, added --no-verify to `d2-app-scripts build --no-verify`. 
+  - Should we consider removing the react dependency from d2-api? creating separate package vs moving to optional peerDependency.
+
 ## Meeting 2025/10/07
 
 ### Arnau
