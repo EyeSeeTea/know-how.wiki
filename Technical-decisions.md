@@ -47,6 +47,7 @@ Created a new backup script for files (dataValues, documents, apps, etc) for tom
     - add legacy bridge
     - new events to replace field change
     - triggering change
+    - changes to add compatibility in other apps may not be trivial
 2. PR review guide for Juniors
 
 ### Ana & Matias
