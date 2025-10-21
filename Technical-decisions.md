@@ -1,3 +1,36 @@
+## Meeting 2025/10/21
+
+### Eduardo
+
+Error when creating d2-docker core v41:
+
+```shell
+d2-docker create core docker.eyeseetea.com/eyeseetea/dhis2-core:41.6 --war=dhis2-stable-41.6.0.war
+```
+
+```shell
+ => [internal] load build definition from Dockerfile                                                               0.1s
+ ...
+ => ERROR [ 6/11] RUN keytool -importcert -alias who_mail_ichigoout -file /DHIS2_home/who_pub_cert.cert -keystore  1.5s
+------
+
+keytool error: java.lang.Exception: Input not an X.509 certificate
+```
+
+I think this is related to the content of the [certificate here](https://github.com/EyeSeeTea/d2-docker/blob/master/src/d2_docker/images/dhis2-core/java-17/who_pub_cert.cert) since it only contains a relative path.
+
+```
+../who_pub_cert.cert
+```
+
+This works correctly for v42 because the certificate in that version includes a valid X.509 block: [certificate for this version](https://github.com/EyeSeeTea/d2-docker/blob/master/src/d2_docker/images/dhis2-core/java-17-tomcat-10/who_pub_cert.cert)
+
+```
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+```
+
 ## Meeting 2025/10/07
 
 ### Arnau
