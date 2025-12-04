@@ -32,10 +32,10 @@
 
 ## General Best Practices
 
-* **TypeScript**: Avoid `as`, `any`, and unsafe casts, and so on.
+* **TypeScript**: Avoid `any`, unsafe casts, type aliases, ....
 * **React**: Use custom hooks to keep components small and focused.
-* **Style**: Prefer functional patterns as a default.
-* **Declarative code**: short, focused functions/methods/classes, naming of variables.
+* **Style**: Prefer functional/immutability as a default.
+* **Declarative code**: short, focused functions/methods/classes, careful naming of variables.
 * **Architecture**: Follow Clean Architecture conventions.
 
 ## Commenting
