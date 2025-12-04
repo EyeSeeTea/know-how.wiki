@@ -9,21 +9,20 @@
 ## Before Reviewing
 
 * Read the **ClickUp task**, the **PR description**, and any comments from the Project Manager or developer.
-* Assess **PR size**: if it’s too large or mixes unrelated concerns, suggest splitting it.
+* Assess Assess PR size & scope: if it’s too large or mixes unrelated concerns, suggest splitting it.
 * Check that the PR includes:
   * Steps to **reproduce** the environment and functionality (docker, app steps to get the feature page, ...)
   * **Screenshots** or **demo steps** for UI-related changes.
+* Scan the commit history. A series of small, logical commits is easier to review than one giant commit.
 
 ## Working Locally
 
-* Check out the branch locally:
-  * IDE navigation is faster and clearer.
-  * Verify that TypeScript compiles, tests pass, and there are no lint or `yarn localize` warnings.
+* Check out the branch locally: IDE navigation is faster and clearer.
 
 ## Communication
 
 * Acknowledge **good patterns and decisions**, not only issues.
-* Avoid unnecessary nit-picking. If you do leave a nit-pick, make it explicit that it’s subjective.
+* Avoid unnecessary nit-picking. 
 * Reviewer comments should **explain the reasoning** behind suggested changes.
 
 ## PR Review as a Conversation
@@ -36,6 +35,7 @@
 * **TypeScript**: Avoid `as`, `any`, and unsafe casts, and so on.
 * **React**: Use custom hooks to keep components small and focused.
 * **Style**: Prefer functional patterns as a default.
+* **Declarative code**: short, focused functions/methods/classes, naming of variables.
 * **Architecture**: Follow Clean Architecture conventions.
 
 ## Commenting
@@ -50,12 +50,12 @@
 ## Comment Resolution Workflow
 
 1. Reviewer leaves a comment.
-2. Developer replies with `+1` if they agree and will take action (this also signals the comment has been read).
-3. Reviewer: If resolved → mark the conversation as **Resolved**. Otherwise → return to step 1.
+2. Developer either replies with a `+1` if they agree and will take action (this also signals the comment has been read), or comments to counter or clarify the reviewer comment.
+3. Reviewer: When resolved → mark the conversation as **Resolved**.
 
 ## AI Assistance
 
-* An AI agent can review the diff in the context of the existing code.
+* An AI agent can review the diff in the context of the project (Visual Code, Codex).
 * Never rely solely on AI, it is a helper, not a decision-maker.
 
 ## As a Developer (Before Requesting Review)
