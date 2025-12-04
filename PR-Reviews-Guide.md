@@ -11,14 +11,12 @@
 * Read the **ClickUp task**, the **PR description**, and any comments from the Project Manager or developer.
 * Assess **PR size**: if it’s too large or mixes unrelated concerns, suggest splitting it.
 * Check that the PR includes:
-
-  * Steps to **reproduce** the environment and functionality.
+  * Steps to **reproduce** the environment and functionality (docker, app steps to get the feature page, ...)
   * **Screenshots** or **demo steps** for UI-related changes.
 
 ## Working Locally
 
-* Always check out the branch locally:
-
+* Check out the branch locally:
   * IDE navigation is faster and clearer.
   * Verify that TypeScript compiles, tests pass, and there are no lint or `yarn localize` warnings.
 
@@ -30,43 +28,35 @@
 
 ## PR Review as a Conversation
 
-* The **developer** has the most context — comments may often take the form of questions.
-* The **reviewer** has the fresh perspective — they are more likely to notice missing explanations, especially around the **“why”**, even when the **“what”** and **“how”** seem clear.
+* The **developer** has the most context -> comments may often take the form of questions.
+* The **reviewer** has the fresh perspective -> they are more likely to notice missing explanations, especially around the **“why”**, even when the **“what”** and **“how”** seem clear.
 
 ## General Best Practices
 
-* **TypeScript**: Avoid `as`, `any`, and unsafe casts.
+* **TypeScript**: Avoid `as`, `any`, and unsafe casts, and so on.
 * **React**: Use custom hooks to keep components small and focused.
 * **Style**: Prefer functional patterns as a default.
 * **Architecture**: Follow Clean Architecture conventions.
 
 ## Commenting
 
-* When helpful, prefix comments with tags such as:
-
-  * `[best practices]`
-  * `[clean arch]`
-  * `[performance]`
-  * `[subjective]`
+* When helpful, prefix comments with tags such as: `[best practices]`, `[clean arch]`, `[performance]`, `[subjective]`.
 
 ## GitHub Tips
 
-* Prefer reviewing using **“Changes since last review”** unless you need a full pass.
-* Use GitHub’s **file extension filters** to stay focused (e.g., exclude snapshot files).
+* Prefer reviewing using **“Changes since last review”** unless you need a full review.
+* Use GitHub’s **file extension filters** to stay focused (e.g., exclude snapshot or i18n files).
 
 ## Comment Resolution Workflow
 
 1. Reviewer leaves a comment.
-2. Developer replies with `+1` if they agree and will take action (this signals the comment has been read).
-3. Reviewer:
-
-   * If resolved → mark the conversation as **Resolved**.
-   * Otherwise → return to step 1.
+2. Developer replies with `+1` if they agree and will take action (this also signals the comment has been read).
+3. Reviewer: If resolved → mark the conversation as **Resolved**. Otherwise → return to step 1.
 
 ## AI Assistance
 
-* Authors and reviewers may use an AI agent to compare the branch with `development` and highlight changes.
-* Never rely solely on AI — it is a helper, not a decision-maker.
+* An AI agent can review the diff in the context of the existing code.
+* Never rely solely on AI, it is a helper, not a decision-maker.
 
 ## As a Developer (Before Requesting Review)
 
