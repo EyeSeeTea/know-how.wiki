@@ -9,7 +9,7 @@
 ## Before Reviewing
 
 * Read the **ClickUp task**, the **PR description**, and any comments from the Project Manager or developer.
-* Assess Assess PR size & scope: if it’s too large or mixes unrelated concerns, suggest splitting it.
+* Assess PR size & scope: if it’s too large or mixes unrelated concerns, suggest splitting it.
 * Check that the PR includes:
   * Steps to **reproduce** the environment and functionality (docker, app steps to get the feature page, ...)
   * **Screenshots** or **demo steps** for UI-related changes.
