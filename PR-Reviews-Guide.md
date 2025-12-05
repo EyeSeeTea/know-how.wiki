@@ -14,6 +14,7 @@
   * Steps to **reproduce** the environment and functionality (docker, app steps to get the feature page, ...)
   * **Screenshots** or **demo steps** for UI-related changes.
 * Scan the commit history. A series of small, logical commits is easier to review than one giant commit.
+* Breaking changes? Migrations? check them very carefully that the environment is not broken.
 
 ## Working Locally
 
