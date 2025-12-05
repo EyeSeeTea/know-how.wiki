@@ -56,9 +56,9 @@
 
 ## AI Assistance
 
-* An AI agent can review the diff in the context of the project (Visual Code, Codex).
+* An AI agent can review the diff in the context of the project (Copilot, Codex, ...).
 * Never rely solely on AI, it is a tool, not a decision-maker.
 
 ## As a Developer (Before Requesting Review)
 
-* Once all code is pushed, preview what the reviewer will see. A diff in another interface often reveal issues that went unnoticed while working in the IDE.
+* Once all code has been pushed, do a quick preview the pull request as the reviewer will do. This often reveals issues that went unnoticed while working in the IDE, where the focus was primarily on making the code work.
