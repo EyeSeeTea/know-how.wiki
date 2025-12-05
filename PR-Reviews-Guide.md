@@ -3,7 +3,7 @@
 ## Types of Review
 
 * **Code-Level Review**: Zoom in on implementation details.
-* **Architecture Review**: Zoom out to evaluate structure, patterns, and boundaries.
+* **Architecture Review**: Zoom out to evaluate structure, patterns, and boundaries. (Good [architecture notes](https://github.com/noahbald/awesome-architecture-md) are very useful for that)
 * **Feature-Level Review**: Run the branch locally (Docker or remote environment) to validate behavior.
 
 ## Before Reviewing
