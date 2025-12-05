@@ -31,7 +31,7 @@
 * The **developer** has the most context -> comments may often take the form of questions.
 * The **reviewer** has the fresh perspective -> they are more likely to notice missing explanations, especially around the **“why”**, even when the **“what”** and **“how”** seem clear.
 
-## General Best Practices
+## Typical things to review
 
 * **TypeScript**: Avoid `any`, unsafe casts, type aliases, ....
 * **React**: Use custom hooks to keep components small and focused.
@@ -57,7 +57,7 @@
 ## AI Assistance
 
 * An AI agent can review the diff in the context of the project (Visual Code, Codex).
-* Never rely solely on AI, it is a helper, not a decision-maker.
+* Never rely solely on AI, it is a tool, not a decision-maker.
 
 ## As a Developer (Before Requesting Review)
 
