@@ -18,6 +18,10 @@
 
 [[Debug DHIS2 Instance]]
 
+## Mail delivery test
+
+[[Mail delivery test]]
+
 ## Using iframes with Dhis2 contents (development)
 
 Including an iframe (Dashboard, Data Entry, ...) in an app just works when running it as an installed Dhis2 app, but in development, you'll face issues with the cross-domain access. Steps to solve it:
