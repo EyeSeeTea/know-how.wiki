@@ -1,6 +1,7 @@
 You have already a local dhis2 instance up and running and you want to test some email notifications but you don't have access to a proper mail server or you cannot perform such tests from your machine.
 
 If you are using tomcat directly, just take note of your IP address (or use localhost)
+
 If you are running d2-docker, extract its gateway from your running core container:
 
 ```
@@ -24,6 +25,7 @@ docker run -d --rm \
 ```
 
 If you want to keep the messages between restarts, just add a volume and store the database there:
+
 ```
   -v $(pwd)/data:/data \
   -e MP_DATABASE=/data/mailpit.db \
