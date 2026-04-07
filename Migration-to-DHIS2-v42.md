@@ -4,4 +4,6 @@ Apps now have a new main URL. For example, Capture App main URL is now https://p
 
 Note that when we use apps in iframes within our applications, we can keep using the old URL but we need to add the `redirect=false` query string, otherwise it redirects to the main URL app.
 
+## d2-api
 
+The development of d2-api will continue from now on with a single-branch targeting approach. For now, we have a work‑in‑progress branch for v42: https://github.com/EyeSeeTea/d2-api/pull/184
