@@ -6,4 +6,4 @@ Note that when we use apps in iframes within our applications, we can keep using
 
 ## d2-api
 
-The development of d2-api will continue from now on with a single-branch targeting approach. For now, we have a work‑in‑progress branch for v42: https://github.com/EyeSeeTea/d2-api/pull/184
+The development of d2-api will continue from now on with a single-branch targeting approach (version 42.x.y will target the latest DHIS2 42). For now, we have a work‑in‑progress branch for v42: https://github.com/EyeSeeTea/d2-api/pull/184
