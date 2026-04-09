@@ -7,3 +7,31 @@ Note that when we use apps in iframes within our applications, we can keep using
 ## d2-api
 
 The development of d2-api will continue from now on with a single-branch targeting approach (version 42.x.y will target the latest DHIS2 42). For now, we have a work‑in‑progress branch for v42: https://github.com/EyeSeeTea/d2-api/pull/184
+
+## Double Header issue
+
+See this PR as reference: https://github.com/EyeSeeTea/dhis2-app-skeleton/pull/107
+
+## User API: `userCredentials` Removed
+
+The nested `userCredentials` object is merged into the user object:
+
+**Before:**
+```json
+{
+  "firstName": "John",
+  "userCredentials": {
+    "username": "jdoe",
+    "userRoles": [{ "id": "abc123" }]
+  }
+}
+```
+
+**After:**
+```json
+{
+  "firstName": "John",
+  "username": "jdoe",
+  "userRoles": [{ "id": "abc123" }]
+}
+```
