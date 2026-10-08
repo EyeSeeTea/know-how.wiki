@@ -35,3 +35,30 @@ The nested `userCredentials` object is merged into the user object:
   "userRoles": [{ "id": "abc123" }]
 }
 ```
+
+## Tracker API: `orgUnit` param removed
+
+`/api/tracker/trackedEntities?orgUnit=...` no longer works, use `orgUnits=...` instead. Capture plugins do not use `d2-api`, so this kind of breakage is not caught at compile time and only shows up at runtime.
+
+## Authority renames
+
+Some app authorities were renamed, so users whose roles still have the old authority silently lose access to the app (superusers are not affected, so it's easy to miss):
+
+- `M_linelisting` -> `M_dhis-web-line-listing`
+- `M_dhis-web-dataentry` -> `M_dhis-web-aggregate-data-entry` (the old Data Entry app is replaced by Aggregate Data Entry)
+
+## Program stages: "Block entry form after completed" is enforced
+
+The API now enforces this program stage setting. Any app that updates completed events gets:
+
+```
+409 - Event <uid> is completed and its ProgramStage blocks the entry form after completion
+```
+
+## `valueType=USERNAME` is broken
+
+Saving a value of type `USERNAME` fails with ``Username `x` could not be found`` even if the user exists (`UsernameValueTypeSupplier`). Workaround: use `valueType=TEXT` (we lose the username widget and its validation).
+
+## Analytics performance
+
+Analytics generation is slower. Example: ~4 min with `lastYears=3` on v42, while it took ~3 min for all years on v40.
